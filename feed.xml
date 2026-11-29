@@ -5,8 +5,16 @@
   <link>https://lawsuitinformer.com/</link>
   <description>Plain-language updates on mass tort and product liability lawsuits.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitinformer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>AFFF Foam Exposure: Firefighter and Military Claims</title>
+    <link>https://lawsuitinformer.com/afff-firefighting-foam-lawsuits</link>
+    <guid isPermaLink="false">https://lawsuitinformer.com/afff-firefighting-foam-lawsuits#2026-11-29</guid>
+    <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-03-19T12:00:00Z</atom:published>
+    <description>How AFFF foam exposure claims work for firefighters, military personnel, and base communities, including which diagnoses and service records matter.</description>
+  </item>
   <item>
     <title>AFFF Lawsuit Update November 2026: MDL 2873 Status</title>
     <link>https://lawsuitinformer.com/afff-lawsuit-updates</link>
@@ -318,14 +326,6 @@
     <pubDate>Wed, 18 Nov 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-05-12T12:00:00Z</atom:published>
     <description>The Chabba family's federal lawsuit against OpenAI over the 2025 FSU mass shooting pleads eight counts, including a novel negligent entrustment theory.</description>
-  </item>
-  <item>
-    <title>Facebook Lawsuit: Privacy Settlements and Youth Harm Cases</title>
-    <link>https://lawsuitinformer.com/facebook-lawsuit</link>
-    <guid isPermaLink="false">https://lawsuitinformer.com/facebook-lawsuit#2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-06-10T12:00:00Z</atom:published>
-    <description>The Facebook lawsuits people search for: the closed privacy settlements, the youth harm cases against Meta, and the $17.1 billion state settlement.</description>
   </item>
 </channel>
 </rss>
