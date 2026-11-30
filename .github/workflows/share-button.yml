@@ -1,0 +1,87 @@
+name: Share button
+
+# Puts the "Send them this page" button on the pages listed in add_share_button.py PAGES, and
+# takes it off any page that carries it and is no longer listed. It runs when the script or
+# this workflow changes on main, and on demand. The script writes a page only when its block
+# changed, so a run with nothing new commits nothing.
+#
+# The button is navigation, so the commit carries [skip lastmod]: no page's <lastmod>,
+# dateModified or Last updated stamp moves for it. [skip actions] keeps the commit from
+# re-triggering this or any other push workflow. The merge that brings this file to main must
+# NOT carry [skip actions] in its title, or this run never starts.
+#
+# The status board is one of the listed pages. generate_status_board.py rewrites the board's
+# <main> and writes the same block itself (it calls board_block() in the script), so the
+# generator and this workflow always agree and a board rebuild never drops the button. Ship
+# the two files together.
+#
+# The script fails the run when a listed page is missing, has lost the heading or marker the
+# button goes next to, or when two pages share a slot.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'add_share_button.py'
+      - '.github/workflows/share-button.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (list the pages that would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: share-button
+  cancel-in-progress: false
+
+jobs:
+  buttons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Place the buttons
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python add_share_button.py --dry-run
+          else
+            python add_share_button.py
+          fi
+
+      - name: Check dates
+        if: ${{ inputs.dry_run != true }}
+        run: python check_date_consistency.py --strict
+
+      - name: Commit if changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Send this page buttons unchanged."
+            exit 0
+          fi
+          git commit -m "Add the Send them this page button [skip lastmod] [skip actions]"
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
