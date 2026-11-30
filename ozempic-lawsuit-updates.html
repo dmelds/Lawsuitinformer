@@ -452,6 +452,81 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
     </p>
   </div>
 
+<!-- LI-SHARE:BEGIN -->
+<style id="li-share-css">
+.li-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0;padding:14px 18px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);text-align:left}
+.li-share[hidden]{display:none}
+.content-box .li-share{margin:20px 0 4px}
+.li-share .li-share-text{margin:0;font-family:var(--sans);font-size:15px;line-height:1.4;font-weight:600;color:var(--ink-strong)}
+.li-share .li-share-btn{min-height:44px;padding:10px 20px;border:1px solid var(--link);border-radius:999px;background:var(--bg);color:var(--link);font-family:var(--sans);font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer}
+.li-share .li-share-btn:hover{background:var(--link);color:var(--bg)}
+.li-share .li-share-btn:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-share .li-share-status{flex-basis:100%;margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-strong);overflow-wrap:anywhere}
+.li-share .li-share-status:empty{display:none}
+@media (max-width:600px){.li-share{padding:14px 16px}.li-share .li-share-btn{width:100%}}
+</style>
+<div class="li-share" role="group" aria-label="Send them this page" data-page="ozempic-lawsuit-updates" data-slot="ozupd_share" hidden>
+  <p class="li-share-text">Know someone who needs these updates?</p>
+  <button type="button" class="li-share-btn">Send them this page</button>
+  <p class="li-share-status" role="status" aria-live="polite"></p>
+</div>
+<script>
+(function(){
+  if (window.__liShare) return; window.__liShare = true;
+  var COPIED = 'Link copied. Paste it into a text or an email.';
+  function ga(p){ if (typeof window.gtag === 'function') window.gtag('event', 'share', p); }
+  function boot(){
+    var boxes = document.querySelectorAll('.li-share');
+    Array.prototype.forEach.call(boxes, function(box){
+      var btn = box.querySelector('.li-share-btn');
+      var st = box.querySelector('.li-share-status');
+      if (!btn || !st) return;
+      var page = box.getAttribute('data-page') || '';
+      var slot = box.getAttribute('data-slot') || 'share';
+      var hash = box.getAttribute('data-hash') || '';
+      var canon = document.querySelector('link[rel="canonical"]');
+      var base = ((canon && canon.href) || (location.origin + location.pathname)).split('#')[0].split('?')[0];
+      var url = base + '?utm_source=share&utm_medium=referral&utm_campaign=reader_share&utm_content=' +
+                encodeURIComponent(slot) + (hash ? '#' + hash : '');
+      var h1 = document.querySelector('h1');
+      var title = (h1 && h1.textContent.replace(/\s+/g, ' ').trim()) || document.title;
+      var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      function say(t){ st.textContent = t; }
+      function byHand(){ say('Copy this link: ' + url); }
+      function oldCopy(){
+        var ok = false, ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta); btn.focus();
+        return ok;
+      }
+      function copy(){
+        function done(){ say(COPIED); }
+        function fallback(){ if (oldCopy()) done(); else byHand(); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+        } else { fallback(); }
+      }
+      btn.addEventListener('click', function(){
+        var native = touch && typeof navigator.share === 'function';
+        ga({method: native ? 'native' : 'copy', content_type: 'page', item_id: page, slot: slot});
+        if (!native) { copy(); return; }
+        try {
+          navigator.share({title: title, url: url}).catch(function(err){
+            if (!err || err.name !== 'AbortError') copy();
+          });
+        } catch (e) { copy(); }
+      });
+      box.hidden = false;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-SHARE:END -->
+
   <h2 id="recent-developments">What has happened recently</h2>
 
   <ul class="lawsuit-list dev-list" data-mdl="3094">
