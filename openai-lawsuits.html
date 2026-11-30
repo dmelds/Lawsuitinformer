@@ -107,7 +107,7 @@
       "height": 630
     },
     "datePublished": "2026-05-12",
-    "dateModified": "2026-11-21",
+    "dateModified": "2026-11-30",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://lawsuitinformer.com/openai-lawsuits"
@@ -442,7 +442,7 @@ main [id] { scroll-margin-top: 104px; }
         By <a href="david-meldofsky">David Meldofsky</a>, California-licensed attorney · Founder, Lawsuit Informer
       </p>
 
-      <p class="article-date">Last updated: <time datetime="2026-11-21">November 21, 2026</time></p>
+      <p class="article-date">Last updated: <time datetime="2026-11-30">November 30, 2026</time></p>
 
   <!-- LI-BOARD-LINK:BEGIN -->
   <p class="article-date board-link" style="margin-top:-16px">The OpenAI cases are one of 21 we track. <a href="current-mass-tort-cases">See where each one stands &rarr;</a></p>
@@ -498,80 +498,6 @@ main [id] { scroll-margin-top: 104px; }
           <li><strong>Understand where a case could be filed.</strong> Most families have filed in California state court, where 33 lawsuits were on file as of November 5, 2026. One judge handles 22 of them together in <a href="jccp-5431-chatgpt-product-liability-cases">JCCP 5431</a>, and the other 11 could still join. Other families chose federal court in San Francisco or a court in their home state. Your lawyer chooses the court with you.</li>
           <li><strong>You can start with a lawyer near home.</strong> Families from Nevada, Texas, Georgia and Canada have cases in the California group. A lawyer from another state can ask the California judge for permission to work on a case there, or team up with a California firm.</li>
         </ol>
-<!-- LI-SHARE:BEGIN -->
-<style id="li-share-css">
-.li-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0;padding:14px 18px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);text-align:left}
-.li-share[hidden]{display:none}
-.content-box .li-share{margin:20px 0 4px}
-.li-share .li-share-text{margin:0;font-family:var(--sans);font-size:15px;line-height:1.4;font-weight:600;color:var(--ink-strong)}
-.li-share .li-share-btn{min-height:44px;padding:10px 20px;border:1px solid var(--link);border-radius:999px;background:var(--bg);color:var(--link);font-family:var(--sans);font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer}
-.li-share .li-share-btn:hover{background:var(--link);color:var(--bg)}
-.li-share .li-share-btn:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
-.li-share .li-share-status{flex-basis:100%;margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-strong);overflow-wrap:anywhere}
-.li-share .li-share-status:empty{display:none}
-@media (max-width:600px){.li-share{padding:14px 16px}.li-share .li-share-btn{width:100%}}
-</style>
-<div class="li-share" role="group" aria-label="Send them these steps" data-page="openai-lawsuits" data-slot="hub_steps_share" data-hash="what-to-do" hidden>
-  <p class="li-share-text">Is someone else in your family handling the next steps?</p>
-  <button type="button" class="li-share-btn">Send them these steps</button>
-  <p class="li-share-status" role="status" aria-live="polite"></p>
-</div>
-<script>
-(function(){
-  if (window.__liShare) return; window.__liShare = true;
-  var COPIED = 'Link copied. Paste it into a text or an email.';
-  function ga(p){ if (typeof window.gtag === 'function') window.gtag('event', 'share', p); }
-  function boot(){
-    var boxes = document.querySelectorAll('.li-share');
-    Array.prototype.forEach.call(boxes, function(box){
-      var btn = box.querySelector('.li-share-btn');
-      var st = box.querySelector('.li-share-status');
-      if (!btn || !st) return;
-      var page = box.getAttribute('data-page') || '';
-      var slot = box.getAttribute('data-slot') || 'share';
-      var hash = box.getAttribute('data-hash') || '';
-      var canon = document.querySelector('link[rel="canonical"]');
-      var base = ((canon && canon.href) || (location.origin + location.pathname)).split('#')[0].split('?')[0];
-      var url = base + '?utm_source=share&utm_medium=referral&utm_campaign=reader_share&utm_content=' +
-                encodeURIComponent(slot) + (hash ? '#' + hash : '');
-      var h1 = document.querySelector('h1');
-      var title = (h1 && h1.textContent.replace(/\s+/g, ' ').trim()) || document.title;
-      var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-      function say(t){ st.textContent = t; }
-      function byHand(){ say('Copy this link: ' + url); }
-      function oldCopy(){
-        var ok = false, ta = document.createElement('textarea');
-        ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px';
-        document.body.appendChild(ta); ta.select();
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta); btn.focus();
-        return ok;
-      }
-      function copy(){
-        function done(){ say(COPIED); }
-        function fallback(){ if (oldCopy()) done(); else byHand(); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
-        } else { fallback(); }
-      }
-      btn.addEventListener('click', function(){
-        var native = touch && typeof navigator.share === 'function';
-        ga({method: native ? 'native' : 'copy', content_type: 'page', item_id: page, slot: slot});
-        if (!native) { copy(); return; }
-        try {
-          navigator.share({title: title, url: url}).catch(function(err){
-            if (!err || err.name !== 'AbortError') copy();
-          });
-        } catch (e) { copy(); }
-      });
-      box.hidden = false;
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-</script>
-<!-- LI-SHARE:END -->
       </div>
 
       <div class="hero-action-strip">
@@ -687,6 +613,9 @@ main [id] { scroll-margin-top: 104px; }
       </p>
 
       <ul class="lawsuit-list lawsuit-list--dated dev-list">
+        <li id="dev-2026-11-27-openai-countersues-apple" data-kind="filing">
+          <p><strong><time datetime="2026-11-27">November 27, 2026,</time> OpenAI files claims of its own against Apple:</strong> OpenAI answered Apple&rsquo;s trade secrets case in federal court in San Jose with counterclaims. It says Apple pressured parts makers to stay away from OpenAI&rsquo;s device work. It also says Apple&rsquo;s job contracts are built to keep former staff from joining rivals. Apple called the counterclaims an attempt to distract from its own case. This fight is separate from the injury lawsuits.</p>
+        </li>
         <li id="dev-2026-11-17-oregon-sues-openai" data-kind="filing">
           <p><strong><time datetime="2026-11-17">November 17, 2026,</time> Oregon sues OpenAI for at least $2 billion over ChatGPT and kids:</strong> Oregon Attorney General Dan Rayfield sued OpenAI in Multnomah County Circuit Court. The state says OpenAI sold ChatGPT as safe for children and teens when its safeguards often failed. It says sign-up did not check a parent&rsquo;s consent, and that the teen version did not reliably alert parents when a child talked about self-harm.</p>
           <p>Oregon claims unfair trade practices, negligence and public nuisance. It asks for at least $2.035 billion and a court order requiring safeguards that work. OpenAI says it keeps adding parental controls and age protections. Oregon is the twelfth state to sue OpenAI. Any money goes to the state, and a family&rsquo;s own claim is separate. <a href="states-suing-ai-companies#openai">All the state suits</a>.</p>
@@ -728,7 +657,7 @@ main [id] { scroll-margin-top: 104px; }
         </li>
         <li id="dev-2026-10-22-florida-court-sets-aside" data-kind="order">
           <p><strong><time datetime="2026-10-22">October 22, 2026,</time> the Florida court sets aside two motions:</strong> Chief Judge Walker set aside OpenAI&rsquo;s motion against Mall and Askins, because both had amended their complaints. On October 30 he did the same with its motion against Gourley, Morales and Grant, who are amending too.</p>
-          <p>One new motion covering all five amended complaints is due November 24. OpenAI&rsquo;s motion against the Chabba family&rsquo;s case is still pending. OpenAI filed its reply on November 3.</p>
+          <p>OpenAI filed one new motion covering all five amended complaints on November 24. OpenAI&rsquo;s motion against the Chabba family&rsquo;s case is still pending. OpenAI filed its reply on November 3.</p>
         </li>
         <li id="dev-2026-10-14-eight-states-sue-openai" data-kind="filing">
           <p><strong><time datetime="2026-10-14">October 14, 2026,</time> eight states sue OpenAI on the same day:</strong> Each state&rsquo;s attorney general filed in that state&rsquo;s own courts. The eight are Arizona, Arkansas, Idaho, Iowa, Kansas, Montana, Nebraska and West Virginia. They say OpenAI sold ChatGPT as safe for teenagers without safeguards to match, and they point to the deaths described in the families&rsquo; cases. Montana, Nebraska and Arkansas also bring product claims like the families&rsquo;.</p>
@@ -1588,7 +1517,7 @@ main [id] { scroll-margin-top: 104px; }
       </p>
 
       <p>
-        One judge now sets the schedule for all six and will rule once on whether ChatGPT is a product. OpenAI&rsquo;s motion against the Chabba family&rsquo;s case is still pending. OpenAI filed its reply on November 3. The court set aside its motions against the other five cases because those plaintiffs amended or are amending. One new motion covering all five is due November 24.
+        One judge now sets the schedule for all six and will rule once on whether ChatGPT is a product. OpenAI&rsquo;s motion against the Chabba family&rsquo;s case is still pending. OpenAI filed its reply on November 3. The court set aside its motions against the other five cases because those plaintiffs amended or are amending. OpenAI filed one new motion covering all five on November 24.
       </p>
 
       <p>
@@ -1779,7 +1708,7 @@ main [id] { scroll-margin-top: 104px; }
           <a href="contact">Contact us</a>.
         </p>
 
-        <p><strong>Last Updated:</strong> <time datetime="2026-11-21">November 21, 2026</time></p>
+        <p><strong>Last Updated:</strong> <time datetime="2026-11-30">November 30, 2026</time></p>
 
         <p>Educational information only. Not legal advice. No attorney-client relationship is formed.</p>
       </div>
