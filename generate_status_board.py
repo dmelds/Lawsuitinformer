@@ -76,6 +76,11 @@ reaches every page at once. A page is written only when its line changed. The
 line is navigation, not content, so it never moves the page's dateModified or
 stamp; the workflow commits these pages separately with [skip lastmod].
 
+The board's "Send them this page" button sits on the line after the hero strip. Its markup
+belongs to add_share_button.py; this script calls board_block() there and writes the same block
+in the same place, so a board rebuild keeps the button and the two scripts never disagree. If
+that script is missing the board is written without the button.
+
     python3 generate_status_board.py            # writes the page if it changed
     python3 generate_status_board.py --dry-run  # prints what would change
     python3 generate_status_board.py --force    # writes even if unchanged
@@ -513,6 +518,24 @@ CSS = r"""
 """
 
 
+def share_block() -> str:
+    """The Send them this page block from add_share_button.py, or "" when that script is absent."""
+    try:
+        import importlib.util
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "add_share_button.py")
+        spec = importlib.util.spec_from_file_location("add_share_button", path)
+        mod = importlib.util.module_from_spec(spec)
+        keep, sys.dont_write_bytecode = sys.dont_write_bytecode, True  # no __pycache__ in the repo
+        try:
+            spec.loader.exec_module(mod)
+        finally:
+            sys.dont_write_bytecode = keep
+        return mod.board_block()
+    except Exception as err:  # the board must still build without the button
+        print(f"::warning::Send this page button left off the board: {err}")
+        return ""
+
+
 def render_main(rows: list, today: _dt.date, stamp: str) -> str:
     open_rows = [r for r in rows if not r["closed"]]
     closed = [r for r in rows if r["closed"]]
@@ -552,6 +575,9 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
          f'<a class="hero-action-btn" href="{cta("case-review", "status_hero_unsure")}" rel="noopener">I am not sure which case fits</a>'
          "</div>"
          '<p class="hero-action-note">Free and no obligation. Deadlines are set by your state and usually run from the date of diagnosis. Submitting a review request does not create an attorney-client relationship.</p></div>']
+    share = share_block()
+    if share:
+        h.append(share)
     if pinned:
         h.append('<h2 class="sb-section" id="open-deadlines">OPEN DEADLINES</h2>')
         h += [render_row(r, today) for r in pinned]
