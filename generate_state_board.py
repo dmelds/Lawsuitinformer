@@ -45,8 +45,10 @@ stamp move to today. A day with no change leaves it untouched.
 
 The same run keeps the board's links in step: a "Latest in the States" strip on
 index.html, under the Congress strip (five rows, newest move first, at most two per case so
-a case with many laws cannot fill it), and one line under the stamp of every case page a
-law or bill names (under the Congress line where the page has one).
+a case with many laws cannot fill it), and one small link, "N state laws", on every case
+page a law or bill names, between <!-- LI-STATE-LINK:BEGIN --> and END. It shares one small
+line with the status board and Congress board links, below the page's case-review strip
+(under the stamp on a page with no strip). case_links.py owns that line's shape and place.
 
     python3 generate_state_board.py --fetch       # refresh the data, then build
     python3 generate_state_board.py               # build from the saved data
@@ -65,6 +67,7 @@ import sys
 import urllib.error
 import urllib.request
 
+import case_links
 import generate_congress_board as cb
 
 SITE = cb.SITE
@@ -490,8 +493,7 @@ HOME_ROWS = 3
 HOME_PER_CASE = 2                                    # most rows one case may take on the homepage strip
 HOME_BEGIN, HOME_END = "<!-- LI-STATES:BEGIN -->", "<!-- LI-STATES:END -->"
 HOME_AFTER = [cb.HOME_END, cb.HOME_AFTER]            # after the Congress strip, else after the status board strip
-LINK_BEGIN, LINK_END = "<!-- LI-STATE-LINK:BEGIN -->", "<!-- LI-STATE-LINK:END -->"
-LINK_AFTER = [cb.LINK_END, cb.BOARD_LINK_END]        # under the Congress line, else under the status board line
+LINK_BEGIN, LINK_END = case_links.MARKS["state"]
 HOME_CSS = """<style id="li-states-strip">
 .hb.hb-states{margin-top:32px;padding:30px 0 22px;}
 </style>"""
@@ -583,23 +585,8 @@ def page_links(rows: list) -> dict:
     return out
 
 
-def render_page_link(laws: int, bills: int, anchor: str) -> str:
-    parts = []
-    if laws:
-        parts.append(f"{laws} state law{'s' if laws != 1 else ''}")
-    if bills:
-        parts.append(f"{bills} state bill{'s' if bills != 1 else ''}")
-    n = laws + bills
-    what = (f"{' and '.join(parts)} {'touches' if n == 1 else 'touch'} this case. "
-            f'<a href="{SLUG}#{anchor}">See what {"it does" if n == 1 else "each one does"} &rarr;</a>')
-    what = what[:1].upper() + what[1:]
-    return (f"{LINK_BEGIN}\n"
-            f'  <p class="article-date board-link" style="margin-top:-16px">{what}</p>\n'
-            f"  {LINK_END}")
-
-
 def write_page_links(rows: list, dry_run: bool) -> list:
-    """Put the state line on every case page a law or bill names, and take it off pages none
+    """Put the state link on every case page a law or bill names, and take it off pages none
     names any more. Returns the files written (or that would be)."""
     want = page_links(rows)
     written = []
@@ -612,30 +599,20 @@ def write_page_links(rows: list, dry_run: bool) -> list:
     for slug in sorted(names):
         path = f"{slug}.html"
         if not os.path.exists(path):
-            warn(f"{path} is named by a state bill but is not in the repo; state line skipped")
+            warn(f"{path} is named by a state bill but is not in the repo; state link skipped")
             continue
         with open(path, encoding="utf-8") as fh:
             page = fh.read()
-        block = render_page_link(*want[slug]) if slug in want else ""
-        if LINK_BEGIN in page and LINK_END in page:
-            extra = re.compile(r"\n*[ \t]*" + re.escape(LINK_BEGIN) + r".*?" + re.escape(LINK_END), re.S)
-            start = page.index(LINK_BEGIN)
-            first_end = page.index(LINK_END, start) + len(LINK_END)
-            rest = extra.sub("", page[first_end:])
-            new = (page[:start] + block + rest) if block else (re.sub(r"\n[ \t]*$", "", page[:start]) + rest)
-        elif not block:
+        link = ""
+        if slug in want:
+            laws, bills, anchor = want[slug]
+            link = case_links.state_link(laws, bills, f"{SLUG}#{anchor}")
+        # case_links rebuilds the page's whole link line: one block per board, below the
+        # case-review strip. A page uploaded from an old copy is converted on the way.
+        new = case_links.set_link(page, "state", link)
+        if new is None:
+            warn(f'{path} has no case-review strip and no <p class="article-date">, state link skipped')
             continue
-        else:
-            after = next((a for a in LINK_AFTER if a in page), "")
-            if after:
-                i = page.index(after) + len(after)
-                new = page[:i] + "\n  " + block + page[i:]
-            else:
-                m = cb.STAMP.search(page)
-                if not m:
-                    warn(f'{path} has no <p class="article-date">, state line skipped')
-                    continue
-                new = page[:m.end()] + "\n\n  " + block + page[m.end():]
         if new == page:
             continue
         written.append(path)
@@ -643,7 +620,7 @@ def write_page_links(rows: list, dry_run: bool) -> list:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(new)
     verb = "would get" if dry_run else "got"
-    print(f"State line: {len(written)} page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
+    print(f"State link: {len(written)} page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
     return written
 
 
