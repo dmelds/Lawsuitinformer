@@ -5,8 +5,16 @@
   <link>https://lawsuitinformer.com/</link>
   <description>Plain-language updates on mass tort and product liability lawsuits.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 30 Nov 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitinformer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>AI Injury Lawsuits: What Families Are Suing Over</title>
+    <link>https://lawsuitinformer.com/ai-injury-lawsuits</link>
+    <guid isPermaLink="false">https://lawsuitinformer.com/ai-injury-lawsuits#2026-12-01</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-09-07T12:00:00Z</atom:published>
+    <description>Families are suing AI companies over harm linked to chatbots. What the cases claim, who has filed, and what a family should keep.</description>
+  </item>
   <item>
     <title>AI Lawsuits: Types of Cases and Who Is Being Sued</title>
     <link>https://lawsuitinformer.com/ai-lawsuits</link>
@@ -318,14 +326,6 @@
     <pubDate>Fri, 20 Nov 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-06-09T12:00:00Z</atom:published>
     <description>What research shows about social media, depression, and anxiety, including possible mechanisms, who is most affected, and what can help.</description>
-  </item>
-  <item>
-    <title>Beech-Nut Baby Food Lawsuit: Rice Cereal Recall and October 2026 Ruling</title>
-    <link>https://lawsuitinformer.com/beech-nut-baby-food-lawsuit</link>
-    <guid isPermaLink="false">https://lawsuitinformer.com/beech-nut-baby-food-lawsuit#2026-11-19</guid>
-    <pubDate>Thu, 19 Nov 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-06-10T12:00:00Z</atom:published>
-    <description>Why Beech-Nut is being sued over heavy metals, its 2021 rice cereal recall, and where the federal injury cases stand after the October 2026 ruling on autism and ADHD claims.</description>
   </item>
 </channel>
 </rss>
