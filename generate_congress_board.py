@@ -59,11 +59,12 @@ does for the status board:
                  after the status board's strip (<!-- LI-BOARD:END -->), or after the
                  credibility strip when that strip is missing. It reuses that strip's
                  styles inside a tinted panel (HOME_CSS) so the two read as separate.
-  case pages     every lawsuitinformer.com page a bill on the board names gets one line
-                 under its stamp: "Congress is weighing N bills tied to this case",
-                 linked to that case on the board. It sits after the status board's
-                 line when the page has one, between <!-- LI-CONGRESS-LINK:BEGIN -->
-                 and END. A page whose bills all expire loses the line.
+  case pages     every lawsuitinformer.com page a bill on the board names gets one small
+                 link, "N bills in Congress", to that case on the board, between
+                 <!-- LI-CONGRESS-LINK:BEGIN --> and END. It shares one small line with
+                 the status board and state board links, below the page's case-review
+                 strip (under the stamp on a page with no strip). case_links.py owns
+                 that line's shape and place. A page whose bills all expire loses the link.
 Each file is written only when its block changed. The case-page line is navigation,
 so the workflow commits those pages with [skip lastmod].
 
@@ -85,6 +86,8 @@ import re
 import sys
 import urllib.error
 import urllib.request
+
+import case_links
 
 SITE = "https://lawsuitinformer.com"
 SLUG = "mass-tort-bills-in-congress"
@@ -634,9 +637,7 @@ HOME_ROWS = 3
 HOME_BEGIN, HOME_END = "<!-- LI-CONGRESS:BEGIN -->", "<!-- LI-CONGRESS:END -->"
 HOME_AFTER = "<!-- LI-BOARD:END -->"
 HOME_ANCHOR = "<!-- ===================== END CREDIBILITY STRIP ===================== -->"
-LINK_BEGIN, LINK_END = "<!-- LI-CONGRESS-LINK:BEGIN -->", "<!-- LI-CONGRESS-LINK:END -->"
-BOARD_LINK_END = "<!-- LI-BOARD-LINK:END -->"
-STAMP = re.compile(r'<p class="article-date">.*?</p>', re.S)
+LINK_BEGIN, LINK_END = case_links.MARKS["congress"]
 
 
 def first_sentence(text: str) -> str:
@@ -731,18 +732,8 @@ def page_links(rows: list) -> dict:
     return out
 
 
-def render_page_link(n: int, anchor: str) -> str:
-    what = ("Congress is weighing a bill tied to this case. "
-            f'<a href="{SLUG}#{anchor}">See where it stands &rarr;</a>') if n == 1 else \
-           (f"Congress is weighing {n} bills tied to this case. "
-            f'<a href="{SLUG}#{anchor}">See where each bill stands &rarr;</a>')
-    return (f"{LINK_BEGIN}\n"
-            f'  <p class="article-date board-link" style="margin-top:-16px">{what}</p>\n'
-            f"  {LINK_END}")
-
-
 def write_page_links(rows: list, dry_run: bool) -> list:
-    """Put the Congress line on every case page a live bill names, and take it off pages no live
+    """Put the Congress link on every case page a live bill names, and take it off pages no live
     bill names any more. Returns the files written (or that would be)."""
     want = page_links(rows)
     written = []
@@ -758,31 +749,20 @@ def write_page_links(rows: list, dry_run: bool) -> list:
     for slug in sorted(names):
         path = f"{slug}.html"
         if not os.path.exists(path):
-            warn(f"{path} is named by a bill but is not in the repo; Congress line skipped")
+            warn(f"{path} is named by a bill but is not in the repo; Congress link skipped")
             continue
         with open(path, encoding="utf-8") as fh:
             page = fh.read()
-        block = render_page_link(*want[slug]) if slug in want else ""
-        if LINK_BEGIN in page and LINK_END in page:
-            extra = re.compile(r"\n*[ \t]*" + re.escape(LINK_BEGIN) + r".*?" + re.escape(LINK_END), re.S)
-            start = page.index(LINK_BEGIN)
-            first_end = page.index(LINK_END, start) + len(LINK_END)
-            rest = extra.sub("", page[first_end:])
-            if block:
-                new = page[:start] + block + rest
-            else:
-                new = re.sub(r"\n[ \t]*$", "", page[:start]) + rest
-        elif not block:
+        link = ""
+        if slug in want:
+            n, anchor = want[slug]
+            link = case_links.congress_link(n, f"{SLUG}#{anchor}")
+        # case_links rebuilds the page's whole link line: one block per board, below the
+        # case-review strip. A page uploaded from an old copy is converted on the way.
+        new = case_links.set_link(page, "congress", link)
+        if new is None:
+            warn(f"{path} has no case-review strip and no <p class=\"article-date\">, Congress link skipped")
             continue
-        elif BOARD_LINK_END in page:
-            i = page.index(BOARD_LINK_END) + len(BOARD_LINK_END)
-            new = page[:i] + "\n  " + block + page[i:]
-        else:
-            m = STAMP.search(page)
-            if not m:
-                warn(f"{path} has no <p class=\"article-date\">, Congress line skipped")
-                continue
-            new = page[:m.end()] + "\n\n  " + block + page[m.end():]
         if new == page:
             continue
         written.append(path)
@@ -790,7 +770,7 @@ def write_page_links(rows: list, dry_run: bool) -> list:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(new)
     verb = "would get" if dry_run else "got"
-    print(f"Congress line: {len(written)} page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
+    print(f"Congress link: {len(written)} page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
     return written
 
 

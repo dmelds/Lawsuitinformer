@@ -67,14 +67,16 @@ line (the date and what closes) in place of the status. The first run replaces t
 <ul class="hp-cases">; later runs replace the block in place. The guide page
 and the name each row carries are in DIRECTORY.
 
-Each update page in PAGES carries one line under its "Last updated" stamp that
-points readers to the board, between <!-- LI-BOARD-LINK:BEGIN --> and
-<!-- LI-BOARD-LINK:END -->. The first run inserts it after the page's
-<p class="article-date">; later runs replace it in place, so an update page
-added to PAGES picks the line up on its next run and a change to the wording
-reaches every page at once. A page is written only when its line changed. The
-line is navigation, not content, so it never moves the page's dateModified or
-stamp; the workflow commits these pages separately with [skip lastmod].
+Each update page in PAGES carries one small link to the board, "One of N cases
+we track", between <!-- LI-BOARD-LINK:BEGIN --> and <!-- LI-BOARD-LINK:END -->.
+It shares one small line with the Congress and state board links, below the
+page's case-review strip (under the "Last updated" stamp on a page with no
+strip). case_links.py owns that line's shape and place; this script hands it
+the link. An update page added to PAGES picks the link up on its next run and
+a change to the wording reaches every page at once. A page is written only
+when its line changed. The line is navigation, not content, so it never moves
+the page's dateModified or stamp; the workflow commits these pages separately
+with [skip lastmod].
 
 The board's "Send them this page" button sits on the line after the hero strip. Its markup
 belongs to add_share_button.py; this script calls board_block() there and writes the same block
@@ -98,6 +100,8 @@ import re
 import sys
 from urllib.parse import quote
 
+import case_links
+
 SITE = "https://lawsuitinformer.com"
 OUT = "current-mass-tort-cases.html"
 HOME = "index.html"
@@ -105,10 +109,7 @@ HOME_ROWS = 5
 HOME_BEGIN = "<!-- LI-BOARD:BEGIN -->"
 HOME_END = "<!-- LI-BOARD:END -->"
 HOME_ANCHOR = "<!-- ===================== END CREDIBILITY STRIP ===================== -->"
-LINK_BEGIN = "<!-- LI-BOARD-LINK:BEGIN -->"
-LINK_END = "<!-- LI-BOARD-LINK:END -->"
-# The stamp paragraph on every update page; the line goes right after its closing </p>.
-LINK_ANCHOR = re.compile(r'<p class="article-date">.*?</p>', re.S)
+LINK_BEGIN, LINK_END = case_links.MARKS["board"]
 COUNTS = os.path.join("data", "mdl_counts.json")
 SHOW = 2            # entries shown before the "show more" fold
 WEEK = 7            # days: the "changed in the last 7 days" band
@@ -787,44 +788,25 @@ def write_home(rows: list, today: _dt.date, stamp: str, dry_run: bool) -> bool:
     return True
 
 
-# The board line opens "This case is one of N"; a page that covers many suits gets its own subject.
-LINK_SUBJECT = {"openai-lawsuits": "The OpenAI cases are"}
-
-
-def render_page_link(count: int, slug: str = "") -> str:
-    # Sits under the stamp and reads as part of it: same class, pulled up toward the stamp.
-    subject = LINK_SUBJECT.get(slug, "This case is")
-    return (f'{LINK_BEGIN}\n'
-            f'  <p class="article-date board-link" style="margin-top:-16px">{subject} one of {count} we track. '
-            f'<a href="current-mass-tort-cases">See where each one stands &rarr;</a></p>\n'
-            f'  {LINK_END}')
+# The board link reads "One of N cases we track"; a page that covers many suits reads "All N".
+LINK_HUBS = {"openai-lawsuits"}
 
 
 def write_page_links(count: int, dry_run: bool) -> list:
-    """Put the board line on every update page. Returns the files written (or that would be)."""
+    """Put the board link on every update page. Returns the files written (or that would be)."""
     written = []
     for slug, *_ in PAGES:
-        block = render_page_link(count, slug)
         path = f"{slug}.html"
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as fh:
             page = fh.read()
-        if LINK_BEGIN in page and LINK_END in page:
-            start = page.index(LINK_BEGIN)
-            # One line per page. A page uploaded from a copy that already carried the line can
-            # arrive with two blocks; every extra block goes, with the blank line before it, and
-            # the first one is rewritten in place.
-            extra = re.compile(r"\n*[ \t]*" + re.escape(LINK_BEGIN) + r".*?" + re.escape(LINK_END), re.S)
-            first_end = page.index(LINK_END, start) + len(LINK_END)
-            rest = extra.sub("", page[first_end:])
-            new = page[:start] + block + rest
-        else:
-            m = LINK_ANCHOR.search(page)
-            if not m:
-                print(f"::warning::{path} has no <p class=\"article-date\">, board line skipped")
-                continue
-            new = page[:m.end()] + "\n\n  " + block + page[m.end():]
+        # case_links rebuilds the page's whole link line: one block per board, below the
+        # case-review strip. A page uploaded from an old copy is converted on the way.
+        new = case_links.set_link(page, "board", case_links.board_link(count, hub=slug in LINK_HUBS))
+        if new is None:
+            print(f"::warning::{path} has no case-review strip and no <p class=\"article-date\">, board link skipped")
+            continue
         if new == page:
             continue
         written.append(path)
@@ -832,7 +814,7 @@ def write_page_links(count: int, dry_run: bool) -> list:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(new)
     verb = "would get" if dry_run else "got"
-    print(f"board line: {len(written)} update page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
+    print(f"board link: {len(written)} update page(s) {verb} it" + (": " + ", ".join(written) if written else ""))
     return written
 
 
