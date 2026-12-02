@@ -24,12 +24,45 @@ name: Sync staging
 # When it runs:
 #   - after each push to main, once the other workflows on main have finished,
 #     so one sync picks up the merge and the generator commits together
-#   - hourly, to pick up commits from the scheduled and hand-run workflows
-#     (commits pushed by a workflow do not fire the push trigger)
+#   - as soon as any workflow that commits to main finishes a run on main.
+#     A commit pushed by a workflow does not fire the push trigger, so the
+#     scheduled and hand-run boards and generators reach staging this way.
+#     A run with nothing to bring over ends in about 10 seconds.
+#   - hourly, as a backstop. GitHub runs the hourly schedule late or skips it
+#     when it is busy, so the schedule alone left staging behind for hours.
 #   - by hand from the Actions tab
+#
+# The names under workflow_run must match each workflow's own "name:" line.
+# Add a new workflow here when it commits to main.
 
 on:
   push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - Case Dockets
+      - Congress board
+      - CTA Events
+      - Fold Update Page Tops
+      - Footer Attorney Line
+      - Footer Layout
+      - Generate feed
+      - Generate OG images
+      - Generate Redirects
+      - Generate Search Index
+      - Generate sitemap
+      - Month roll
+      - Normalize filing PDF metadata
+      - Perf - Critical CSS
+      - Question box
+      - Share button
+      - Signup boxes
+      - State board
+      - Status board
+      - Strip dead Clicky handlers
+      - Time-of-day Theme
+      - UTM Sweep
+    types: [completed]
     branches: [main]
   schedule:
     - cron: '47 * * * *'
