@@ -96,7 +96,7 @@ window.SEARCH_INDEX = [
     text: "Lawsuits alleging long-term Depo-Provera birth control injection use is linked to meningioma brain tumors. Federal MDL 3140 in the Northern District of Florida, FDA's December 2025 label change, medroxyprogesterone acetate, Pfizer."
   },
   {
-    title: "PFAS Lawsuit Update November 2026",
+    title: "PFAS Lawsuit Update December 2026",
     url: "pfas-water-contamination-lawsuit-update",
     category: "News and Analysis",
     text: "pfas water contamination lawsuit update current litigation settlement status afff mdl 2873 public system claims individual injury explained forever chemicals health risks lawsuits page recent developments simple terms vs june 2026 how firefighting foam fits settlements what they may not cover concerns people commonly research why can take years records matter common questions ask explore related topics request case review drinking rules changing surge out cannot replace broad protections there individuals same do end every possible claim does relate deadlines should systems aware pages conditions broader exposure illness more news analysis about author david meldofsky california licensed attorney founder informer last updated july 11 continue raise who pay testing treatment cleanup alleged harms explains has happened recently differ into picture affected communities want understand before reading headlines background also toxic environmental"
@@ -1338,7 +1338,7 @@ window.SEARCH_INDEX = [
     text: "camp lejeune water contamination lawsuit status first trial october 26 2026 mousser fancher kidney cancer november 9 boyle bellwether filing deadline august 10 2024 no new claims navy but lawsuits still being filed 3796 complaints 408500 administrative claims elective option settlement program offers denied september 27 deadline foster law motion jones justice act eastern district north carolina myers dever flanagan muster rolls digitized marine corps records statutory cap attorney fees 20 25 percent what to watch next toxic water lawsuits illnesses pfas drinking disease leukemia bladder non-hodgkin lymphoma parkinsons"
   },
   {
-    title: "AFFF Lawsuit Update November 2026: MDL 2873 Status",
+    title: "AFFF Lawsuit Update December 2026: MDL 2873 Status",
     url: "afff-lawsuit-updates",
     category: "Legal Guide",
     text: "afff lawsuit updates update august 2026 mdl 2873 status where firefighting foam litigation stands 15 246 cases before judge gergel vacated bellwether date why water settlements did not cover personal injury now billions already paid reach claimants recent developments pool trial what people often watch next how page fits main related topics find out if may have case exposure pfas contamination kidney cancer testicular deadlines state trials about author david meldofsky california licensed attorney last updated 14 unusual position been settle utility claims one dollar went person track whole remaining story has waiting since first was general legal education advice reports still moving nothing here evaluates any individual reader claim creates client relationship federal proceeding re aqueous film forming foams products liability no sits richard district south carolina consolidated 2018 largest active mdls country reported counts put near pending against roughly 19 822 total ever docketed filings kept coming count grew through 2025 into while matters resolved closed which figures moved different directions forever chemicals"
