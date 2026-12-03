@@ -1,6 +1,6 @@
-{"report_date": "2026-11-02",
- "mdls": {"2738": {"pending": 69376, "prior": 69340}, "2741": {"pending": 916, "prior": 1104}, "2753": {"pending": 91, "prior": 101},
-          "2846": {"pending": 23299, "prior": 23324}, "2873": {"pending": 15270, "prior": 15264}, "3004": {"pending": 6635, "prior": 6602},
-          "3029": {"pending": 2486, "prior": 2479}, "3043": {"pending": 113, "prior": 113}, "3047": {"pending": 4309, "prior": 3824},
-          "3060": {"pending": 12743, "prior": 12381}, "3092": {"pending": 2016, "prior": 2022}, "3094": {"pending": 4082, "prior": 4025},
-          "3101": {"pending": 286, "prior": 497}, "3140": {"pending": 6413, "prior": 6412}, "3163": {"pending": 278, "prior": 247}, "3166": {"pending": 196, "prior": 180}}}
+{"report_date": "2026-12-01",
+ "mdls": {"2738": {"pending": 69383, "prior": 69376}, "2741": {"pending": 917, "prior": 916}, "2753": {"pending": 84, "prior": 91},
+          "2846": {"pending": 23335, "prior": 23299}, "2873": {"pending": 15273, "prior": 15270}, "3004": {"pending": 6640, "prior": 6635},
+          "3029": {"pending": 2495, "prior": 2486}, "3043": {"pending": 113, "prior": 113}, "3047": {"pending": 4738, "prior": 4309},
+          "3060": {"pending": 12975, "prior": 12743}, "3092": {"pending": 2016, "prior": 2016}, "3094": {"pending": 4182, "prior": 4082},
+          "3101": {"pending": 267, "prior": 286}, "3140": {"pending": 6502, "prior": 6413}, "3163": {"pending": 310, "prior": 278}, "3166": {"pending": 203, "prior": 196}}}
