@@ -143,6 +143,19 @@ WARN   More than STRIP_MAX words stand between the <h1> and the hero action
        clear this warning. Pages in STRIP_EXEMPT are the four case guides
        fold_update_tops.py leaves with their boxes open.
 
+WARN   No heading or FAQ question answers one of the three things readers
+       search by name: what a case could pay, who can still file, and the
+       deadline to file (READER_QUESTIONS below). Added 2026-12-03. An
+       update page reports the court and can go months without saying any
+       of the three. The Suboxone update page did for eight weeks: Yahoo's
+       related searches on its update query were payout per person,
+       deadline and who can still join, the page had no heading for any of
+       them, and Bing showed it 26 times in 28 days while the other update
+       pages averaged over a thousand. The fix is a short section per
+       missing question, sourced from the case's main page FAQ. Only
+       headings and FAQ questions count, since a search engine and an AI
+       answer both read those first.
+
 LAYOUT_EXEMPT pages get the entry and link rules only, as warnings
 (openai-lawsuits is a hub whose Recent Developments list doubles as the AI
 litigation's dev-list, with month-only entries the board skips on purpose).
@@ -556,6 +569,16 @@ STRIP_MAX = 200
 STRIP_EXEMPT = {"character-ai-lawsuit", "roblox-lawsuit",
                 "camp-lejeune-water-contamination-lawsuit", "baby-food-lawsuit-settlement"}
 STRIP_DIV = re.compile(r'<div\b[^>]*class="[^"]*\bhero-action-strip\b', re.I)
+# What a reader asks an update page by name. A heading (h2, h3, summary) or a FAQPage
+# question has to match each one.
+READER_QUESTIONS = (
+    ("what a case could pay", re.compile(r"how much|pay ?outs?\b|per person|\bpays?\b|\bpaid\b|worth|compensation", re.I)),
+    ("who can still file", re.compile(r"qualif|who can|who may|still file|too late|eligib|"
+                                      r"can (?:you|i) (?:still )?(?:file|sue|join)", re.I)),
+    ("the deadline to file", re.compile(r"deadline|time limit|statute of limitations|how long do", re.I)),
+)
+QUESTION_HEAD = re.compile(r"<(h2|h3|summary)\b[^>]*>(.*?)</\1\s*>", re.S | re.I)
+QUESTION_FAQ = re.compile(r'"@type"\s*:\s*"Question"\s*,\s*"name"\s*:\s*"([^"]+)"')
 
 DEV_UL = re.compile(r'<ul\b[^>]*class="[^"]*\bdev-list\b[^"]*"[^>]*>(.*?)</ul>', re.S | re.I)
 DEV_LI = re.compile(r"<li\b([^>]*)>(.*?)(?=<li\b|$)", re.S | re.I)
@@ -741,6 +764,13 @@ def update_page(path, html, title, dm_raw, mt, today_ymd=None):
             warnings.append(f"{n} words stand between the h1 and the case review buttons (over {STRIP_MAX}): "
                             f"rewrite the opening in place, merge paragraphs or move one below the buttons; "
                             f"leave the buttons themselves as they are")
+
+    heads = " | ".join(text(m.group(2)) for m in QUESTION_HEAD.finditer(main_html))
+    heads += " | " + " | ".join(QUESTION_FAQ.findall(html))
+    missing = [name for name, rx in READER_QUESTIONS if not rx.search(heads)]
+    if missing:
+        warnings.append("no heading or FAQ question answers " + ", ".join(missing)
+                        + ": add a short section for each, sourced from the case's main page FAQ")
 
     return errors, warnings
 
