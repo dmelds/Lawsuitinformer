@@ -40,12 +40,16 @@ TITLES = {
         "Baggaley v. Roblox Complaint",
     "british-columbia-v-altman-complaint.pdf":
         "British Columbia v. Altman Complaint",
+    "california-v-openai-complaint.pdf":
+        "California v. OpenAI Complaint (Hugging Face Hack)",
     "carrier-v-openai-complaint.pdf":
         "Carrier v. OpenAI Complaint",
     "dunn-v-activision-blizzard-complaint.pdf":
         "Dunn v. Activision Blizzard Complaint",
     "doe-v-openai-foundation-complaint.pdf":
         "Doe v. OpenAI Foundation Class Action Complaint",
+    "emma-doe-v-google-complaint.pdf":
+        "Emma Doe v. Google Complaint",
     "florida-ag-v-openai-complaint.pdf":
         "Florida v. OpenAI Complaint",
     "hoge-v-monsanto-summary-judgment-order.pdf":
@@ -62,6 +66,10 @@ TITLES = {
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
     "new-york-v-3m-pfas-complaint.pdf":
         "New York v. 3M PFAS Complaint",
+    "oregon-v-openai-complaint.pdf":
+        "Oregon v. OpenAI Complaint",
+    "oregon-v-spacex-grok-complaint.pdf":
+        "Oregon v. SpaceX Grok Complaint",
     "parish-v-openai-complaint.pdf":
         "Parish v. OpenAI Complaint",
     "raine-v-openai-complaint.pdf":
@@ -78,6 +86,8 @@ TITLES = {
         "Turner-Scott v. OpenAI Complaint",
     "wan-v-openai-complaint.pdf":
         "Wan v. OpenAI Complaint",
+    "west-virginia-v-snap-complaint.pdf":
+        "West Virginia v. Snap Complaint",
 }
 
 # Wiped on every filing. Third-party drafter names and inherited SEO
