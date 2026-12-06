@@ -1,0 +1,86 @@
+name: Cite links
+
+# Puts the "Cite this case" box on the case pages listed in add_cite_links.py CASES, and the
+# Copy link block on every page that carries dated entries (a dev-list with <li id="dev-...">).
+# It takes each off a page that no longer qualifies. It runs when the script or this workflow
+# changes on main, and on demand. The script writes a page only when its block changed, so a
+# run with nothing new commits nothing.
+#
+# Neither block changes a fact on a page, so the commit carries [skip lastmod]: no page's
+# <lastmod>, dateModified or Last updated stamp moves for it. [skip actions] keeps the commit
+# from re-triggering this or any other push workflow. The merge that brings this file to main
+# must NOT carry [skip actions] in its title, or this run never starts.
+#
+# The Copy link button is drawn when a page loads, so a dated entry added later needs no run.
+# A brand-new page with dated entries does: run this workflow once after it reaches main.
+#
+# The script fails the run when a listed case page is missing, has lost the embedded complaint
+# or the Sources heading the box goes next to, or names a filing that is not in case-filings/.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'add_cite_links.py'
+      - '.github/workflows/cite-links.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (list the pages that would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cite-links
+  cancel-in-progress: false
+
+jobs:
+  cite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Place the blocks
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python add_cite_links.py --dry-run
+          else
+            python add_cite_links.py
+          fi
+
+      - name: Check dates
+        if: ${{ inputs.dry_run != true }}
+        run: python check_date_consistency.py --strict
+
+      - name: Commit if changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Cite boxes and Copy link blocks unchanged."
+            exit 0
+          fi
+          git commit -m "Add Cite this case boxes and Copy link on dated entries [skip lastmod] [skip actions]"
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
