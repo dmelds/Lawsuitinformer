@@ -1,5 +1,6 @@
 # BEGIN BLOCKED REPO TOOLING (managed by generate_redirects.py - do not edit)
 /add_case_dockets.py  /404.html  404!
+/add_cite_links.py  /404.html  404!
 /add_cta_events.py  /404.html  404!
 /add_question_box.py  /404.html  404!
 /add_share_button.py  /404.html  404!
