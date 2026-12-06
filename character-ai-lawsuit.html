@@ -1139,5 +1139,95 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 })();
 </script>
 <!-- LI-DARK-JS:END -->
+<!-- LI-ENTRY-LINK:BEGIN -->
+<style id="li-entry-link-css">
+.dev-list>li:target{outline:2px solid var(--link);outline-offset:6px;border-radius:4px}
+.li-entry-link{margin-left:6px;padding:1px 10px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--link);font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;cursor:pointer;opacity:0}
+.dev-list>li:hover>.li-entry-link,.li-entry-link:focus-visible,.li-entry-link.is-done{opacity:1}
+.li-entry-link:hover{background:var(--link);color:var(--bg)}
+.li-entry-link:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-entry-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media print{.li-entry-link{display:none}}
+</style>
+<script>
+(function(){
+  if (window.__liEntryLink) return; window.__liEntryLink = true;
+  var LABEL = 'Copy link', DONE = 'Link copied', BAR = 'Link is in the address bar';
+  function base(){
+    var canon = document.querySelector('link[rel="canonical"]');
+    return ((canon && canon.href) || (location.origin + location.pathname)).split('#')[0].split('?')[0];
+  }
+  function reveal(){
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    if (id.indexOf('dev-') !== 0) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var opened = false;
+    for (var p = el.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      if (p.tagName === 'DETAILS' && !p.open) { p.open = true; opened = true; }
+    }
+    if (opened && el.scrollIntoView) el.scrollIntoView();
+  }
+  function boot(){
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+    var items = document.querySelectorAll('.dev-list > li[id^="dev-"]');
+    if (!items.length) return;
+    var page = base().replace(/\/+$/, '').split('/').pop() || 'home';
+    var live = document.createElement('p');
+    live.className = 'li-entry-status';
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    document.body.appendChild(live);
+    Array.prototype.forEach.call(items, function(li){
+      if (li.querySelector('.li-entry-link')) return;
+      var time = li.querySelector('time');
+      var when = time ? time.textContent.replace(/\s+/g, ' ').trim() : '';
+      var btn = document.createElement('button');
+      var timer = null;
+      btn.type = 'button';
+      btn.className = 'li-entry-link';
+      btn.textContent = LABEL;
+      btn.setAttribute('aria-label', when ? 'Copy link to the ' + when + ' entry' : 'Copy link to this entry');
+      function say(text){
+        btn.textContent = text;
+        btn.classList.add('is-done');
+        live.textContent = text + '.';
+        clearTimeout(timer);
+        timer = setTimeout(function(){
+          btn.textContent = LABEL; btn.classList.remove('is-done'); live.textContent = '';
+        }, 2500);
+      }
+      function oldCopy(url){
+        var ok = false, ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta); btn.focus();
+        return ok;
+      }
+      btn.addEventListener('click', function(){
+        var url = base() + '#' + li.id;
+        function done(){ say(DONE); }
+        function inBar(){ location.hash = li.id; say(BAR); }
+        function fallback(){ if (oldCopy(url)) done(); else inBar(); }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'entry_link', {item_id: page, entry_id: li.id, entry_kind: li.getAttribute('data-kind') || ''});
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+        } else { fallback(); }
+      });
+      li.appendChild(document.createTextNode(' '));
+      li.appendChild(btn);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-ENTRY-LINK:END -->
 </body>
 </html>
