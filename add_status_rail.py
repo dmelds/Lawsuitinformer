@@ -5,7 +5,7 @@ Put the status rail on the update pages, and keep it current.
 What it is. One small block per update page that says where the case stands: the status,
 the next court date, and the newest dated entry. On a phone it is a short card under the
 case-review buttons, so a reader sees where the case stands before the long sections. On a
-wide screen (1280px and up) the same block moves into the empty space to the right of the
+wide screen (1180px and up) the same block moves into the empty space to the right of the
 text and stays in view while the reader scrolls. There it also carries links to the page's
 main sections and one case-review button.
 
@@ -109,8 +109,10 @@ LEAD_MAX = 150          # characters of the newest entry's lead sentence
 # the gate on 12/7/26 because the line ran into the verbs of the Latest line.
 NEXT_LABEL = "Expected next"
 
-# Below 1280px the block is a card in the text column. From 1280px the page is 1080px wide
-# with a 680px column in the middle, and the rail takes the 232px to the right of it. The
+# Below 1180px the block is a card in the text column. From 1180px the page is 1080px wide
+# with a 680px column in the middle, and the rail takes 212px to the right of it, 24px from
+# the column. The cutoff was 1280px with a 232px rail until 12/7/26, when a 1,204px Safari
+# window on a laptop got the card instead of the rail. The
 # rail is placed against <main>, not against its parent: the PFAS update page wraps its text
 # in a div, and a child-only rule left the rail in the column there.
 CSS = """<style id="li-rail-css">
@@ -125,9 +127,9 @@ CSS = """<style id="li-rail-css">
 .li-rail a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}
 .li-rail a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .li-rail .li-rail-wide{display:none}
-@media (min-width:1280px){
+@media (min-width:1180px){
 html main.content-page{position:relative}
-html main.content-page aside.li-rail{position:absolute;top:0;bottom:0;left:calc(50% + 372px);width:232px;max-width:none;margin:0;padding-top:52px;box-sizing:border-box;pointer-events:none}
+html main.content-page aside.li-rail{position:absolute;top:0;bottom:0;left:calc(50% + 364px);width:212px;max-width:none;margin:0;padding-top:52px;box-sizing:border-box;pointer-events:none}
 .li-rail-in{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:16px 16px 14px;pointer-events:auto}
 .li-rail .li-rail-wide{display:block}
 .li-rail .li-rail-row{margin-bottom:10px}
