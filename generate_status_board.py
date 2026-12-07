@@ -100,7 +100,10 @@ import re
 import sys
 from urllib.parse import quote
 
-import case_links
+# case_links.py sits beside this file. network-ops informer_digest.py loads this module
+# from a clone with importlib, where the clone is not on sys.path, so add this folder first.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import case_links  # noqa: E402
 
 SITE = "https://lawsuitinformer.com"
 OUT = "current-mass-tort-cases.html"
