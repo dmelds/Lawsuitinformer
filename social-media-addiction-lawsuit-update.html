@@ -320,6 +320,50 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
 @media (prefers-reduced-motion:reduce){details.page-disclosure>summary::after{transition:none}}
 </style>
 <!-- LI-FOLD-CSS:END -->
+<!-- LI-RAIL-CSS:BEGIN -->
+<style id="li-rail-css">
+.li-rail{margin:0 auto 28px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink)}
+.li-rail-in{padding:14px 16px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius)}
+.li-rail .li-rail-name{margin:0 0 8px;padding:0;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.li-rail .li-rail-row{margin:0 0 6px;padding:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink)}
+.li-rail .li-rail-row:last-of-type{margin-bottom:0}
+.li-rail .li-rail-k{margin-right:6px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.li-rail .li-rail-status{font-weight:600;color:var(--ink-strong)}
+.li-rail a{color:var(--link);border-bottom:1px solid rgba(176,74,47,.3);text-decoration:none}
+.li-rail a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}
+.li-rail a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.li-rail .li-rail-wide{display:none}
+@media (min-width:1280px){
+html main.content-page{position:relative}
+html main.content-page aside.li-rail{position:absolute;top:0;bottom:0;left:calc(50% + 372px);width:232px;max-width:none;margin:0;padding-top:52px;box-sizing:border-box;pointer-events:none}
+.li-rail-in{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:16px 16px 14px;pointer-events:auto}
+.li-rail .li-rail-wide{display:block}
+.li-rail .li-rail-row{margin-bottom:10px}
+.li-rail .li-rail-k{display:block;margin:0 0 1px}
+.content-page .li-rail ul.li-rail-jump{list-style:none;max-width:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}
+.li-rail .li-rail-jump li{margin:0 0 6px;padding:0;font-family:var(--sans);font-size:13.5px;line-height:1.4}
+.li-rail a.li-rail-btn{display:flex;align-items:center;justify-content:center;margin:14px 0 0;padding:11px 12px;min-height:44px;box-sizing:border-box;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.3;text-align:center}
+.li-rail a.li-rail-btn:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306}
+.li-rail p.li-rail-note{margin:8px 0 0;padding:0;font-family:var(--sans);font-size:11.5px;line-height:1.45;color:var(--ink-muted)}
+}
+@media print{.li-rail{display:none}}
+</style>
+<!-- LI-RAIL-CSS:END -->
+<!-- LI-TIDY-CSS:BEGIN -->
+<style id="li-tidy-css">
+html .content-page ul.dev-list.is-tidy{list-style:none;padding-left:0}
+html .content-page ul.dev-list.is-tidy>li{margin:0 0 20px;padding:0 0 0 14px;border-left:2px solid var(--rule)}
+html .content-page ul.dev-list.is-tidy>li.dev-key{border-left-color:var(--amber)}
+.dev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 3px;font-family:var(--sans);font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.dev-head .dev-kind{font-weight:700;color:var(--ink-strong)}
+.li-folded{display:none!important}
+.li-more{display:block;margin:4px auto 28px;padding:11px 22px;min-height:44px;border:1px solid var(--border-strong);border-radius:999px;background:transparent;color:var(--link);font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.3;cursor:pointer}
+.content-page>.li-more,.content-page .container>.li-more{max-width:680px}
+.li-more:hover{background:var(--bg-alt)}
+.li-more:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media print{.li-folded{display:list-item!important}.li-more{display:none}}
+</style>
+<!-- LI-TIDY-CSS:END -->
 </head>
 
 <body>
@@ -454,6 +498,23 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
     <!-- LI-STATE-LINK:END -->
   </p>
   <!-- LI-CASE-LINKS:END -->
+  <!-- LI-RAIL:BEGIN -->
+  <aside class="li-rail" aria-label="Case status">
+    <div class="li-rail-in">
+      <p class="li-rail-name">Social Media Addiction</p>
+      <p class="li-rail-row"><span class="li-rail-k">Status</span> <span class="li-rail-status">Trial set</span></p>
+      <p class="li-rail-row"><span class="li-rail-k">Expected next</span> <time datetime="2026-12-14">December 14</time>: Pretrial conference for the first federal school district trial.</p>
+      <p class="li-rail-row"><span class="li-rail-k">Latest</span> <a href="#dev-2026-12-02-idaho-tiktok"><time datetime="2026-12-02">December 2</time></a>: Idaho sued TikTok over its effect on children.</p>
+      <ul class="li-rail-jump li-rail-wide">
+        <li><a href="#where-it-stands">Where it stands</a></li>
+        <li><a href="#recent-developments">What happened recently</a></li>
+        <li><a href="#whats-next">What to watch next</a></li>
+      </ul>
+      <a class="li-rail-btn li-rail-wide" href="https://lawsuit.center/social-media-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=social_media&amp;utm_content=smupd_rail" rel="noopener">Ask for a free case review</a>
+      <p class="li-rail-note li-rail-wide">Free review. Submitting does not create an attorney-client relationship.</p>
+    </div>
+  </aside>
+  <!-- LI-RAIL:END -->
 
   <div class="info-box crisis-resource-box">
     <p><strong>If you or someone you know is struggling:</strong></p>
@@ -1400,5 +1461,114 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
 })();
 </script>
 <!-- LI-ENTRY-LINK:END -->
+<!-- LI-TIDY:BEGIN -->
+<script>
+/* Update page tidy (add_update_tidy.py). Folds the dated list after its 8 newest entries and
+   the Sources list after its first 3, and gives each dated entry a kind-and-date header.
+   Nothing is removed from the page: with scripts off everything shows, and a link to a
+   folded item opens its fold first. */
+(function () {
+  if (window.__liTidy) return; window.__liTidy = true;
+  var KIND = {order: 'Order', ruling: 'Ruling', filing: 'Filing', count: 'Case count',
+    settlement: 'Settlement', hearing: 'Hearing', verdict: 'Verdict', trial: 'Trial',
+    deadline: 'Court deadline', congress: 'Congress'};
+  var KEY = {ruling: 1, verdict: 1, settlement: 1, trial: 1};
+  var folds = [];
+  function target(id) {
+    if (!id) return null;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return document.getElementById(id);
+  }
+  function heads(list) {
+    var items = list.children;
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i], t = li.firstElementChild;
+      if (!t || t.tagName !== 'TIME') continue;
+      var sep = t.nextSibling;
+      if (!sep || sep.nodeType !== 3 || !/^\s*,\s*$/.test(sep.nodeValue)) continue;
+      var lead = sep.nextSibling;
+      if (!lead || lead.nodeType !== 1 || lead.tagName !== 'STRONG') continue;
+      var head = document.createElement('span');
+      head.className = 'dev-head';
+      var k = li.getAttribute('data-kind');
+      if (KIND[k]) {
+        var kind = document.createElement('span');
+        kind.className = 'dev-kind';
+        kind.textContent = KIND[k];
+        head.appendChild(kind);
+        head.appendChild(document.createTextNode(' '));
+      }
+      if (KEY[k]) li.className = (li.className ? li.className + ' ' : '') + 'dev-key';
+      li.insertBefore(head, t);
+      head.appendChild(t);
+      li.removeChild(sep);
+      var walk = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT, null), n = walk.nextNode();
+      while (n && !/\S/.test(n.nodeValue)) n = walk.nextNode();
+      if (n) n.nodeValue = n.nodeValue.replace(/^(\s*)([a-z])(?![A-Z])/, function (m, a, b) { return a + b.toUpperCase(); });
+    }
+    list.className += ' is-tidy';
+  }
+  function fold(list, show, label) {
+    var items = list.children;
+    if (items.length <= show + 1) return;
+    var hidden = [];
+    for (var i = show; i < items.length; i++) hidden.push(items[i]);
+    function holds(el) {
+      if (!el) return false;
+      for (var j = 0; j < hidden.length; j++) { if (hidden[j] === el || hidden[j].contains(el)) return true; }
+      return false;
+    }
+    var f = {holds: holds, open: null};
+    folds.push(f);
+    if (holds(target(location.hash.slice(1)))) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'li-more';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = label(hidden.length);
+    for (var h = 0; h < hidden.length; h++) hidden[h].className = (hidden[h].className ? hidden[h].className + ' ' : '') + 'li-folded';
+    f.open = function () {
+      for (var o = 0; o < hidden.length; o++) hidden[o].className = hidden[o].className.replace(/(^|\s)li-folded(?=\s|$)/, '').replace(/^\s+|\s+$/g, '');
+      if (btn.parentNode) btn.parentNode.removeChild(btn);
+      f.open = null;
+    };
+    list.parentNode.insertBefore(btn, list.nextSibling);
+    btn.addEventListener('click', function () {
+      f.open();
+      hidden[0].setAttribute('tabindex', '-1');
+      hidden[0].focus();
+    });
+  }
+  function openFor(el) {
+    var opened = false;
+    for (var i = 0; i < folds.length; i++) { if (folds[i].open && folds[i].holds(el)) { folds[i].open(); opened = true; } }
+    return opened;
+  }
+  var dev = document.querySelector('main ul.dev-list');
+  if (dev) {
+    heads(dev);
+    fold(dev, 8, function (n) { return 'See ' + n + ' earlier development' + (n === 1 ? '' : 's'); });
+  }
+  var hs = document.querySelectorAll('main h2'), src = null;
+  for (var i = 0; i < hs.length; i++) {
+    if (hs[i].id === 'sources' || /^\s*sources\b/i.test(hs[i].textContent)) { src = hs[i]; break; }
+  }
+  for (var el = src && src.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+    if (el.tagName === 'UL' || el.tagName === 'OL') {
+      fold(el, 3, function (n) { return 'See ' + n + ' more source' + (n === 1 ? '' : 's'); });
+      break;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) openFor(target(a.getAttribute('href').slice(1)));
+  }, true);
+  window.addEventListener('hashchange', function () {
+    var el = target(location.hash.slice(1));
+    if (openFor(el) && el.scrollIntoView) el.scrollIntoView();
+  });
+})();
+</script>
+<!-- LI-TIDY:END -->
 </body>
 </html>
