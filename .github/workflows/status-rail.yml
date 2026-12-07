@@ -1,0 +1,110 @@
+name: Status rail and update page folds
+
+# Keeps the status rail on the update pages current. The rail is the small block that says
+# where a case stands (status, next date, newest dated entry). On a phone it is a card under
+# the case-review buttons. On a wide screen it sits to the right of the text and stays in
+# view, with links to the page's sections and one case-review button. add_status_rail.py
+# builds it from each page's own li:status and li:next metas and its dated entries, so
+# nothing in it is written by hand.
+#
+# The same run puts on the folds (add_update_tidy.py): the dated list shows its 8 newest
+# entries and the Sources list its first 3, each entry gets a kind-and-date header, and the
+# rest of each list opens with one button. They change no word in the page source. They
+# go on and come off with the rail, page by page, so a page under a test read gets neither.
+#
+# It runs when an update page changes on main (a new status, next date or dated entry
+# changes the rail), when the script or this workflow changes, once a day, and on demand.
+# The daily run does two things a push cannot: it drops a next date the morning after it
+# passes, and it puts the rail on a page listed in the script's HOLD the first morning after
+# its date. The script writes a page only when its block changed, so a run with nothing new
+# commits nothing.
+#
+# The rail is navigation, so the commit carries [skip lastmod]: no page's <lastmod>,
+# dateModified or Last updated stamp moves for it. [skip actions] keeps the commit from
+# re-triggering this or any other push workflow. The merge that brings this file to main
+# must NOT carry [skip actions] in its title, or the first run never starts.
+#
+# The script fails the run when a listed page is missing, has nothing to show, has no place
+# for the rail, links to an id the page does not have, or reuses a slot.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*-update.html'
+      - '*-updates.html'
+      - 'recent-developments-hernia-mesh-litigation.html'
+      - 'character-ai-lawsuit.html'
+      - 'roblox-lawsuit.html'
+      - 'camp-lejeune-water-contamination-lawsuit.html'
+      - 'baby-food-lawsuit-settlement.html'
+      - 'generate_status_board.py'
+      - 'add_status_rail.py'
+      - 'add_update_tidy.py'
+      - '.github/workflows/status-rail.yml'
+  schedule:
+    # 12:53 UTC is 7:53 am Bogotá, after the status board's own daily run at 12:41 UTC.
+    - cron: '53 12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (list the pages that would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-rail
+  cancel-in-progress: false
+
+jobs:
+  rail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Build the rails and the folds
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python add_status_rail.py --dry-run
+            python add_update_tidy.py --dry-run
+          else
+            python add_status_rail.py
+            python add_update_tidy.py
+          fi
+
+      - name: Check dates
+        if: ${{ inputs.dry_run != true }}
+        run: python check_date_consistency.py --strict
+
+      - name: Commit if changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Status rails and folds unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh the status rail and folds on the update pages [skip lastmod] [skip actions]"
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
