@@ -66,8 +66,12 @@ BOARD_SLUG = "current-mass-tort-cases"
 # are still separate tap targets.
 P_STYLE = ("display:flex;flex-wrap:wrap;gap:4px 22px;margin:{margin};"
            "font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--ink-muted)")
-MARGIN_AFTER_STRIP = "0 0 28px"      # the strip's own 28px bottom margin sits above it
-MARGIN_UNDER_STAMP = "-12px 0 24px"  # pulled up to read as part of the stamp block
+# Side margins are auto, not 0 (changed 12/7/26). style.css centers the 680px text
+# column on a wide screen with auto side margins, and an inline "0" overrode them:
+# the line sat 180px left of the column on every desktop page that carries it.
+# On a phone the line fills the width, so auto changes nothing there.
+MARGIN_AFTER_STRIP = "0 auto 28px"      # the strip's own 28px bottom margin sits above it
+MARGIN_UNDER_STAMP = "-12px auto 24px"  # pulled up to read as part of the stamp block
 A_STYLE = "color:inherit;border-bottom-color:var(--border-strong)"
 
 STAMP = re.compile(r'<p class="article-date">.*?</p>', re.S)
