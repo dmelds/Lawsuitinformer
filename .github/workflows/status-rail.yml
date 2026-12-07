@@ -1,4 +1,4 @@
-name: Status rail
+name: Status rail and update page folds
 
 # Keeps the status rail on the update pages current. The rail is the small block that says
 # where a case stands (status, next date, newest dated entry). On a phone it is a card under
@@ -6,6 +6,11 @@ name: Status rail
 # view, with links to the page's sections and one case-review button. add_status_rail.py
 # builds it from each page's own li:status and li:next metas and its dated entries, so
 # nothing in it is written by hand.
+#
+# The same run puts on the folds (add_update_tidy.py): the dated list shows its 8 newest
+# entries and the Sources list its first 3, each entry gets a kind-and-date header, and the
+# rest of each list opens with one button. They change no word in the page source. They
+# go on and come off with the rail, page by page, so a page under a test read gets neither.
 #
 # It runs when an update page changes on main (a new status, next date or dated entry
 # changes the rail), when the script or this workflow changes, once a day, and on demand.
@@ -35,6 +40,7 @@ on:
       - 'baby-food-lawsuit-settlement.html'
       - 'generate_status_board.py'
       - 'add_status_rail.py'
+      - 'add_update_tidy.py'
       - '.github/workflows/status-rail.yml'
   schedule:
     # 12:53 UTC is 7:53 am Bogotá, after the status board's own daily run at 12:41 UTC.
@@ -65,12 +71,14 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build the rails
+      - name: Build the rails and the folds
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python add_status_rail.py --dry-run
+            python add_update_tidy.py --dry-run
           else
             python add_status_rail.py
+            python add_update_tidy.py
           fi
 
       - name: Check dates
@@ -84,10 +92,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u -- '*.html'
           if git diff --cached --quiet; then
-            echo "Status rails unchanged."
+            echo "Status rails and folds unchanged."
             exit 0
           fi
-          git commit -m "Refresh the status rail on the update pages [skip lastmod] [skip actions]"
+          git commit -m "Refresh the status rail and folds on the update pages [skip lastmod] [skip actions]"
           BRANCH="$(git branch --show-current)"
           for attempt in 1 2 3 4 5; do
             if git pull --rebase origin "$BRANCH" && git push; then
