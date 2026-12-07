@@ -115,7 +115,12 @@ WARN   li:next is missing on a page whose status is not closed, or its date is
        passed on the editor's clock.
 WARN   The page has li:status but no dev-list.
 WARN   The section holding the dev-list (its H2 to the next H2) runs over
-       DEV_SECTION_MAX words.
+       DEV_SECTION_MAX words. The weekly email signup box (LI-SIGNUP, written
+       by add_signup_boxes.py) is left out of the count, changed 2026-12-07:
+       it sits inside that section on 21 pages and added 130 to 136 words of
+       form text to each count. The talc updates page read 1,094 words with
+       it and 963 without, so the warning asked for entries to be cut when
+       only the box had pushed the section over.
 WARN   Detail boxes (id="dev-...-detail") for entries more than DETAIL_DAYS
        days older than dateModified. Keep the one-line entry and its id; cut
        the box and its "More" link.
@@ -556,6 +561,8 @@ def scan(path, now_ym=None, today_ymd=None):
 KINDS = {"order", "ruling", "settlement", "filing", "trial", "verdict", "count",
          "deadline", "hearing", "congress", "other"}
 DEV_SECTION_MAX = 1000
+# Generated signup box, left out of the dev-list section count (see the docstring).
+SIGNUP_BLOCK = re.compile(r"<!--\s*LI-SIGNUP:BEGIN\s*-->.*?<!--\s*LI-SIGNUP:END\s*-->", re.S)
 DETAIL_DAYS = 90
 TAKEAWAYS_MAX = 4
 # "warn" today. Set to "error" once month_roll.py stamp/restamp require an
@@ -698,7 +705,7 @@ def update_page(path, html, title, dm_raw, mt, today_ymd=None):
         after = [h for h in heads if h[0] > pos]
         start = before[-1][0] if before else 0
         end = after[0][0] if after else len(main_html)
-        n = _words(main_html[start:end])
+        n = _words(SIGNUP_BLOCK.sub(" ", main_html[start:end]))
         if n > DEV_SECTION_MAX:
             name = before[-1][1] if before else "(dev-list section)"
             warnings.append(f"\"{name}\" runs {n} words (over {DEV_SECTION_MAX})")
