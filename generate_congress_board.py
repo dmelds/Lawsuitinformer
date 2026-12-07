@@ -332,13 +332,17 @@ def rel(url: str) -> str:
 
 
 VOTE = re.compile(r"(\d{1,3})\s*-\s*(\d{1,3})")
+# Report, calendar and law numbers look like tallies ("written report No. 119-176",
+# "H. Rept. 119-45", "Public Law 119-12"). On 12/7/26 two of them reached the board and the
+# weekly email as "Approved by a Senate committee, 119 to 176". Strip them before VOTE reads.
+NOT_A_TALLY = re.compile(r"(?i)\b(?:report|rept\.?|law|calendar|no\.)\s*(?:no\.\s*)?\d{1,3}\s*-\s*\d{1,4}")
 
 
 def plain_move(text: str, bill_type: str) -> str:
     """One Congress.gov action in reader words."""
     t = text or ""
     low = t.lower()
-    v = VOTE.search(t)
+    v = VOTE.search(NOT_A_TALLY.sub("", t))
     votes = f", {v.group(1)} to {v.group(2)}" if v else ""
     house = bill_type.startswith("h")
     if re.search(r"became public law|signed by (the )?president", low):
@@ -370,6 +374,8 @@ def plain_move(text: str, bill_type: str) -> str:
         return "Cleared committee and waits for a Senate vote"
     if re.search(r"placed on the (union|house) calendar", low):
         return "Cleared committee and waits for a House vote"
+    if "written report" in low:
+        return "The committee filed its written report"
     if re.search(r"ordered to be reported|reported by|reported with|reported without|\breported\b", low):
         return f"Approved by a {'House' if house else 'Senate'} committee" + votes
     if re.search(r"\bfailed\b", low):
