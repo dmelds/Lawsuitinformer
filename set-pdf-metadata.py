@@ -56,6 +56,8 @@ TITLES = {
         "Hoge v. Monsanto Summary Judgment Order (D. Idaho, Oct. 1, 2026)",
     "johnson-v-activision-blizzard-complaint.pdf":
         "Johnson v. Activision Blizzard Complaint",
+    "idaho-v-tiktok-complaint.pdf":
+        "Idaho v. TikTok Complaint",
     "joshi-v-openai-complaint.pdf":
         "Joshi v. OpenAI Foundation Complaint",
     "lacey-v-openai-complaint.pdf":
@@ -64,6 +66,8 @@ TITLES = {
         "LASST v. OpenAI Group PBC Complaint",
     "mdl-3109-order-denying-transfer.pdf":
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
+    "new-mexico-v-musk-grok-complaint.pdf":
+        "New Mexico v. Musk Grok Complaint",
     "new-york-v-3m-pfas-complaint.pdf":
         "New York v. 3M PFAS Complaint",
     "oregon-v-openai-complaint.pdf":
@@ -84,6 +88,10 @@ TITLES = {
         "In re Suboxone Film MDL 3092 Schedule A Complaint",
     "turner-scott-v-openai-complaint.pdf":
         "Turner-Scott v. OpenAI Complaint",
+    "virginia-v-spacex-grok-complaint.pdf":
+        "Virginia v. SpaceX Grok Complaint",
+    "vm-v-google-complaint.pdf":
+        "V.M. v. Google Complaint",
     "wan-v-openai-complaint.pdf":
         "Wan v. OpenAI Complaint",
     "west-virginia-v-snap-complaint.pdf":
