@@ -36,6 +36,10 @@ TITLES = {
         "Antonetti v. Activision Blizzard Complaint",
     "arizona-v-loreal-hair-relaxer-complaint.pdf":
         "Arizona v. L'Oréal Hair Relaxer Complaint",
+    "arizona-v-openai-complaint.pdf":
+        "Arizona v. OpenAI Complaint",
+    "arkansas-v-openai-complaint.pdf":
+        "Arkansas v. OpenAI Complaint",
     "baggaley-v-roblox-complaint.pdf":
         "Baggaley v. Roblox Complaint",
     "british-columbia-v-altman-complaint.pdf":
@@ -54,18 +58,28 @@ TITLES = {
         "Florida v. OpenAI Complaint",
     "hoge-v-monsanto-summary-judgment-order.pdf":
         "Hoge v. Monsanto Summary Judgment Order (D. Idaho, Oct. 1, 2026)",
+    "idaho-v-openai-complaint.pdf":
+        "Idaho v. OpenAI Complaint",
+    "iowa-v-openai-complaint.pdf":
+        "Iowa v. OpenAI Petition",
     "johnson-v-activision-blizzard-complaint.pdf":
         "Johnson v. Activision Blizzard Complaint",
     "idaho-v-tiktok-complaint.pdf":
         "Idaho v. TikTok Complaint",
     "joshi-v-openai-complaint.pdf":
         "Joshi v. OpenAI Foundation Complaint",
+    "kansas-v-openai-complaint.pdf":
+        "Kansas v. OpenAI Petition",
     "lacey-v-openai-complaint.pdf":
         "Lacey v. OpenAI Complaint",
     "lasst-v-openai-complaint.pdf":
         "LASST v. OpenAI Group PBC Complaint",
     "mdl-3109-order-denying-transfer.pdf":
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
+    "montana-v-openai-complaint.pdf":
+        "Montana v. OpenAI Complaint",
+    "nebraska-v-openai-complaint.pdf":
+        "Nebraska v. OpenAI Complaint",
     "new-mexico-v-musk-grok-complaint.pdf":
         "New Mexico v. Musk Grok Complaint",
     "new-york-v-3m-pfas-complaint.pdf":
@@ -76,6 +90,8 @@ TITLES = {
         "Oregon v. SpaceX Grok Complaint",
     "parish-v-openai-complaint.pdf":
         "Parish v. OpenAI Complaint",
+    "prairie-island-v-3m-pfas-complaint.pdf":
+        "Prairie Island Indian Community v. 3M PFAS Complaint",
     "raine-v-openai-complaint.pdf":
         "Raine v. OpenAI Complaint",
     "raine-v-openai-first-amended-complaint.pdf":
@@ -86,6 +102,8 @@ TITLES = {
         "Shamblin v. OpenAI Amended Complaint",
     "suboxone-mdl-3092-schedule-a-complaint.pdf":
         "In re Suboxone Film MDL 3092 Schedule A Complaint",
+    "texas-v-openai-complaint.pdf":
+        "Texas v. OpenAI Original Petition",
     "turner-scott-v-openai-complaint.pdf":
         "Turner-Scott v. OpenAI Complaint",
     "virginia-v-spacex-grok-complaint.pdf":
@@ -94,8 +112,12 @@ TITLES = {
         "V.M. v. Google Complaint",
     "wan-v-openai-complaint.pdf":
         "Wan v. OpenAI Complaint",
+    "west-virginia-v-openai-complaint.pdf":
+        "West Virginia v. OpenAI Complaint",
     "west-virginia-v-snap-complaint.pdf":
         "West Virginia v. Snap Complaint",
+    "zoroya-v-988-lifeline-complaint.pdf":
+        "Zoroya v. 988 Suicide and Crisis Lifeline Complaint",
 }
 
 # Wiped on every filing. Third-party drafter names and inherited SEO
