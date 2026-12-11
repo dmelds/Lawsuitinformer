@@ -41,6 +41,7 @@ on:
   workflow_run:
     workflows:
       - Case Dockets
+      - Cite links
       - Congress board
       - CTA Events
       - Fold Update Page Tops
@@ -59,6 +60,7 @@ on:
       - Signup boxes
       - State board
       - Status board
+      - Status rail and update page folds
       - Strip dead Clicky handlers
       - Time-of-day Theme
       - UTM Sweep
