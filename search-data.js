@@ -1505,4 +1505,10 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "state laws mass tort cases where each one stands 12 bills november 10 2026 what does when takes effect last step could change latest moves case ai chatbots kids bill baby food heavy metals law hair relaxer pfas water contamination social media addiction roundup find out if may have new york companion minors california adam toy pause idaho conversational safety act washington chatbot georgia rhode island jersey liability virginia protection pennsylvania warning label pesticide ban shield david meldofsky licensed attorney founder lawsuit informer updated lawmakers writing rules some products we cover add let injured people sue shields company certain lawsuits page lists follow grouped becomes only after both chambers pass governor signs often starts months signed so shows start date see congress court status board can must do deadline file keeps running either way were hurt product free review check dates pick fits no obligation whether history supports claim depends facts submitting request not create client relationship artificial intelligence forever chemicals"
   },
+  {
+    title: "Ozempic Side Effects: What 400,000 Reddit Posts Show",
+    url: "ozempic-side-effects-reddit-study",
+    category: "Legal Guide",
+    text: "ozempic side effects reddit study what 400 000 posts show penn used ai read 410 198 about wegovy mounjaro zepbound people reported cannot prove researchers did symptoms flagged tell if have one these which lawsuits frequently asked questions sources request free case review causes period changes how many effect was most common described drug labels part science david meldofsky california licensed attorney founder lawsuit informer medically reviewed dr thomas hatzilabrou last updated december 13 2026 label lists showed up clinical trials taking talk more than april university pennsylvania published shots wrote here they found took drugs were later treated serious stomach problem sudden vision loss can ask whether history supports claim depends records deadline state pick fits artificial intelligence"
+  },
 ];
