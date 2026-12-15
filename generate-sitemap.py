@@ -107,7 +107,31 @@ def moved_page_date(sha, path):
         )
     except Exception:
         return False
-    return bool(re.search(r'^\+.*"dateModified"', r.stdout, re.M))
+    # Compare values, not lines. A commit that adds a schema block carrying
+    # the page's existing dateModified (an Article block beside a
+    # MedicalWebPage one, 2026-12-15) adds a "dateModified" line without
+    # moving the date. Only a value on a + line that no - line carried counts.
+    pat = re.compile(r'"dateModified"\s*:\s*"([^"]+)"')
+    added, removed = set(), set()
+    for line in r.stdout.splitlines():
+        if line.startswith("+") and not line.startswith("+++"):
+            added.update(pat.findall(line))
+        elif line.startswith("-") and not line.startswith("---"):
+            removed.update(pat.findall(line))
+    if not added:
+        return False
+    if not removed:
+        # New page, or a first dateModified: a date the file did not hold.
+        try:
+            before = subprocess.run(
+                ["git", "show", f"{sha}^:{os.path.relpath(path, ROOT)}"],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            had = set(pat.findall(before.stdout)) if before.returncode == 0 else set()
+        except Exception:
+            had = set()
+        return bool(added - had)
+    return bool(added - removed)
 
 
 # Pages kept OUT of the sitemap. Anything carrying a robots noindex is also
