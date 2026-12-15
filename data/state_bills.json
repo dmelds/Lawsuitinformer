@@ -741,10 +741,18 @@
    "introduced": "2026-10-05",
    "label": "New Jersey chatbot liability and privacy bill",
    "latest": {
-    "date": "2026-10-19",
-    "text": "Reported and Referred to Assembly Appropriations Committee"
+    "date": "2026-12-14",
+    "text": "Reported out of Assembly Comm. with Amendments, 2nd Reading"
    },
    "moves": [
+    {
+     "chamber": "Assembly",
+     "date": "2026-12-14",
+     "tags": [
+      "reading-2"
+     ],
+     "text": "Reported out of Assembly Comm. with Amendments, 2nd Reading"
+    },
     {
      "chamber": "Assembly",
      "date": "2026-10-19",
