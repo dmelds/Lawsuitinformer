@@ -41,7 +41,10 @@ change to the shell reaches both. On the first run, when the page does not exist
 the shell is copied from current-mass-tort-cases.html the same way.
 
 The page is written only when the rows changed, and then dateModified and the visible
-stamp move to today. A day with no change leaves it untouched.
+stamp move to today. A day with no change leaves it untouched. It is also rebuilt when the
+band's 30-day count, the MOVED tags or LATEST MOVES would read differently today than on
+the day of the stamp (window_sig in the Congress board), so a quiet month cannot leave
+"2 moved in the last 30 days" standing.
 
 The strip of case-review buttons under the band is the Congress board's (hero_strip there):
 the status board's plain "Ask about ..." button for each case on this page that has a line
@@ -659,7 +662,9 @@ def main() -> int:
         sys.exit("no rows read; nothing written")
     asks = cb.hero_asks(rows)
     digest = rows_digest(rows, asks)
-    changed = digest != old_digest
+    stale = bool(old_stamp) and (cb.window_sig(rows, today, RECENT_DAYS, latest_moves)
+                                 != cb.window_sig(rows, _dt.date.fromisoformat(old_stamp), RECENT_DAYS, latest_moves))
+    changed = digest != old_digest or stale
     stamp = today.isoformat() if (changed or not old_stamp) else old_stamp
 
     nlaws = sum(1 for r in rows if r["step"] == 6)
@@ -675,7 +680,9 @@ def main() -> int:
     out = re.sub(r"(<strong>Last Updated:</strong>\s*)(?:<time[^>]*>[^<]*</time>|[A-Z][a-z]+ \d{1,2}, \d{4})",
                  lambda mm: mm.group(1) + f'<time datetime="{stamp}">{long_(stamp)}</time>', out, count=1)
 
-    print(f"{len(rows)} laws and bills in {ncases} cases, digest {digest}" + (" (changed)" if changed else " (unchanged)"))
+    print(f"{len(rows)} laws and bills in {ncases} cases, digest {digest}"
+          + (" (changed)" if digest != old_digest else
+             f" (rows unchanged; the day-dependent lines moved since {old_stamp})" if stale else " (unchanged)"))
     if args.dry_run:
         for r in rows:
             print(f"  {r['case']:<26} {r['bill']:<12} {r['stage']:<20} {r['force'] or '-':<34} last {r['last_date'] or '-'}  {r['last'][:50]}")

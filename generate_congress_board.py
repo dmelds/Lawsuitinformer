@@ -52,6 +52,13 @@ after that, so the site's sweeps keep working on this file like any other.
 The page is written only when the rows changed, and then dateModified and the
 visible stamp move to today. A day with no change leaves it untouched.
 
+Three things on the page depend on the day and not on the rows: the band's count of
+bills that moved in the last 30 days, the MOVED tag on those bills, and the LATEST MOVES
+list. A quiet month would leave them saying what was true on the day of the last build
+(the state board said "2 moved in the last 30 days" for a month after 11/14/26). So each
+run works those three out for today and for the day on the page's stamp (window_sig),
+and when they differ it rebuilds the page and moves the date, the same as a row change.
+
 The strip of case-review buttons under the band names cases (since 12/15/26; before that
 it held two buttons to the general form, which readers did not click). It shows the status
 board's plain "Ask about ..." button for each case on this page that has a line in ASK in
@@ -577,6 +584,20 @@ def latest_moves(rows: list, today: _dt.date) -> list:
     return out[:LATEST_MOVES]
 
 
+def window_sig(rows: list, day: _dt.date, recent_days: int = None, moves=None) -> list:
+    """What the page shows that depends on the day and not on the rows.
+
+    The bills whose last move falls inside the recent window on that day (they carry MOVED,
+    and the band counts them) and the LATEST MOVES list. main() compares today's with the
+    one for the day on the page's stamp. The state board passes its own window and list.
+    """
+    recent_days = RECENT_DAYS if recent_days is None else recent_days
+    moved = sorted(r["id"] for r in rows
+                   if r["last_date"] and (day - _dt.date.fromisoformat(r["last_date"])).days <= recent_days)
+    latest = [[d, r["id"], what] for d, r, what in (moves or latest_moves)(rows, day)]
+    return [moved, latest]
+
+
 def render_rider(h: dict) -> str:
     when = h.get("version_date") or h.get("first_seen") or ""
     verb = "no longer includes" if h["removed"] else "includes"
@@ -893,7 +914,10 @@ def main() -> int:
         sys.exit("no rows read; nothing written")
     asks = hero_asks(rows)
     digest = rows_digest(rows, riders, asks)
-    changed = digest != old_digest
+    # Same rows, but the 30-day count, the MOVED tags or LATEST MOVES read differently today
+    # than on the day the page was built: rebuild, and the date moves.
+    stale = bool(old_stamp) and window_sig(rows, today) != window_sig(rows, _dt.date.fromisoformat(old_stamp))
+    changed = digest != old_digest or stale
     stamp = today.isoformat() if (changed or not old_stamp) else old_stamp
 
     live = [r for r in rows if not r["expired"]]
@@ -910,7 +934,8 @@ def main() -> int:
                  lambda mm: mm.group(1) + f'<time datetime="{stamp}">{long_(stamp)}</time>', out, count=1)
 
     print(f"{len(rows)} bills in {ncases} cases, {len(riders)} rider hit(s), digest {digest}"
-          + (" (changed)" if changed else " (unchanged)"))
+          + (" (changed)" if digest != old_digest else
+             f" (rows unchanged; the day-dependent lines moved since {old_stamp})" if stale else " (unchanged)"))
     if args.dry_run:
         for r in rows:
             print(f"  {r['case']:<26} {r['bill']:<13} {r['stage']:<22} last {r['last_date'] or '-'}  {r['last'][:60]}")
