@@ -28,7 +28,8 @@ run to take it off. Each entry names the page, where the button goes, its slot, 
                placed after the fold would be reordered on the next fold run.
   ol:<id>      after the first </ol> inside the element with that id (the hub's steps), and the
                link opens at that id
-  board        the status board, on the line after its hero strip. generate_status_board.py
+  board        the status board, on the line after its THIS WEEK band (the board has had no
+               hero strip since 12/15/26). generate_status_board.py
                rewrites the board's <main>, so it calls board_block() here and writes the same
                block in the same place. The two never disagree.
 
@@ -202,7 +203,7 @@ def block_for(slug: str) -> str:
 
 
 def board_block() -> str:
-    """What generate_status_board.py writes on the line after the board's hero strip."""
+    """What generate_status_board.py writes on the line after the board's THIS WEEK band."""
     return block_for(BOARD)
 
 
@@ -248,11 +249,11 @@ def place(text: str, blk: str, where: str) -> tuple:
         return text[:at] + blk + "\n" + text[at:], f"after the steps in #{where[3:]}"
     if where == "board":
         main = text.find("<main")
-        i = text.find('<div class="hero-action-strip">', main if main != -1 else 0)
+        i = text.find('<div class="sb-band', main if main != -1 else 0)
         if i == -1:
             return text, ""
         at = line_end(text, i)
-        return text[:at] + blk + "\n" + text[at:], "after the hero strip"
+        return text[:at] + blk + "\n" + text[at:], "after the THIS WEEK band"
     return text, ""
 
 

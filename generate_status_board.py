@@ -78,7 +78,13 @@ when its line changed. The line is navigation, not content, so it never moves
 the page's dateModified or stamp; the workflow commits these pages separately
 with [skip lastmod].
 
-The board's "Send them this page" button sits on the line after the hero strip. Its markup
+The board has no case-review strip at the top (taken off 12/15/26). Its two buttons went to
+the general form and named no case, and no reader clicked either one in the 28 days to
+12/2/26 or in the 28 days to 12/15/26. The rows carry the buttons: a red dated one while a reader deadline is open, and the
+plain "Ask about ..." one on the rows in ASK. The Congress and state boards read the same
+ASK list for their own strips, through ask_buttons() below.
+
+The board's "Send them this page" button sits on the line after the THIS WEEK band. Its markup
 belongs to add_share_button.py; this script calls board_block() there and writes the same block
 in the same place, so a board rebuild keeps the button and the two scripts never disagree. If
 that script is missing the board is written without the button.
@@ -170,6 +176,8 @@ PAGES = [
 # value ever stops matching an option on the Center form.
 # To add a row: give it an intake in PAGES, confirm a firm takes that form on the desk, then
 # add its line here. To pull a button, delete the line; the row keeps its deadline button.
+# The Congress and state boards show the same button in their top strips for each case here
+# that they list (ask_buttons), so a line added or cut reaches them on their next run.
 ASK = {
     "talcum-powder-lawsuit-updates": ("talc", "a talcum powder claim"),
     "hair-relaxer-lawsuit-updates": ("hair", "a hair relaxer claim"),
@@ -227,7 +235,7 @@ URGENT_WORDS = re.compile(
 LIVE_WORDS = re.compile(r"\b(trial|verdict|hearing)\b", re.I)
 
 CAMPAIGN = "status_board"
-# The hero and closing CTAs point at Center's general /case-review form, whose select has no
+# The mid-page and closing CTAs point at Center's general /case-review form, whose select has no
 # "Not Sure" value, so no button here sends situation= (check_situation_params fails a value
 # the target form cannot take). Row buttons, red or plain, name a dedicated intake and send
 # nothing either. The one exception is a row whose ASK line names an answer (baby food).
@@ -432,6 +440,32 @@ def render_row(row: dict, today: _dt.date) -> str:
     return "\n".join(h)
 
 
+def ask_buttons(slugs: list) -> list:
+    """The plain Ask button for each page in slugs whose board row carries one.
+
+    One (slot name, claim wording, Center intake, situation= text) per page, in the order
+    given. A page gets a button when it has a line in ASK and an intake in PAGES and its
+    li:status does not read as closed, the same test render_row makes. The Congress and
+    state boards call this for their top strips, so those pages never offer a review for a
+    case the board itself does not.
+    """
+    intake = {p[0]: p[4] for p in PAGES}
+    out, seen = [], set()
+    for slug in slugs:
+        ask = ASK.get(slug)
+        path = slug + ".html"
+        if not ask or not intake.get(slug) or slug in seen or not os.path.exists(path):
+            continue
+        seen.add(slug)
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        if CLOSED_WORDS.search(meta(page, "li:status") or "Claims open"):
+            continue
+        pick = "&amp;situation=" + quote(ask[2], safe="") if len(ask) > 2 else ""
+        out.append((ask[0], ask[1], intake[slug], pick))
+    return out
+
+
 def render_upcoming(rows: list) -> str:
     items = sorted([(r["next_date"], r["name"], r["next_what"], r["slug"]) for r in rows if r["next_date"]])
     if not items:
@@ -555,11 +589,6 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
     if nxt:
         band_sum += f" Next court date: <b>{esc(long_(nxt[0]))}</b>, {esc(nxt[2][:1].lower() + nxt[2][1:])} in the {esc(nxt[1])} cases."
 
-    # The hero names the soonest deadline, if one is open, so a reader with that case sees it first.
-    deadline = next((u for u in upcoming if URGENT_WORDS.search(u[2])), None)
-    hero_lead = (f"<strong>{esc(deadline[1])}: {esc(deadline[2].lower())} on {esc(long_(deadline[0]))}.</strong> "
-                 if deadline else "")
-
     h = [CSS,
          '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="breadcrumb-separator">&rsaquo;</span> '
          '<a href="browse-lawsuits">Browse Lawsuits</a> <span class="breadcrumb-separator">&rsaquo;</span> '
@@ -571,14 +600,9 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
          '<p>Congress is also weighing bills that could change some of these cases. <a href="mass-tort-bills-in-congress">See where each bill stands</a>. Several states have passed laws on the products in these cases. <a href="state-laws-on-mass-tort-cases">See what each state law does</a>.</p>',
          f'<div class="sb-band{"" if week else " quiet"}" role="status"><span class="sb-band-title">THIS WEEK</span>'
          f'<span class="sb-band-sum">{band_sum}</span>'
-         f'<span class="sb-band-when">BUILT {short(stamp)}, {_dt.date.fromisoformat(stamp).year} FROM {total} UPDATE PAGES</span></div>',
-         '<div class="hero-action-strip"><p class="hero-action-prompt">' + hero_lead +
-         "If you were hurt by a product on this page, you can ask for a free case review. Whether your history supports a claim depends on your facts. Pick what fits:</p>"
-         '<div class="hero-action-buttons">'
-         f'<a class="hero-action-btn" href="{cta("case-review", "status_hero_review")}" rel="noopener">Request a free case review</a>'
-         f'<a class="hero-action-btn" href="{cta("case-review", "status_hero_unsure")}" rel="noopener">I am not sure which case fits</a>'
-         "</div>"
-         '<p class="hero-action-note">Free and no obligation. Deadlines are set by your state and usually run from the date of diagnosis. Submitting a review request does not create an attorney-client relationship.</p></div>']
+         f'<span class="sb-band-when">BUILT {short(stamp)}, {_dt.date.fromisoformat(stamp).year} FROM {total} UPDATE PAGES</span></div>']
+    # No case-review strip here: the rows carry the buttons (see the note at the top of this
+    # file). An open reader deadline is the first band below, OPEN DEADLINES, with its red button.
     share = share_block()
     if share:
         h.append(share)

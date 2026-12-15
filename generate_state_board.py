@@ -41,7 +41,15 @@ change to the shell reaches both. On the first run, when the page does not exist
 the shell is copied from current-mass-tort-cases.html the same way.
 
 The page is written only when the rows changed, and then dateModified and the visible
-stamp move to today. A day with no change leaves it untouched.
+stamp move to today. A day with no change leaves it untouched. It is also rebuilt when the
+band's 30-day count, the MOVED tags or LATEST MOVES would read differently today than on
+the day of the stamp (window_sig in the Congress board), so a quiet month cannot leave
+"2 moved in the last 30 days" standing.
+
+The strip of case-review buttons under the band is the Congress board's (hero_strip there):
+the status board's plain "Ask about ..." button for each case on this page that has a line
+in ASK in generate_status_board.py, each one going to that case's own form. The buttons are
+part of the digest, so a line added to or cut from ASK rewrites this page on its next run.
 
 The same run keeps the board's links in step: a "Latest in the States" strip on
 index.html, under the Congress strip (five rows, newest move first, at most two per case so
@@ -407,7 +415,8 @@ def latest_moves(rows: list, today: _dt.date) -> list:
     return out[:LATEST_MOVES]
 
 
-def render_main(rows: list, today: _dt.date, stamp: str) -> str:
+def render_main(rows: list, today: _dt.date, stamp: str, asks: list = None) -> str:
+    asks = cb.hero_asks(rows) if asks is None else asks
     laws = [r for r in rows if r["step"] == 6]
     pending = [r for r in rows if 0 < r["step"] < 6]
     recent = [r for r in rows if r["last_date"] and (today - _dt.date.fromisoformat(r["last_date"])).days <= RECENT_DAYS]
@@ -435,15 +444,11 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
          'For where each case stands in court, see <a href="current-mass-tort-cases">the status board</a>.</p>',
          f'<div class="cb-band{"" if recent else " quiet"}" role="status"><span class="cb-band-title">IN THE STATES</span>'
          f'<span class="cb-band-sum">{band}</span>'
-         f'<span class="cb-band-when">BUILT {short(stamp)} FROM STATE RECORDS</span></div>',
-         '<div class="hero-action-strip"><p class="hero-action-prompt">'
-         "A state law can change what a company must do. The deadline to file a lawsuit keeps running either way. "
-         "If you were hurt by a product on this page, a free case review can check your dates. Pick what fits:</p>"
-         '<div class="hero-action-buttons">'
-         f'<a class="hero-action-btn" href="{cta("state_hero_review")}" rel="noopener">Request a free case review</a>'
-         f'<a class="hero-action-btn" href="{cta("state_hero_unsure")}" rel="noopener">I am not sure which case fits</a>'
-         "</div>"
-         '<p class="hero-action-note">Free and no obligation. Whether your history supports a claim depends on your facts. Submitting a review request does not create an attorney-client relationship.</p></div>']
+         f'<span class="cb-band-when">BUILT {short(stamp)} FROM STATE RECORDS</span></div>']
+    strip = cb.hero_strip("A state law can change what a company must do. The deadline to file a lawsuit keeps running either way.",
+                          asks, "state")
+    if strip:
+        h.append(strip)
 
     moves = latest_moves(rows, today)
     if moves:
@@ -624,8 +629,10 @@ def write_page_links(rows: list, dry_run: bool) -> list:
     return written
 
 
-def rows_digest(rows: list) -> str:
-    return hashlib.sha1(json.dumps(rows, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
+def rows_digest(rows: list, asks: list = None) -> str:
+    """Equal digests mean nothing a reader sees changed. The strip's buttons count."""
+    sig = {"rows": rows, "asks": asks} if asks else rows
+    return hashlib.sha1(json.dumps(sig, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
 
 def main() -> int:
@@ -653,8 +660,11 @@ def main() -> int:
     rows = read_rows(today)
     if not rows:
         sys.exit("no rows read; nothing written")
-    digest = rows_digest(rows)
-    changed = digest != old_digest
+    asks = cb.hero_asks(rows)
+    digest = rows_digest(rows, asks)
+    stale = bool(old_stamp) and (cb.window_sig(rows, today, RECENT_DAYS, latest_moves)
+                                 != cb.window_sig(rows, _dt.date.fromisoformat(old_stamp), RECENT_DAYS, latest_moves))
+    changed = digest != old_digest or stale
     stamp = today.isoformat() if (changed or not old_stamp) else old_stamp
 
     nlaws = sum(1 for r in rows if r["step"] == 6)
@@ -664,13 +674,15 @@ def main() -> int:
     if len(desc) > 160:
         desc = f"{nlaws} state laws and {len(rows) - nlaws} bills on {ncases} mass tort cases, as of {long_(stamp)}."
     main_html = (f'<main id="main" class="content-page">\n<!-- states:rows:{digest}:{stamp} -->\n'
-                 + render_main(rows, today, stamp) + "\n</main>")
+                 + render_main(rows, today, stamp, asks) + "\n</main>")
     out = re.sub(r'<main id="main" class="content-page">.*?</main>', lambda _: main_html, shell, count=1, flags=re.S)
     out = cb.set_head(out, stamp, desc)
     out = re.sub(r"(<strong>Last Updated:</strong>\s*)(?:<time[^>]*>[^<]*</time>|[A-Z][a-z]+ \d{1,2}, \d{4})",
                  lambda mm: mm.group(1) + f'<time datetime="{stamp}">{long_(stamp)}</time>', out, count=1)
 
-    print(f"{len(rows)} laws and bills in {ncases} cases, digest {digest}" + (" (changed)" if changed else " (unchanged)"))
+    print(f"{len(rows)} laws and bills in {ncases} cases, digest {digest}"
+          + (" (changed)" if digest != old_digest else
+             f" (rows unchanged; the day-dependent lines moved since {old_stamp})" if stale else " (unchanged)"))
     if args.dry_run:
         for r in rows:
             print(f"  {r['case']:<26} {r['bill']:<12} {r['stage']:<20} {r['force'] or '-':<34} last {r['last_date'] or '-'}  {r['last'][:50]}")
