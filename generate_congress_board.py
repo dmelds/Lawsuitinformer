@@ -52,6 +52,14 @@ after that, so the site's sweeps keep working on this file like any other.
 The page is written only when the rows changed, and then dateModified and the
 visible stamp move to today. A day with no change leaves it untouched.
 
+The strip of case-review buttons under the band names cases (since 12/15/26; before that
+it held two buttons to the general form, which readers did not click). It shows the status
+board's plain "Ask about ..." button for each case on this page that has a line in ASK in
+generate_status_board.py, so a button appears only for a case a firm is taking, and it goes
+to that case's own form. A page with no such case gets no strip. The buttons are part of
+the digest: a line added to or cut from ASK rewrites this page on its next run and moves
+its date, as it does on the status board.
+
 The same run keeps two links to the board in step, the way generate_status_board.py
 does for the status board:
   index.html     a "Latest in Congress" strip, the five bills that moved most
@@ -447,9 +455,39 @@ def read_rows(today: _dt.date) -> tuple:
 # ---------------------------------------------------------------- rendering
 
 
-def cta(slot: str) -> str:
-    return (f"https://lawsuit.center/case-review?utm_source=lawsuitinformer&amp;utm_medium=referral"
-            f"&amp;utm_campaign={CAMPAIGN}&amp;utm_content={slot}")
+def cta(slot: str, path: str = "case-review", extra: str = "") -> str:
+    return (f"https://lawsuit.center/{path}?utm_source=lawsuitinformer&amp;utm_medium=referral"
+            f"&amp;utm_campaign={CAMPAIGN}&amp;utm_content={slot}{extra}")
+
+
+def hero_asks(rows: list) -> list:
+    """The strip's buttons: the status board's plain Ask button for each case on this page.
+
+    In ASK's own order, so a button keeps its place while bills move. The status board is
+    imported here and not at the top of the file, because network-ops informer_digest.py
+    loads this module for read_rows() from a folder that holds only the two law boards.
+    """
+    import generate_status_board as board
+    pages = {r["page"] for r in rows}
+    return [list(a) for a in board.ask_buttons([slug for slug in board.ASK if slug in pages])]
+
+
+def hero_strip(lead: str, asks: list, prefix: str) -> str:
+    """The case-review strip under the band, or "" when no case on the page has a button.
+
+    Each slot is <prefix>_hero_<case>. Conversion watch counts a slot as a hero click by the
+    word "hero" in it, so keep that word in the name.
+    """
+    if not asks:
+        return ""
+    buttons = "".join(
+        f'<a class="hero-action-btn" href="{cta(prefix + "_hero_" + stem, intake, pick)}" rel="noopener">Ask about {esc(claim)}</a>'
+        for stem, claim, intake, pick in asks)
+    return ('<div class="hero-action-strip"><p class="hero-action-prompt">' + lead +
+            " If you were hurt by one of the products below, a free case review can check your dates. Pick your case:</p>"
+            '<div class="hero-action-buttons">' + buttons + "</div>"
+            '<p class="hero-action-note">Free and no obligation. Whether your history supports a claim depends on your facts. '
+            "Submitting a review request does not create an attorney-client relationship.</p></div>")
 
 
 CSS = r"""
@@ -549,7 +587,8 @@ def render_rider(h: dict) -> str:
             f"<a href=\"/{esc(h['page'])}\">Read more about {esc(h['case'] or 'this case')}</a></span></span></li>")
 
 
-def render_main(rows: list, riders: list, today: _dt.date, stamp: str) -> str:
+def render_main(rows: list, riders: list, today: _dt.date, stamp: str, asks: list = None) -> str:
+    asks = hero_asks(rows) if asks is None else asks
     live = [r for r in rows if not r["expired"]]
     expired = [r for r in rows if r["expired"]]
     recent = [r for r in live if r["last_date"] and (today - _dt.date.fromisoformat(r["last_date"])).days <= RECENT_DAYS]
@@ -579,15 +618,11 @@ def render_main(rows: list, riders: list, today: _dt.date, stamp: str) -> str:
          'For laws and bills in the states, see <a href="state-laws-on-mass-tort-cases">state laws and bills</a>.</p>',
          f'<div class="cb-band{"" if recent else " quiet"}" role="status"><span class="cb-band-title">IN CONGRESS</span>'
          f'<span class="cb-band-sum">{band}</span>'
-         f'<span class="cb-band-when">BUILT {short(stamp)} FROM CONGRESS.GOV</span></div>',
-         '<div class="hero-action-strip"><p class="hero-action-prompt">'
-         "A bill can take years to pass, and the deadline to file a lawsuit keeps running in the meantime. "
-         "If you were hurt by a product on this page, a free case review can check your dates. Pick what fits:</p>"
-         '<div class="hero-action-buttons">'
-         f'<a class="hero-action-btn" href="{cta("congress_hero_review")}" rel="noopener">Request a free case review</a>'
-         f'<a class="hero-action-btn" href="{cta("congress_hero_unsure")}" rel="noopener">I am not sure which case fits</a>'
-         "</div>"
-         '<p class="hero-action-note">Free and no obligation. Whether your history supports a claim depends on your facts. Submitting a review request does not create an attorney-client relationship.</p></div>']
+         f'<span class="cb-band-when">BUILT {short(stamp)} FROM CONGRESS.GOV</span></div>']
+    strip = hero_strip("A bill can take years to pass, and the deadline to file a lawsuit keeps running in the meantime.",
+                       asks, "congress")
+    if strip:
+        h.append(strip)
 
     moves = latest_moves(rows, today)
     if moves:
@@ -780,8 +815,12 @@ def write_page_links(rows: list, dry_run: bool) -> list:
     return written
 
 
-def rows_digest(rows: list, riders: list) -> str:
-    sig = json.dumps({"rows": rows, "riders": riders}, sort_keys=True, default=str)
+def rows_digest(rows: list, riders: list, asks: list = None) -> str:
+    """Equal digests mean nothing a reader sees changed. The strip's buttons count."""
+    sig = {"rows": rows, "riders": riders}
+    if asks:
+        sig["asks"] = asks
+    sig = json.dumps(sig, sort_keys=True, default=str)
     return hashlib.sha1(sig.encode("utf-8")).hexdigest()[:16]
 
 
@@ -852,7 +891,8 @@ def main() -> int:
     rows, riders = read_rows(today)
     if not rows:
         sys.exit("no rows read; nothing written")
-    digest = rows_digest(rows, riders)
+    asks = hero_asks(rows)
+    digest = rows_digest(rows, riders, asks)
     changed = digest != old_digest
     stamp = today.isoformat() if (changed or not old_stamp) else old_stamp
 
@@ -863,7 +903,7 @@ def main() -> int:
     if len(desc) > 160:
         desc = f"Where {len(live)} bills in Congress on {ncases} mass tort cases stand as of {long_(stamp)}."
     main_html = (f'<main id="main" class="content-page">\n<!-- congress:rows:{digest}:{stamp} -->\n'
-                 + render_main(rows, riders, today, stamp) + "\n</main>")
+                 + render_main(rows, riders, today, stamp, asks) + "\n</main>")
     out = re.sub(r'<main id="main" class="content-page">.*?</main>', lambda _: main_html, shell, count=1, flags=re.S)
     out = set_head(out, stamp, desc)
     out = re.sub(r"(<strong>Last Updated:</strong>\s*)(?:<time[^>]*>[^<]*</time>|[A-Z][a-z]+ \d{1,2}, \d{4})",
