@@ -56,6 +56,8 @@ TITLES = {
         "Emma Doe v. Google Complaint",
     "florida-ag-v-openai-complaint.pdf":
         "Florida v. OpenAI Complaint",
+    "four-states-v-ai-companies-complaint.pdf":
+        "Four States v. OpenAI, Meta, Anthropic, Google and SpaceX High-Risk AI Complaint",
     "hoge-v-monsanto-summary-judgment-order.pdf":
         "Hoge v. Monsanto Summary Judgment Order (D. Idaho, Oct. 1, 2026)",
     "idaho-v-openai-complaint.pdf":
