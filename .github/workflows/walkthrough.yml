@@ -1,0 +1,127 @@
+name: Walkthrough
+
+# Puts the "Walk me through it" story on the update pages that have a story file in
+# data/walkthrough/ (one file per page, named <page-slug>.json), and takes it off a page
+# whose story file was deleted. add_walkthrough.py holds the rules.
+#
+# Two ways it runs:
+#
+#   Run it by hand (Actions tab)   Leave apply off for a dry run: it checks every story
+#                                  file and lists the pages that would change. Run again
+#                                  with apply = true to write and commit. This is the only
+#                                  way a page gets the walk-through for the first time.
+#
+#   A push to staging              When a story file or the script changes on staging, it
+#                                  rewrites only the pages that already carry the
+#                                  walk-through, so an edited story reaches its page with
+#                                  no second step. A new story file is checked and reported,
+#                                  and its page is left alone until a run with apply = true.
+#
+# The run fails, and writes nothing for that page, when a story file breaks a copy rule:
+# a step names a dated entry the page does not carry, a marked term has no meaning, a
+# sentence runs 30 words or more, a step runs 90 words or more, a sentence starts with
+# "And", there is an ellipsis, or the wording tells a reader about their own claim. It also
+# fails when a closing-step button copies no hero button on the page ("like"), or reuses a
+# slot already on the page. It warns when the page's dated list has entries newer than the
+# story's "through" date.
+#
+# Each story with a cta block ends on a closing step whose buttons copy the page's hero
+# links (same Center form and situation prefill) under their own slots, for example
+# talcupd_walk_settle_ovarian. The sitewide cta_click listener counts them; no change to
+# add_cta_events.py is needed.
+#
+# The story is drawn only when a reader opens it, so no page's dateModified or visible
+# stamp moves. The commit carries [skip lastmod] and [skip actions]. Put [skip lastmod]
+# in the title of the staging -> main pull request that carries it.
+#
+# To take the walk-through off every page, run with remove = true.
+
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'data/walkthrough/**'
+      - 'add_walkthrough.py'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write changes and commit (leave false for a dry run)'
+        type: boolean
+        default: false
+      remove:
+        description: 'Take the walk-through off every page and commit'
+        type: boolean
+        default: false
+      branch:
+        description: 'Branch to commit to'
+        type: string
+        default: staging
+
+permissions:
+  contents: write
+
+concurrency:
+  group: walkthrough
+  cancel-in-progress: false
+
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # A push run carries no inputs, so it checks out the branch that was pushed.
+          ref: ${{ inputs.branch || github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Dry run
+        run: python3 add_walkthrough.py
+
+      - name: Refresh pages that already carry it (push)
+        if: ${{ github.event_name == 'push' }}
+        run: python3 add_walkthrough.py --refresh
+
+      - name: Apply
+        if: ${{ inputs.apply && !inputs.remove }}
+        run: python3 add_walkthrough.py --apply
+
+      - name: Remove
+        if: ${{ inputs.remove }}
+        run: python3 add_walkthrough.py --remove
+
+      - name: Check date consistency still passes
+        if: ${{ github.event_name == 'push' || inputs.apply || inputs.remove }}
+        run: python3 check_date_consistency.py --strict
+
+      - name: Commit
+        if: ${{ github.event_name == 'push' || inputs.apply || inputs.remove }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          if [ "${{ inputs.remove }}" = "true" ]; then
+            git commit -m "Remove the walk-through [skip lastmod] [skip actions]"
+          else
+            git commit -m "Update the walk-through [skip lastmod] [skip actions]"
+          fi
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "$BRANCH"; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
