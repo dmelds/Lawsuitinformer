@@ -1,0 +1,110 @@
+name: Read depth
+
+# Installs the read depth GA4 listener (read_depth, section_reached, fold_open, jump_click,
+# page_link) on every page. Dispatch only: run it from the Actions tab, read the dry-run
+# summary in the log, then run again with apply = true. Nothing to type in the run dialog
+# except the toggle.
+#
+# The script is idempotent, so a rerun on an already-swept tree is a no-op and reports
+# zero files patched.
+#
+# The commit message carries [skip lastmod] and [skip actions] so the sitemap generator
+# does not flatten every lastmod date onto the sweep day. This is a script-block change
+# with no content change, so lastmod should not move. Put [skip lastmod] in the title of
+# the staging -> main pull request that carries the sweep.
+#
+# It also runs a dry run on the 2nd of each month against staging. That run never writes
+# anything; it fails on purpose when it finds pages missing the listener, so GitHub sends
+# a notification. A clean month passes silently. New pages pick the listener up on the
+# next apply run.
+#
+# To take the listener off every page, run with remove = true.
+
+on:
+  schedule:
+    - cron: '20 11 2 * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write changes and commit (leave false for a dry run)'
+        type: boolean
+        default: false
+      remove:
+        description: 'Take the listener off every page and commit'
+        type: boolean
+        default: false
+      branch:
+        description: 'Branch to commit to'
+        type: string
+        default: staging
+
+permissions:
+  contents: write
+
+concurrency:
+  group: read-depth
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Scheduled runs carry no inputs, so fall back to the same default.
+          ref: ${{ inputs.branch || 'staging' }}
+
+      - name: Dry run
+        run: python3 add_read_depth.py | tee /tmp/read.log
+
+      - name: Fail the monthly check if anything is missing the listener
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          if grep -q '^  0 files patched' /tmp/read.log; then
+            echo "Every page carries the listener."
+            exit 0
+          fi
+          echo "::error::Pages are missing the read depth listener. Run this workflow with apply = true on staging."
+          sed -n '1,6p' /tmp/read.log
+          exit 1
+
+      - name: Apply
+        if: ${{ inputs.apply && !inputs.remove }}
+        run: python3 add_read_depth.py --apply
+
+      - name: Remove
+        if: ${{ inputs.remove }}
+        run: python3 add_read_depth.py --remove
+
+      - name: Check date consistency still passes
+        if: ${{ inputs.apply || inputs.remove }}
+        run: python3 check_date_consistency.py --strict
+
+      - name: Commit
+        if: ${{ inputs.apply || inputs.remove }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          if [ "${{ inputs.remove }}" = "true" ]; then
+            git commit -m "Remove the read depth listener sitewide [skip lastmod] [skip actions]"
+          else
+            git commit -m "Install the read depth listener sitewide [skip lastmod] [skip actions]"
+          fi
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "$BRANCH"; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
