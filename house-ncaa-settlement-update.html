@@ -719,6 +719,301 @@ html .content-page ul.dev-list.is-tidy>li.dev-key{border-left-color:var(--amber)
       None of this means every company in the space is acting badly. It means the burden is on the athlete to verify through the official channel first. The claims process is free and run by the court-approved administrator. Any deviation from that is the signal to stop.
     </p>
 
+<!-- LI-WALK:BEGIN -->
+<style id="li-walk-css">
+.li-walk{margin:8px 0 32px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);font-family:var(--sans);text-align:left}
+.li-walk[hidden],.li-walk [hidden]{display:none}
+.li-walk-invite,.li-walk-row{display:flex;gap:14px;align-items:flex-start}
+.li-walk-invite{padding:18px 24px}
+.li-walk-panel{padding:16px 24px 20px}
+.li-walk-photo{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;margin:2px 0 0}
+.li-walk-main{flex:1;min-width:0}
+.li-walk .li-walk-title{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.01em;color:var(--ink-strong);margin:0 0 4px}
+.li-walk .li-walk-text{font-family:var(--serif);font-size:1rem;line-height:1.6;color:var(--ink);margin:0 0 12px}
+.li-walk button{font-family:var(--sans);cursor:pointer}
+.li-walk button:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-walk [tabindex="-1"]:focus{outline:none}
+.li-walk .li-walk-go{min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--link);color:var(--bg);font-size:14.5px;font-weight:600;line-height:1.3;text-align:left}
+.li-walk .li-walk-go:hover{background:var(--link-hover)}
+.li-walk .li-walk-quiet{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink-muted);font-size:14px;text-decoration:underline}
+.li-walk .li-walk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
+.li-walk .li-walk-where{margin:0;font-size:13px;font-weight:600;color:var(--ink-muted)}
+.li-walk .li-walk-dots{display:inline-flex;gap:5px;margin-left:10px;vertical-align:middle}
+.li-walk .li-walk-dots i{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.li-walk .li-walk-dots i.is-on{background:var(--link)}
+.li-walk .li-walk-date{margin:0 0 2px;font-size:13px;color:var(--ink-muted)}
+.li-walk .li-walk-say{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 16px;margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.65;color:var(--ink)}
+.li-walk .li-walk-term{display:inline;padding:0;border:0;border-bottom:1px dotted var(--ink-muted);background:none;color:inherit;font:inherit}
+.li-walk .li-walk-def{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
+.li-walk .li-walk-def:empty{display:none}
+.li-walk .li-walk-pick{display:block;width:100%;min-height:44px;margin:10px 0 0;padding:12px 16px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink-strong);font-size:15px;font-weight:600;line-height:1.4;text-align:left}
+.li-walk .li-walk-pick:hover{border-color:var(--link)}
+.li-walk .li-walk-pick span{display:block;font-size:13.5px;font-weight:400;color:var(--ink-muted)}
+.li-walk .li-walk-vis{margin:14px 0 0}
+.li-walk .li-walk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.li-walk .li-walk-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;font-size:13.5px;line-height:1.45;color:var(--ink-muted)}
+.li-walk .li-walk-tile strong{display:block;font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.2;color:var(--ink-strong);margin:0 0 2px}
+.li-walk .li-walk-tile p{margin:6px 0 0;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.li-walk .li-walk-bar{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:13.5px;color:var(--ink-muted)}
+.li-walk .li-walk-bar span:first-child{flex:0 0 96px}
+.li-walk .li-walk-bar b{flex:1;min-width:0}
+.li-walk .li-walk-bar i{display:block;height:14px;border-radius:3px;background:var(--link)}
+.li-walk .li-walk-open-list{margin:0;padding:0 0 0 20px;font-family:var(--serif);font-size:1rem;line-height:1.55;color:var(--ink)}
+.li-walk .li-walk-open-list li{margin:0 0 8px}
+.li-walk .li-walk-visnote{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-muted)}
+.li-walk .li-walk-cta-ask{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.li-walk .li-walk-ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 0}
+.li-walk .li-walk-cta{display:flex;align-items:center;justify-content:center;min-height:44px;padding:11px 16px;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-size:14px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none}
+.li-walk .li-walk-cta:hover{filter:brightness(.95);color:#1a1306}
+.li-walk .li-walk-cta:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-walk .li-walk-cta-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted)}
+.li-walk .li-walk-follow{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font-size:14px;color:var(--ink)}
+.li-walk .li-walk-follow button{min-height:44px;padding:0;border:0;background:none;color:var(--link);font-size:14px;font-weight:600;text-align:left;text-decoration:underline}
+.li-walk .li-walk-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0}
+.li-walk .li-walk-foot{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font-size:12.5px;line-height:1.5;color:var(--ink-muted)}
+@media (max-width:600px){.li-walk-invite{padding:16px 18px}.li-walk-panel{padding:14px 18px 18px}.li-walk .li-walk-photo{width:36px;height:36px}.li-walk .li-walk-nav{flex-direction:column-reverse;align-items:stretch}.li-walk .li-walk-go{width:100%}.li-walk .li-walk-bar span:first-child{flex-basis:84px}}
+</style>
+<aside class="li-walk" id="walk-me-through" aria-label="A walk-through of the updates on this page" data-page="house-ncaa-settlement-update" hidden>
+  <div class="li-walk-invite">
+    <img class="li-walk-photo" src="david-meldofsky.webp" alt="" width="44" height="44" loading="lazy">
+    <div class="li-walk-main">
+      <p class="li-walk-title">Want the story behind these updates?</p>
+      <p class="li-walk-text">I&#x27;ll walk you through what happened and what it means, one step at a time.</p>
+      <button type="button" class="li-walk-go li-walk-open">Walk me through it</button>
+    </div>
+  </div>
+  <div class="li-walk-panel" hidden></div>
+  <script type="application/json" class="li-walk-data">{"through":"2026-12-15","narrator":{"name":"David Meldofsky","role":"editor of Lawsuit Informer","photo":"david-meldofsky.webp"},"ask":"The House settlement has two parts that move on their own. Which one should I walk you through?","note":"General information for every reader. A question about your own situation needs a lawyer to review the facts.","follow":"Get the weekly email when this page changes","terms":{"back pay":"Back pay is money for athletes who played before schools were allowed to pay them. It comes from the settlement's $2.8 billion fund.","Title IX":"Title IX is the federal law that bars sex discrimination at schools that receive federal money, including in sports.","revenue sharing":"Revenue sharing means schools pay current athletes directly from the money their sports programs bring in.","NIL":"NIL stands for name, image and likeness. An NIL deal pays an athlete to use their name or picture, for example in an ad.","magistrate judge":"A magistrate judge is a federal judge who handles day-to-day disputes in a case for the main trial judge.","documents":"In a lawsuit, each side can ask a court to make the other side hand over records. This part of a case is called discovery."},"stories":[{"id":"back-pay","name":"Back pay","sub":"For athletes who played before schools could pay them","steps":[{"date":"June 6, 2025","title":"The judge approved the deal","say":"Start in June 2025. Judge Claudia Wilken approved the House settlement, which ended three cases over the NCAA's limits on paying athletes. One part of the deal is a fund for [[back pay]]. Each athlete's share comes from a formula in the settlement.","visual":{"kind":"tiles","items":[["About $2.8 billion","Back-pay fund"],["10 years","How long the fund pays out"]]}},{"date":"After approval","title":"Back pay was put on hold","say":"Athletes who object to the deal appealed. They say it breaks [[Title IX]] because it pays men more than women. While the appeals are open, back-pay payments stay frozen. The fund is still there. It waits on the appeals court."},{"date":"December 8, 2026","title":"The appeals court heard the case","say":"The Ninth Circuit heard the appeals on December 8. One judge said it was unfortunate that more study had not gone into what Title IX requires of schools. The court has not ruled. It sets no deadline for its ruling.","visual":{"kind":"tiles","items":[["December 8, 2026","Appeals heard"],["No date set","When the court will rule"]]}},{"date":"While you wait","title":"Offers to buy a payment","say":"The wait has drawn companies that offer cash now for a settlement payment later. Some offer to handle a claim for a cut. The court-run claims process is free. A company that pays cash now collects more than it gave when the money arrives.","visual":{"kind":"list","items":["Start only at the official settlement website.","No court-approved step asks you to pay to release or verify a payment.","An offer priced on money arriving by a set date is a reason for caution."]}},{"date":"Today","title":"What nobody knows yet","say":"Two questions decide when back pay starts. I'll update this page as each answer comes in.","visual":{"kind":"list","items":["When the Ninth Circuit rules on the Title IX appeals.","Whether the losing side asks the Supreme Court to take the case."]}}],"cta":{"title":"Keep up with the ruling","say":"The appeals court ruling is the next big date for back pay. I'll add it to this page when it comes out.","options":[]}},{"id":"pay-rules","name":"The new pay rules","sub":"For athletes playing now","steps":[{"date":"Since the 2025-2026 school year","title":"Schools started paying athletes","say":"The other part of the deal changed college sports going forward. Schools can now pay current athletes through [[revenue sharing]]. Each school's yearly total has a cap, and the cap rises every year. The second year of payments is under way.","visual":{"kind":"tiles","items":[["About $20.5 million","Cap per school in the first year, 2025-2026"]],"note":"The cap rises each year over the life of the deal."}},{"date":"June 25 to October 2, 2026","title":"A fight over which deals get reviewed","say":"The College Sports Commission reviews athletes' [[NIL]] deals. The athletes' lawyers wanted deals with schools' marketing partners and outside sponsors left out. A [[magistrate judge]] said no in June, and Judge Wilken agreed in August. In October the lawyers asked the court to make the Commission hand over [[documents]]."},{"date":"June 9, 2026","title":"A new lawsuit over the pay cap","say":"Two players sued over the cap itself. USC linebacker Talanoa Ili and Stanford quarterback Charlie Mirer say it holds down what football and men's basketball players can earn. They are challenging how the deal is carried out. The NCAA and the other defendants have asked the court to dismiss the case."},{"date":"April 3, 2026","title":"The White House stepped in","say":"An executive order tied schools' NIL and revenue-sharing practices to whether they keep federal funding. It took effect August 1. It changes almost nothing directly for an athlete waiting on back pay. It adds uncertainty about how athletes will be paid from here."},{"date":"September 28 to December 15, 2026","title":"Congress is writing the rules into law","say":"The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate now has to vote on the House changes before the bill can go to the President.","visual":{"kind":"tiles","items":[["77 to 22","Senate vote, September 28"],["220 to 205","House vote against taking it up, December 10"],["218 to 205","House passes a changed version, December 15"]],"note":"A bill that is not law by January 3, 2027 starts over in the new Congress."}},{"date":"Today","title":"What nobody knows yet","say":"Four questions are still open on the pay rules. I'll update this page as each answer comes in.","visual":{"kind":"list","items":["Whether the Senate passes the House version before January 3, 2027.","Whether the pay-cap lawsuit survives the request to dismiss it.","Whether the court orders the Commission to hand over its documents.","How Judge Wilken rules on the athletes' lawyers' request for about $18.6 million in fees."]}}],"cta":{"title":"Keep up with the vote","say":"The Senate vote and the pay-cap ruling are the next dates to watch. I'll add each one to this page when it happens.","options":[]}}]}</script>
+</aside>
+<script>
+(function(){
+  if (window.__liWalk) return; window.__liWalk = true;
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function boot(){
+    var boxes = document.querySelectorAll('aside.li-walk');
+    Array.prototype.forEach.call(boxes, function(box){
+      var data;
+      try { data = JSON.parse(box.querySelector('script.li-walk-data').textContent); }
+      catch (err) { return; }
+      if (!data || !data.stories || !data.stories.length) return;
+      var page = box.getAttribute('data-page') || '';
+      data.stories.forEach(function(s){
+        if (s.cta && s.cta.title)
+          s.steps.push({title: s.cta.title, date: s.cta.date || 'Today', say: s.cta.say, closing: s.cta});
+      });
+      var signup = document.querySelector('aside.li-signup');
+      var invite = box.querySelector('.li-walk-invite');
+      var panel = box.querySelector('.li-walk-panel');
+      var openBtn = box.querySelector('.li-walk-open');
+      var photo = (data.narrator && data.narrator.photo) || '';
+      var who = data.narrator ? data.narrator.name + ', ' + data.narrator.role : '';
+      var cur = -1, at = 0;
+      function ga(name, extra){
+        if (typeof window.gtag !== 'function') return;
+        var p = {page: page}; for (var k in (extra || {})) p[k] = extra[k];
+        window.gtag('event', name, p);
+      }
+      function newer(){
+        var n = 0, times = document.querySelectorAll('main ul.dev-list > li[id^="dev-"] time[datetime]');
+        Array.prototype.forEach.call(times, function(t){
+          if ((t.getAttribute('datetime') || '') > (data.through || '')) n++;
+        });
+        return n;
+      }
+      function longDate(iso){
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+        if (!m) return '';
+        var names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        return names[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+      }
+      function row(main){
+        var r = el('div', 'li-walk-row');
+        if (photo) {
+          var img = el('img', 'li-walk-photo');
+          img.src = photo; img.alt = ''; img.width = 44; img.height = 44;
+          r.appendChild(img);
+        }
+        main.className = 'li-walk-main';
+        r.appendChild(main);
+        return r;
+      }
+      function top(label, dots, total){
+        var t = el('div', 'li-walk-top'), w = el('p', 'li-walk-where', label);
+        if (total) {
+          var d = el('span', 'li-walk-dots'); d.setAttribute('aria-hidden', 'true');
+          for (var i = 0; i < total; i++) d.appendChild(el('i', i <= dots ? 'is-on' : ''));
+          w.appendChild(d);
+        }
+        var c = el('button', 'li-walk-quiet', 'Close'); c.type = 'button';
+        c.addEventListener('click', close);
+        t.appendChild(w); t.appendChild(c);
+        return t;
+      }
+      function foot(){
+        var f = el('p', 'li-walk-foot'), bits = [];
+        if (data.note) bits.push(data.note);
+        var told = longDate(data.through);
+        if (told) bits.push('Told through ' + told + '.');
+        var n = newer();
+        if (n) bits.push('The list below has ' + n + ' newer update' + (n === 1 ? '' : 's') + '.');
+        f.textContent = bits.join(' ');
+        return f;
+      }
+      function draw(nodes, focus){
+        while (panel.firstChild) panel.removeChild(panel.firstChild);
+        nodes.forEach(function(n){ panel.appendChild(n); });
+        panel.appendChild(foot());
+        if (focus) { focus.setAttribute('tabindex', '-1'); focus.focus(); }
+      }
+      function ask(){
+        cur = -1; at = 0;
+        var main = el('div'), q = el('p', 'li-walk-say', data.ask || 'Which story should I walk you through?');
+        if (who) main.appendChild(el('p', 'li-walk-date', who));
+        main.appendChild(q);
+        data.stories.forEach(function(s, i){
+          var b = el('button', 'li-walk-pick', s.name); b.type = 'button';
+          if (s.sub) b.appendChild(el('span', '', s.sub));
+          b.addEventListener('click', function(){ start(i); });
+          main.appendChild(b);
+        });
+        draw([top('Walk me through it', 0, 0), row(main)], q);
+      }
+      function start(i){
+        cur = i; at = 0;
+        ga('walk_story', {story: data.stories[i].id});
+        step();
+      }
+      function visual(v){
+        var box = el('div', 'li-walk-vis');
+        if (v.kind === 'tiles') {
+          var g = el('div', 'li-walk-tiles');
+          v.items.forEach(function(x){
+            var t = el('div', 'li-walk-tile'); t.appendChild(el('strong', '', x[0]));
+            t.appendChild(document.createTextNode(x[1])); g.appendChild(t);
+          });
+          box.appendChild(g);
+        }
+        if (v.kind === 'bars') {
+          var max = 1; v.items.forEach(function(x){ if (x[1] > max) max = x[1]; });
+          v.items.forEach(function(x){
+            var r = el('div', 'li-walk-bar'), track = el('b'), bar = el('i');
+            bar.style.width = Math.max(2, Math.round(x[1] / max * 100)) + '%';
+            track.appendChild(bar);
+            r.appendChild(el('span', '', x[0])); r.appendChild(track); r.appendChild(el('span', '', '+' + x[1]));
+            box.appendChild(r);
+          });
+        }
+        if (v.kind === 'tally') {
+          var tg = el('div', 'li-walk-tiles');
+          v.groups.forEach(function(grp){
+            var t = el('div', 'li-walk-tile'); t.appendChild(el('strong', '', String(grp[1].length)));
+            t.appendChild(document.createTextNode(grp[0]));
+            grp[1].forEach(function(line){ t.appendChild(el('p', '', line)); });
+            tg.appendChild(t);
+          });
+          box.appendChild(tg);
+        }
+        if (v.kind === 'list') {
+          var ol = el('ol', 'li-walk-open-list');
+          v.items.forEach(function(line){ ol.appendChild(el('li', '', line)); });
+          box.appendChild(ol);
+        }
+        if (v.note) box.appendChild(el('p', 'li-walk-visnote', v.note));
+        return box;
+      }
+      function step(){
+        var story = data.stories[cur], steps = story.steps, s = steps[at], last = at === steps.length - 1;
+        var other = data.stories.length > 1 ? (cur + 1) % data.stories.length : -1;
+        var main = el('div'), head = el('p', 'li-walk-title', s.title);
+        var say = el('p', 'li-walk-say'), def = el('p', 'li-walk-def');
+        def.setAttribute('role', 'status'); def.setAttribute('aria-live', 'polite');
+        String(s.say).split(/\[\[(.+?)\]\]/).forEach(function(part, n){
+          if (n % 2) {
+            var t = el('button', 'li-walk-term', part); t.type = 'button';
+            t.addEventListener('click', function(){
+              def.textContent = (data.terms && data.terms[part]) || '';
+              ga('walk_term', {term: part});
+            });
+            say.appendChild(t);
+          } else say.appendChild(document.createTextNode(part));
+        });
+        main.appendChild(head);
+        if (s.date) main.appendChild(el('p', 'li-walk-date', s.date));
+        main.appendChild(say); main.appendChild(def);
+        if (s.visual) main.appendChild(visual(s.visual));
+        if (s.closing) {
+          var opts = s.closing.options || [];
+          if (opts.length) {
+            if (s.closing.ask) main.appendChild(el('p', 'li-walk-cta-ask', s.closing.ask));
+            var ctas = el('div', 'li-walk-ctas');
+            opts.forEach(function(o){
+              var a = el('a', 'li-walk-cta', o.label);
+              a.href = o.href; a.rel = 'noopener';
+              ctas.appendChild(a);
+            });
+            main.appendChild(ctas);
+            if (data.cta_note) main.appendChild(el('p', 'li-walk-cta-note', data.cta_note));
+          }
+          if (signup && data.follow) {
+            var f = el('p', 'li-walk-follow');
+            if (opts.length) f.appendChild(document.createTextNode('Following the case instead? '));
+            var fb = el('button', '', data.follow); fb.type = 'button';
+            fb.addEventListener('click', function(){
+              ga('walk_follow', {story: story.id});
+              signup.scrollIntoView({behavior: 'smooth', block: 'center'});
+              var input = signup.querySelector('input[type="email"]');
+              if (input) input.focus({preventScroll: true});
+            });
+            f.appendChild(fb);
+            main.appendChild(f);
+          }
+        }
+        var nav = el('div', 'li-walk-nav');
+        var back = el('button', 'li-walk-quiet', 'Back'); back.type = 'button';
+        back.addEventListener('click', function(){
+          if (at > 0) { at--; step(); }
+          else if (data.stories.length > 1) ask();
+          else close();
+        });
+        var label = !last ? 'Next: ' + steps[at + 1].title
+          : other >= 0 ? 'Next: ' + data.stories[other].name + ' (' + data.stories[other].sub + ')'
+          : 'Start over';
+        var next = el('button', 'li-walk-go', label); next.type = 'button';
+        next.addEventListener('click', function(){
+          if (!last) { at++; step(); }
+          else if (other >= 0) start(other);
+          else { at = 0; step(); }
+        });
+        nav.appendChild(back); nav.appendChild(next);
+        main.appendChild(nav);
+        draw([top(story.name + ' \u00b7 step ' + (at + 1) + ' of ' + steps.length, at, steps.length), row(main)], head);
+        ga('walk_step', {story: story.id, step: at + 1, step_title: s.title});
+      }
+      function open(){
+        invite.hidden = true; panel.hidden = false;
+        ga('walk_open');
+        if (data.stories.length > 1) ask(); else start(0);
+      }
+      function close(){
+        ga('walk_close', {story: cur >= 0 ? data.stories[cur].id : '', step: cur >= 0 ? at + 1 : 0});
+        panel.hidden = true; invite.hidden = false;
+        openBtn.focus();
+      }
+      openBtn.addEventListener('click', open);
+      box.hidden = false;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- LI-WALK:END -->
+
     <h2 id="recent-developments">What has happened recently</h2>
 
     <ul class="lawsuit-list dev-list">
