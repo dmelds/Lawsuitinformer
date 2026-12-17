@@ -23,7 +23,8 @@ off. The story file holds:
   terms      plain-word meanings; mark a term in a step as [[term]]
   stories    each with id, name, sub, steps and optionally cta; a step has date, title, say,
              and optionally entries (ids of the dated entries it draws on) and visual
-  cta        the closing step of a story: title, say, ask, and options. Each option has a
+  cta        the closing step of a story: title, say, and optionally ask and options (a page with
+             no case review, such as House v. NCAA, closes on the weekly-email link alone). Each option has a
              label, a "like" (the utm_content of a hero button already on the page) and its
              own slot. The run copies the hero button's link, Center path, campaign and
              situation= prefill included, and swaps in the option's slot, so a walk-through
@@ -64,6 +65,9 @@ Each carries page. A button click on the closing step is a cta_click, from add_c
     python3 add_walkthrough.py            # dry run: check every story, list what would change
     python3 add_walkthrough.py --apply    # write the pages that changed
     python3 add_walkthrough.py --refresh  # write only pages that already carry the walk-through
+    python3 add_walkthrough.py --apply --page house-ncaa-settlement-update
+                                          # place or update one page only; every other page,
+                                          # with or without a story file, is left alone
     python3 add_walkthrough.py --remove   # take the walk-through off every page
 """
 
@@ -168,7 +172,7 @@ JS = r"""<script>
       if (!data || !data.stories || !data.stories.length) return;
       var page = box.getAttribute('data-page') || '';
       data.stories.forEach(function(s){
-        if (s.cta && s.cta.options && s.cta.options.length)
+        if (s.cta && s.cta.title)
           s.steps.push({title: s.cta.title, date: s.cta.date || 'Today', say: s.cta.say, closing: s.cta});
       });
       var signup = document.querySelector('aside.li-signup');
@@ -312,18 +316,21 @@ JS = r"""<script>
         main.appendChild(say); main.appendChild(def);
         if (s.visual) main.appendChild(visual(s.visual));
         if (s.closing) {
-          main.appendChild(el('p', 'li-walk-cta-ask', s.closing.ask));
-          var ctas = el('div', 'li-walk-ctas');
-          s.closing.options.forEach(function(o){
-            var a = el('a', 'li-walk-cta', o.label);
-            a.href = o.href; a.rel = 'noopener';
-            ctas.appendChild(a);
-          });
-          main.appendChild(ctas);
-          if (data.cta_note) main.appendChild(el('p', 'li-walk-cta-note', data.cta_note));
+          var opts = s.closing.options || [];
+          if (opts.length) {
+            if (s.closing.ask) main.appendChild(el('p', 'li-walk-cta-ask', s.closing.ask));
+            var ctas = el('div', 'li-walk-ctas');
+            opts.forEach(function(o){
+              var a = el('a', 'li-walk-cta', o.label);
+              a.href = o.href; a.rel = 'noopener';
+              ctas.appendChild(a);
+            });
+            main.appendChild(ctas);
+            if (data.cta_note) main.appendChild(el('p', 'li-walk-cta-note', data.cta_note));
+          }
           if (signup && data.follow) {
             var f = el('p', 'li-walk-follow');
-            f.appendChild(document.createTextNode('Following the case instead? '));
+            if (opts.length) f.appendChild(document.createTextNode('Following the case instead? '));
             var fb = el('button', '', data.follow); fb.type = 'button';
             fb.addEventListener('click', function(){
               ga('walk_follow', {story: story.id});
@@ -464,11 +471,16 @@ def check_story(slug: str, story: dict, page: str) -> tuple:
         if not cta:
             continue
         where = f'{slug}: {s.get("id")} closing step'
-        for key in ("title", "say", "ask", "options"):
+        for key in ("title", "say"):
             if not cta.get(key):
                 errors.append(f'{where} has no "{key}"')
-        if not story.get("cta_note"):
-            errors.append(f'{slug}: a story has a cta block and the file has no "cta_note"')
+        if cta.get("options"):
+            if not cta.get("ask"):
+                errors.append(f'{where} has buttons and no "ask"')
+            if not story.get("cta_note"):
+                errors.append(f'{slug}: a story has case-review buttons and the file has no "cta_note"')
+        elif not story.get("follow"):
+            errors.append(f'{where} has no buttons and the file has no "follow" link to close on')
         for opt in cta.get("options", []):
             slot, like = opt.get("slot", ""), opt.get("like", "")
             if not opt.get("label"):
@@ -520,7 +532,7 @@ def block(slug: str, story: dict, page: str) -> str:
         s["steps"] = [{k: v for k, v in step.items() if k != "entries"} for step in s["steps"]]
         if s.get("cta"):
             s["cta"]["options"] = [{"label": o["label"], "slot": o["slot"],
-                                    "href": cta_href(page, o["like"], o["slot"])} for o in s["cta"]["options"]]
+                                    "href": cta_href(page, o["like"], o["slot"])} for o in s["cta"].get("options", [])]
     data = json.dumps(public, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     inv, photo = story["invite"], story["narrator"].get("photo")
     img = (f'\n    <img class="li-walk-photo" src="{esc(photo)}" alt="" width="44" height="44" loading="lazy">'
@@ -564,13 +576,20 @@ def main() -> int:
     ap.add_argument("--refresh", action="store_true",
                     help="write only pages that already carry the walk-through (a changed story file)")
     ap.add_argument("--remove", action="store_true", help="take the walk-through off every page")
+    ap.add_argument("--page", default="", help="limit the run to this one page slug (no .html)")
     args = ap.parse_args()
     os.chdir(ROOT)
     write = args.apply or args.refresh or args.remove
 
     changed, problems, notes = [], [], []
     listed = set()
+    only = args.page.strip().removesuffix(".html")
+    if only and not os.path.exists(only + ".html"):
+        print(f"::error::--page {only}: no page named {only}.html")
+        return 1
     files = [] if args.remove else sorted(glob.glob(os.path.join(DATA, "*.json")))
+    if only:
+        files = [f for f in files if os.path.basename(f)[:-5] == only]
     for story_path in files:
         slug = os.path.basename(story_path)[:-5]
         path = slug + ".html"
@@ -588,7 +607,7 @@ def main() -> int:
             old = fh.read()
         if args.refresh and BEGIN not in old:
             notes.append(f"{slug}: story file present and the page does not carry the walk-through yet. "
-                         "Run the workflow with apply = true to place it.")
+                         f"Run the workflow with apply = true and page = {slug} to place it.")
             continue
         errors, warnings = check_story(slug, story, old)
         notes += warnings
@@ -607,13 +626,13 @@ def main() -> int:
 
     # A page that carries the walk-through and has no story file loses it.
     for path in sorted(glob.glob("*.html")):
-        if path in listed:
+        if path in listed or (only and path != only + ".html"):
             continue
         with open(path, encoding="utf-8") as fh:
             old = fh.read()
         if BEGIN not in old:
             continue
-        changed.append((path, "removed (no story file)"))
+        changed.append((path, "removed" if args.remove else "removed (no story file)"))
         if write:
             with open(path, "w", encoding="utf-8") as fh:
                 fh.write(remove(old))
