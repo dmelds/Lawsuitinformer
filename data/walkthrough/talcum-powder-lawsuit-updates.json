@@ -1,0 +1,262 @@
+{
+  "before": "recent-developments",
+  "through": "2026-12-08",
+  "narrator": {
+    "name": "David Meldofsky",
+    "role": "editor of Lawsuit Informer",
+    "photo": "david-meldofsky.webp"
+  },
+  "invite": {
+    "title": "Want the story behind these updates?",
+    "text": "I'll walk you through what happened and what it means, one step at a time.",
+    "button": "Walk me through it"
+  },
+  "ask": "This page follows two groups of talc cases. Which one should I walk you through?",
+  "note": "General information for every reader. A question about your own situation needs a lawyer to review the facts.",
+  "cta_note": "Free and no obligation. Whether a case fits depends on the facts. A California-licensed attorney may refer your request to a participating law firm, and that firm may contact you. Submitting a review request does not create an attorney-client relationship.",
+  "follow": "Get the weekly email when this page changes",
+  "terms": {
+    "test cases": "Test cases are a few cases picked to go to trial first, so both sides can see how juries respond.",
+    "opt in": "To opt in is to tell the settlement program that you choose to join the deal.",
+    "release": "A release is a signed paper. Signing it gives up the talc claim in exchange for the settlement payment.",
+    "punitive damages": "Punitive damages are extra money a jury can add to punish a company, on top of paying for the harm."
+  },
+  "stories": [
+    {
+      "id": "settlement",
+      "name": "The settlement",
+      "sub": "Ovarian cancer cases",
+      "steps": [
+        {
+          "date": "July 22",
+          "title": "The court asked for proof",
+          "say": "Start in July. The judge told every person with a case to show an expert opinion that talc caused their cancer. The court gave them 120 days. The order came after two experts on that question were withdrawn from six [[test cases]].",
+          "entries": [
+            "dev-2026-07-22-show-cause"
+          ]
+        },
+        {
+          "date": "July 27",
+          "title": "A deal was announced",
+          "say": "Five days later, J&J agreed to pay a reported $5.5 billion to settle the ovarian cancer claims. The deal comes with a condition. It only takes effect if enough people agree to join it.",
+          "entries": [
+            "dev-2026-07-27-settlement"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "$5.5 billion",
+                "Reported settlement amount"
+              ],
+              [
+                "About 76,000",
+                "Claims the deal covers, as reported"
+              ]
+            ]
+          }
+        },
+        {
+          "date": "July 29",
+          "title": "The court froze the clock",
+          "say": "Two days after that, the court put every deadline on hold while the deal is worked out. The July 22 proof order still exists. Its 120 days are paused, and they have stayed paused since.",
+          "entries": [
+            "dev-2026-07-29-stay"
+          ]
+        },
+        {
+          "date": "August 28 to October 20",
+          "title": "Counting who joins",
+          "say": "Since then, the main question has been how many people join. The court gets a private update every two weeks. By early October, 313 law firms had signed on for more than 66,500 people. Each person still has to [[opt in]] and turn in a [[release]].",
+          "entries": [
+            "dev-2026-08-28-participation-reports",
+            "dev-2026-10-20-participation"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "Over 66,500",
+                "People whose law firms signed on"
+              ],
+              [
+                "95%",
+                "Share that has to join for the deal to take effect"
+              ]
+            ],
+            "note": "A law firm signing on is the first step. The 95 percent condition counts the people who opt in."
+          }
+        },
+        {
+          "date": "September 1 to December 1",
+          "title": "New cases slowed",
+          "say": "The court counts the open federal cases each month. The September report added 336 cases. The next three reports added 90, then 36, then 7. The total now stands at 69,383. Nobody has said why new cases slowed.",
+          "entries": [
+            "dev-2026-10-01-count",
+            "dev-2026-11-02-count",
+            "dev-2026-12-01-count"
+          ],
+          "visual": {
+            "kind": "bars",
+            "items": [
+              [
+                "September 1",
+                336
+              ],
+              [
+                "October 1",
+                90
+              ],
+              [
+                "November 2",
+                36
+              ],
+              [
+                "December 1",
+                7
+              ]
+            ],
+            "note": "Cases added since the report before"
+          }
+        },
+        {
+          "date": "November 25 to December 22",
+          "title": "Everyone gets a chance to decide",
+          "say": "In November the court ordered a list of every open federal talc case. The court wants each person, with or without a lawyer, to get the settlement terms and a chance to decide. The company running the settlement must report who has chosen to [[opt in]].",
+          "entries": [
+            "dev-2026-11-25-case-inventory"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "December 22",
+                "Report due on who has opted in"
+              ]
+            ]
+          }
+        },
+        {
+          "date": "Today",
+          "title": "What nobody knows yet",
+          "say": "Four questions are still open. I'll update this page as each answer comes in.",
+          "visual": {
+            "kind": "list",
+            "items": [
+              "How many people opted in. A report on that count is due to the court on December 22.",
+              "Whether J&J would accept less than 95 percent. The company has not said.",
+              "How much each person would receive. No per-person amount has been published.",
+              "What happens to the paused proof deadline if too few people join."
+            ]
+          }
+        }
+      ],
+      "cta": {
+        "title": "If this is your family's story",
+        "say": "That is where the settlement stands today. If you or someone in your family used talc powder for years and was later diagnosed with ovarian cancer, you can ask for a free case review.",
+        "ask": "Pick the situation that fits. It starts with a form that takes about five minutes.",
+        "options": [
+          {
+            "label": "Ovarian cancer diagnosis",
+            "like": "talcupd_hero_ovarian",
+            "slot": "talcupd_walk_settle_ovarian"
+          },
+          {
+            "label": "A family member who died",
+            "like": "talcupd_hero_family",
+            "slot": "talcupd_walk_settle_family"
+          },
+          {
+            "label": "I am not sure yet",
+            "like": "talcupd_hero_unsure",
+            "slot": "talcupd_walk_settle_unsure"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trials",
+      "name": "The trials",
+      "sub": "Mesothelioma cases",
+      "steps": [
+        {
+          "date": "Background",
+          "title": "A separate set of cases",
+          "say": "Mesothelioma talc cases run on their own track. They sit outside the $5.5 billion deal. J&J says it has already settled about 95 percent of the mesothelioma lawsuits on file. The cases that remain are tried one at a time, which is why jury verdicts keep appearing on this page.",
+          "entries": [
+            "dev-2026-10-13-q3-charge"
+          ]
+        },
+        {
+          "date": "Late September to December",
+          "title": "Juries have gone both ways",
+          "say": "Six juries have decided mesothelioma talc cases since late September. Four sided with J&J. Two awarded money against the company. Each case is decided on its own facts.",
+          "entries": [
+            "dev-2026-09-29-plymouth-verdict",
+            "dev-2026-10-23-ohio-verdict",
+            "dev-2026-11-06-boston-verdict",
+            "dev-2026-11-09-california-verdict",
+            "dev-2026-11-20-bridgeport-verdict"
+          ],
+          "visual": {
+            "kind": "tally",
+            "groups": [
+              [
+                "Jury sided with J&J",
+                [
+                  "Late September · Plymouth, Massachusetts",
+                  "October 23 · Ohio",
+                  "November 20 · Bridgeport, Connecticut",
+                  "Week of December 8 · Allegheny County, Pennsylvania"
+                ]
+              ],
+              [
+                "Jury awarded money against J&J",
+                [
+                  "November 6 · Boston · about $1.9 million",
+                  "November 9 · California · more than $34 million"
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "date": "November 16 and December 8",
+          "title": "A verdict can change after trial",
+          "say": "Judges and appeals courts review verdicts after trial. In November a Louisiana appeals court kept a verdict against J&J in place. In December a Baltimore judge threw out $1.5 billion in [[punitive damages]] from a 2025 verdict. A new jury will decide that amount.",
+          "entries": [
+            "dev-2026-11-16-louisiana-appeal",
+            "dev-2026-12-08-craft-new-trial"
+          ]
+        },
+        {
+          "date": "Today",
+          "title": "Reading a verdict in the list",
+          "say": "Each verdict in the list below is the result of one case. The settlement for the ovarian cancer cases runs separately. Its next date is December 22."
+        }
+      ],
+      "cta": {
+        "title": "If this is your family's story",
+        "say": "Each mesothelioma case is still decided on its own. If you or someone in your family used talc powder for years and was later diagnosed with mesothelioma, you can ask for a free case review.",
+        "ask": "Pick the situation that fits. It starts with a form that takes about five minutes.",
+        "options": [
+          {
+            "label": "Mesothelioma diagnosis",
+            "like": "talcupd_hero_meso",
+            "slot": "talcupd_walk_trials_meso"
+          },
+          {
+            "label": "A family member who died",
+            "like": "talcupd_hero_family",
+            "slot": "talcupd_walk_trials_family"
+          },
+          {
+            "label": "I am not sure yet",
+            "like": "talcupd_hero_unsure",
+            "slot": "talcupd_walk_trials_unsure"
+          }
+        ]
+      }
+    }
+  ]
+}
