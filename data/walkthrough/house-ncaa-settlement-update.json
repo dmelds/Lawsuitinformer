@@ -1,0 +1,210 @@
+{
+  "before": "recent-developments",
+  "through": "2026-12-15",
+  "narrator": {
+    "name": "David Meldofsky",
+    "role": "editor of Lawsuit Informer",
+    "photo": "david-meldofsky.webp"
+  },
+  "invite": {
+    "title": "Want the story behind these updates?",
+    "text": "I'll walk you through what happened and what it means, one step at a time.",
+    "button": "Walk me through it"
+  },
+  "ask": "The House settlement has two parts that move on their own. Which one should I walk you through?",
+  "note": "General information for every reader. A question about your own situation needs a lawyer to review the facts.",
+  "follow": "Get the weekly email when this page changes",
+  "terms": {
+    "back pay": "Back pay is money for athletes who played before schools were allowed to pay them. It comes from the settlement's $2.8 billion fund.",
+    "Title IX": "Title IX is the federal law that bars sex discrimination at schools that receive federal money, including in sports.",
+    "revenue sharing": "Revenue sharing means schools pay current athletes directly from the money their sports programs bring in.",
+    "NIL": "NIL stands for name, image and likeness. An NIL deal pays an athlete to use their name or picture, for example in an ad.",
+    "magistrate judge": "A magistrate judge is a federal judge who handles day-to-day disputes in a case for the main trial judge.",
+    "documents": "In a lawsuit, each side can ask a court to make the other side hand over records. This part of a case is called discovery."
+  },
+  "stories": [
+    {
+      "id": "back-pay",
+      "name": "Back pay",
+      "sub": "For athletes who played before schools could pay them",
+      "steps": [
+        {
+          "date": "June 6, 2025",
+          "title": "The judge approved the deal",
+          "say": "Start in June 2025. Judge Claudia Wilken approved the House settlement, which ended three cases over the NCAA's limits on paying athletes. One part of the deal is a fund for [[back pay]]. Each athlete's share comes from a formula in the settlement.",
+          "entries": [
+            "dev-2025-06-06-approval"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "About $2.8 billion",
+                "Back-pay fund"
+              ],
+              [
+                "10 years",
+                "How long the fund pays out"
+              ]
+            ]
+          }
+        },
+        {
+          "date": "After approval",
+          "title": "Back pay was put on hold",
+          "say": "Athletes who object to the deal appealed. They say it breaks [[Title IX]] because it pays men more than women. While the appeals are open, back-pay payments stay frozen. The fund is still there. It waits on the appeals court.",
+          "entries": [
+            "dev-2025-06-06-approval"
+          ]
+        },
+        {
+          "date": "December 8, 2026",
+          "title": "The appeals court heard the case",
+          "say": "The Ninth Circuit heard the appeals on December 8. One judge said it was unfortunate that more study had not gone into what Title IX requires of schools. The court has not ruled. It sets no deadline for its ruling.",
+          "entries": [
+            "dev-2026-12-08-appeals-heard"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "December 8, 2026",
+                "Appeals heard"
+              ],
+              [
+                "No date set",
+                "When the court will rule"
+              ]
+            ]
+          }
+        },
+        {
+          "date": "While you wait",
+          "title": "Offers to buy a payment",
+          "say": "The wait has drawn companies that offer cash now for a settlement payment later. Some offer to handle a claim for a cut. The court-run claims process is free. A company that pays cash now collects more than it gave when the money arrives.",
+          "visual": {
+            "kind": "list",
+            "items": [
+              "Start only at the official settlement website.",
+              "No court-approved step asks you to pay to release or verify a payment.",
+              "An offer priced on money arriving by a set date is a reason for caution."
+            ]
+          }
+        },
+        {
+          "date": "Today",
+          "title": "What nobody knows yet",
+          "say": "Two questions decide when back pay starts. I'll update this page as each answer comes in.",
+          "visual": {
+            "kind": "list",
+            "items": [
+              "When the Ninth Circuit rules on the Title IX appeals.",
+              "Whether the losing side asks the Supreme Court to take the case."
+            ]
+          }
+        }
+      ],
+      "cta": {
+        "title": "Keep up with the ruling",
+        "say": "The appeals court ruling is the next big date for back pay. I'll add it to this page when it comes out."
+      }
+    },
+    {
+      "id": "pay-rules",
+      "name": "The new pay rules",
+      "sub": "For athletes playing now",
+      "steps": [
+        {
+          "date": "Since the 2025-2026 school year",
+          "title": "Schools started paying athletes",
+          "say": "The other part of the deal changed college sports going forward. Schools can now pay current athletes through [[revenue sharing]]. Each school's yearly total has a cap, and the cap rises every year. The second year of payments is under way.",
+          "entries": [
+            "dev-2025-06-06-approval"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "About $20.5 million",
+                "Cap per school in the first year, 2025-2026"
+              ]
+            ],
+            "note": "The cap rises each year over the life of the deal."
+          }
+        },
+        {
+          "date": "June 25 to October 2, 2026",
+          "title": "A fight over which deals get reviewed",
+          "say": "The College Sports Commission reviews athletes' [[NIL]] deals. The athletes' lawyers wanted deals with schools' marketing partners and outside sponsors left out. A [[magistrate judge]] said no in June, and Judge Wilken agreed in August. In October the lawyers asked the court to make the Commission hand over [[documents]].",
+          "entries": [
+            "dev-2026-06-25-magistrate",
+            "dev-2026-08-04-wilken-mmr",
+            "dev-2026-10-02-letter-brief"
+          ]
+        },
+        {
+          "date": "June 9, 2026",
+          "title": "A new lawsuit over the pay cap",
+          "say": "Two players sued over the cap itself. USC linebacker Talanoa Ili and Stanford quarterback Charlie Mirer say it holds down what football and men's basketball players can earn. They are challenging how the deal is carried out. The NCAA and the other defendants have asked the court to dismiss the case.",
+          "entries": [
+            "dev-2026-06-09-ili"
+          ]
+        },
+        {
+          "date": "April 3, 2026",
+          "title": "The White House stepped in",
+          "say": "An executive order tied schools' NIL and revenue-sharing practices to whether they keep federal funding. It took effect August 1. It changes almost nothing directly for an athlete waiting on back pay. It adds uncertainty about how athletes will be paid from here.",
+          "entries": [
+            "dev-2026-04-03-executive-order"
+          ]
+        },
+        {
+          "date": "September 28 to December 15, 2026",
+          "title": "Congress is writing the rules into law",
+          "say": "The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate now has to vote on the House changes before the bill can go to the President.",
+          "entries": [
+            "dev-2026-12-09-college-sports-act",
+            "dev-2026-12-10-house-rule-fails",
+            "dev-2026-12-15-house-passes"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "77 to 22",
+                "Senate vote, September 28"
+              ],
+              [
+                "220 to 205",
+                "House vote against taking it up, December 10"
+              ],
+              [
+                "218 to 205",
+                "House passes a changed version, December 15"
+              ]
+            ],
+            "note": "A bill that is not law by January 3, 2027 starts over in the new Congress."
+          }
+        },
+        {
+          "date": "Today",
+          "title": "What nobody knows yet",
+          "say": "Four questions are still open on the pay rules. I'll update this page as each answer comes in.",
+          "visual": {
+            "kind": "list",
+            "items": [
+              "Whether the Senate passes the House version before January 3, 2027.",
+              "Whether the pay-cap lawsuit survives the request to dismiss it.",
+              "Whether the court orders the Commission to hand over its documents.",
+              "How Judge Wilken rules on the athletes' lawyers' request for about $18.6 million in fees."
+            ]
+          }
+        }
+      ],
+      "cta": {
+        "title": "Keep up with the vote",
+        "say": "The Senate vote and the pay-cap ruling are the next dates to watch. I'll add each one to this page when it happens."
+      }
+    }
+  ]
+}
