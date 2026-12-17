@@ -20,6 +20,12 @@ as a plain form POST, and with JavaScript it posts in place and shows the result
                          section (just before the <h2> that follows the dev-list), or before the
                          closing cta-box on a page with no dev-list, between
                          <!-- LI-SIGNUP:BEGIN --> and <!-- LI-SIGNUP:END -->.
+  each page in ALSO      a second page for a case that already has an update page. The box
+                         has the same case checked and sends the reader's page as its source,
+                         so a signup counts for the page it came from. It goes at the end of
+                         the page's <h2 id="update"> section, just before the next <h2>, or
+                         where an update page's box would go when the page has no such
+                         section. Same markers as an update page.
 
 The case list is the status board's PAGES (generate_status_board.py), so a page added to the
 board gets a box and a checkbox on the next run. The newsletter function keeps its own TOPICS
@@ -50,6 +56,17 @@ BEGIN, END = "<!-- LI-SIGNUP:BEGIN -->", "<!-- LI-SIGNUP:END -->"
 HBEGIN, HEND = "<!-- LI-SIGNUP-HOME:BEGIN -->", "<!-- LI-SIGNUP-HOME:END -->"
 BOARD = "current-mass-tort-cases.html"
 BBEGIN, BEND = "<!-- LI-SIGNUP-BOARD:BEGIN -->", "<!-- LI-SIGNUP-BOARD:END -->"
+
+# Pages that carry a case's box without being its update page. Key: the case's slug in the
+# status board's PAGES (the value the newsletter function accepts as a topic). Value: the other
+# pages that get the same case's box.
+# Hernia mesh (added 12/16/26): the board row is the dated-history page, and readers follow the
+# case on hernia-mesh-lawsuit, which owns the status and the counts. Over the 28 days to
+# 12/15/26, 17 readers came back to hernia-mesh-lawsuit in 2 or more visits, and the case's
+# only box sat on a page with under 50 visits.
+ALSO = {
+    "recent-developments-hernia-mesh-litigation": ["hernia-mesh-lawsuit"],
+}
 
 esc = lambda s: html.escape(s, quote=True)  # noqa: E731
 
@@ -226,7 +243,14 @@ def form(source: str, first: str, rest: str, input_id: str) -> str:
   </form>"""
 
 
-def page_box(slug: str, name: str, pages: list) -> str:
+def page_box(slug: str, name: str, pages: list, source: str = "") -> str:
+    """The box for a case. source is the page it sits on when that is not the update page."""
+    if source:
+        text = ("Once a week, we email you the new developments in this case. "
+                "You can add other cases or stop the emails at any time.")
+    else:
+        text = ("Once a week, we email you the new developments we add to this page. "
+                "You can add other cases or stop the emails at any time.")
     others = "\n        ".join(checkbox(s, n) for s, n in sorted(pages, key=lambda p: p[1].lower()) if s != slug)
     rest = f"""<details>
         <summary>Follow other cases too</summary>
@@ -240,8 +264,8 @@ def page_box(slug: str, name: str, pages: list) -> str:
 <aside class="li-signup" aria-label="Weekly email updates for {esc(name)}">
   <p class="li-signup-eyebrow">Weekly email</p>
   <p class="li-signup-title">Follow {esc(name)} by email</p>
-  <p class="li-signup-text">Once a week, we email you the new developments we add to this page. You can add other cases or stop the emails at any time.</p>
-  {form(slug, checkbox(slug, name, checked=True), rest, "li-signup-email")}
+  <p class="li-signup-text">{text}</p>
+  {form(source or slug, checkbox(slug, name, checked=True), rest, "li-signup-email")}
 </aside>
 {JS}
 {END}"""
@@ -285,6 +309,18 @@ def place_page(text: str, block: str) -> tuple:
     if at != -1:
         return text[:at] + block + "\n\n  " + text[at:], "before cta-box"
     return text, ""
+
+
+def place_also(text: str, block: str) -> tuple:
+    """(new_text, how) for a page in ALSO: at the end of its update section."""
+    if BEGIN in text:
+        return place_page(text, block)
+    m = re.search(r'<h2[^>]*\bid="update"', text)
+    if m:
+        at = text.find("<h2", m.end())
+        if at != -1:
+            return text[:at] + block + "\n\n  " + text[at:], "after the update section"
+    return place_page(text, block)
 
 
 def board_box(pages: list) -> str:
@@ -347,9 +383,17 @@ def main() -> int:
             print(f"  in the function, not on the board: {s}")
         return 1
 
+    names = dict(pages)
+    bad = [s for s in ALSO if s not in names] + [p for extra in ALSO.values() for p in extra if p in names]
+    if bad:
+        print("::error::ALSO must map a case on the status board to pages that are not on it: " + ", ".join(sorted(bad)))
+        return 1
+
     changed, missing = [], []
     targets = [(HOME, place_home, home_box(pages)), (BOARD, place_board, board_box(pages))] + [
-        (slug + ".html", place_page, page_box(slug, name, pages)) for slug, name in pages]
+        (slug + ".html", place_page, page_box(slug, name, pages)) for slug, name in pages] + [
+        (extra + ".html", place_also, page_box(slug, names[slug], pages, source=extra))
+        for slug in ALSO for extra in ALSO[slug]]
     for path, place, block in targets:
         if not os.path.exists(path):
             missing.append(path)
