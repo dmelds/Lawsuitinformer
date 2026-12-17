@@ -10,6 +10,10 @@ name: Walkthrough
 #                                  file and lists the pages that would change. Run again
 #                                  with apply = true to write and commit. This is the only
 #                                  way a page gets the walk-through for the first time.
+#                                  Fill in "page" (a slug such as
+#                                  house-ncaa-settlement-update) to place or update that
+#                                  one page and leave every other page alone, so a page
+#                                  under a hold keeps waiting.
 #
 #   A push to staging              When a story file or the script changes on staging, it
 #                                  rewrites only the pages that already carry the
@@ -49,9 +53,14 @@ on:
         type: boolean
         default: false
       remove:
-        description: 'Take the walk-through off every page and commit'
+        description: 'Take the walk-through off every page and commit (or only "page", if filled in)'
         type: boolean
         default: false
+      page:
+        description: 'Only this page (slug, no .html). Leave empty for every page with a story file'
+        type: string
+        default: ''
+
       branch:
         description: 'Branch to commit to'
         type: string
@@ -80,7 +89,9 @@ jobs:
           python-version: '3.12'
 
       - name: Dry run
-        run: python3 add_walkthrough.py
+        env:
+          PAGE: ${{ inputs.page }}
+        run: python3 add_walkthrough.py ${PAGE:+--page "$PAGE"}
 
       - name: Refresh pages that already carry it (push)
         if: ${{ github.event_name == 'push' }}
@@ -88,11 +99,15 @@ jobs:
 
       - name: Apply
         if: ${{ inputs.apply && !inputs.remove }}
-        run: python3 add_walkthrough.py --apply
+        env:
+          PAGE: ${{ inputs.page }}
+        run: python3 add_walkthrough.py --apply ${PAGE:+--page "$PAGE"}
 
       - name: Remove
         if: ${{ inputs.remove }}
-        run: python3 add_walkthrough.py --remove
+        env:
+          PAGE: ${{ inputs.page }}
+        run: python3 add_walkthrough.py --remove ${PAGE:+--page "$PAGE"}
 
       - name: Check date consistency still passes
         if: ${{ github.event_name == 'push' || inputs.apply || inputs.remove }}
