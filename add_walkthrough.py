@@ -12,7 +12,10 @@ Each page's story is one file, data/walkthrough/<page-slug>.json. That folder is
 control: add a file and run to put the walk-through on a page, delete the file and run to take it
 off. The story file holds:
 
-  before     id of the <h2> the block goes in front of (on update pages, "recent-developments")
+  after      where the block goes: the name of a generated block whose END marker it follows,
+             e.g. "LI-RAIL" puts it right under the status rail (on phones, the three-line
+             "where it stands" card near the top of the page). Use this or "before".
+  before     or: id of the <h2> the block goes in front of, e.g. "recent-developments"
   through    date of the newest dated entry the story covers, YYYY-MM-DD
   narrator   name, role, photo
   invite     title, text and button of the closed block
@@ -55,7 +58,8 @@ updates."
 The story text sits in the page as data and is drawn only when a reader opens the walk-through,
 so the page's own text, word counts and dated list are unchanged. A reader without JavaScript
 sees no block. The block sits between <!-- LI-WALK:BEGIN --> and <!-- LI-WALK:END -->, which
-page handovers must keep. A later run replaces it in place, wherever it now sits. It never moves
+page handovers must keep. Every run takes the block out and puts it back at the story file's
+"after" or "before" spot, so changing that field moves the block on the next run. It never moves
 a page's dateModified or visible stamp; the workflow commits with [skip lastmod].
 
 GA4 events (sent only when gtag is on the page): walk_open, walk_story (story), walk_step
@@ -421,9 +425,11 @@ def spoken(story: dict) -> list:
 def check_story(slug: str, story: dict, page: str) -> tuple:
     """(errors, warnings) for one story file against its page."""
     errors, warnings = [], []
-    for key in ("before", "through", "narrator", "invite", "stories"):
+    for key in ("through", "narrator", "invite", "stories"):
         if key not in story:
             errors.append(f"{slug}: story file has no \"{key}\"")
+    if bool(story.get("after")) == bool(story.get("before")):
+        errors.append(f'{slug}: story file needs exactly one of "after" or "before"')
     if errors:
         return errors, warnings
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", story["through"]):
@@ -554,14 +560,28 @@ def block(slug: str, story: dict, page: str) -> str:
 {END}"""
 
 
-def place(text: str, new_block: str, anchor: str) -> tuple:
-    if BEGIN in text:
-        return BLOCK.sub(lambda _: new_block, text, count=1), "replaced"
-    m = re.search(r'<h2\b[^>]*\bid="' + re.escape(anchor) + r'"', text)
-    if not m:
-        return text, ""
-    at = text.rfind("\n", 0, m.start()) + 1  # start of the heading's line, so indentation stays
-    return text[:at] + new_block + "\n\n" + text[at:], f"before #{anchor}"
+def place(text: str, new_block: str, story: dict) -> tuple:
+    """Take any existing block out, then put the new one at the story file's spot."""
+    had = BEGIN in text
+    base = remove(text) if had else text
+    if story.get("after"):
+        marker = "<!-- " + story["after"] + ":END -->"
+        i = base.find(marker)
+        if i < 0:
+            return text, ""
+        nl = base.find("\n", i + len(marker))
+        at = len(base) if nl < 0 else nl + 1  # start of the line after the marker
+        where = f"after {story['after']}"
+    else:
+        m = re.search(r'<h2\b[^>]*\bid="' + re.escape(story["before"]) + r'"', base)
+        if not m:
+            return text, ""
+        at = base.rfind("\n", 0, m.start()) + 1  # start of the heading's line, so indentation stays
+        where = f"before #{story['before']}"
+    new = base[:at] + new_block + "\n\n" + base[at:]
+    if not had:
+        return new, where
+    return new, ("moved " + where if new.find(BEGIN) != text.find(BEGIN) else "replaced")
 
 
 def remove(text: str) -> str:
@@ -614,9 +634,11 @@ def main() -> int:
         if errors:
             problems += errors
             continue
-        new, how = place(old, block(slug, story, old), story["before"])
+        new, how = place(old, block(slug, story, old), story)
         if not how:
-            problems.append(f'{path}: no <h2 id="{story["before"]}"> to put the walk-through in front of')
+            spot = (f'no <!-- {story["after"]}:END --> marker to put the walk-through after' if story.get("after")
+                    else f'no <h2 id="{story["before"]}"> to put the walk-through in front of')
+            problems.append(f"{path}: {spot}")
             continue
         if new != old:
             changed.append((path, how))
