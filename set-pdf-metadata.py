@@ -48,6 +48,8 @@ TITLES = {
         "California v. OpenAI Complaint (Hugging Face Hack)",
     "carrier-v-openai-complaint.pdf":
         "Carrier v. OpenAI Complaint",
+    "dean-v-google-complaint.pdf":
+        "Dean v. Google Complaint",
     "dunn-v-activision-blizzard-complaint.pdf":
         "Dunn v. Activision Blizzard Complaint",
     "doe-v-openai-foundation-complaint.pdf":
