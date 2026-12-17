@@ -5,8 +5,16 @@
   <link>https://lawsuitinformer.com/</link>
   <description>Plain-language updates on mass tort and product liability lawsuits.</description>
   <language>en-us</language>
-  <lastBuildDate>Wed, 16 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitinformer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>States Suing AI Companies | Government Action Tracker</title>
+    <link>https://lawsuitinformer.com/states-suing-ai-companies</link>
+    <guid isPermaLink="false">https://lawsuitinformer.com/states-suing-ai-companies#2026-12-17</guid>
+    <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+    <atom:published>2026-06-06T12:00:00Z</atom:published>
+    <description>A running tracker of state and local government action against AI companies, including Florida v. OpenAI and actions against Character.AI and xAI.</description>
+  </item>
   <item>
     <title>House v. NCAA Settlement Status: Payouts, Appeals and Claims-Buyers</title>
     <link>https://lawsuitinformer.com/house-ncaa-settlement-update</link>
@@ -254,14 +262,6 @@
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-09-07T12:00:00Z</atom:published>
     <description>Families are suing AI companies over harm linked to chatbots. What the cases claim, who has filed, and what a family should keep.</description>
-  </item>
-  <item>
-    <title>States Suing AI Companies | Government Action Tracker</title>
-    <link>https://lawsuitinformer.com/states-suing-ai-companies</link>
-    <guid isPermaLink="false">https://lawsuitinformer.com/states-suing-ai-companies#2026-12-10</guid>
-    <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-06-06T12:00:00Z</atom:published>
-    <description>A running tracker of state and local government action against AI companies, including Florida v. OpenAI and actions against Character.AI and xAI.</description>
   </item>
   <item>
     <title>JCCP 5431: The ChatGPT Lawsuits Before One California Judge</title>
