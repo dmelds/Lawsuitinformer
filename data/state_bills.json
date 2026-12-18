@@ -741,10 +741,18 @@
    "introduced": "2026-10-05",
    "label": "New Jersey chatbot liability and privacy bill",
    "latest": {
-    "date": "2026-12-14",
-    "text": "Reported out of Assembly Comm. with Amendments, 2nd Reading"
+    "date": "2026-12-17",
+    "text": "Passed by the Assembly (55-18-2)"
    },
    "moves": [
+    {
+     "chamber": "Assembly",
+     "date": "2026-12-17",
+     "tags": [
+      "passage"
+     ],
+     "text": "Passed by the Assembly (55-18-2)"
+    },
     {
      "chamber": "Assembly",
      "date": "2026-12-14",
@@ -768,7 +776,7 @@
     "https://lawsuitintelligencer.com/ai-wrongful-death-docket"
    ],
    "session": "222",
-   "stage": "Reported",
+   "stage": "Passed Assembly",
    "state": "nj",
    "state_name": "New Jersey",
    "title": "Establishes content and data privacy requirements for chatbot providers.",
