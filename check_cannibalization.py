@@ -145,6 +145,7 @@ CLUSTER_RULES = [
     (r"^(ozempic|glp-1|wegovy|mounjaro)", "glp-1"),
     (r"^character-ai|^garcia-v-character", "character-ai"),
     (r"^(depo-provera|coming-off-depo)", "depo"),
+    (r"^(apple-airtag|airtag)", "airtag"),   # added 12/18/26: Informer apple-airtag-lawsuit, Center airtag-case-review
 ]
 # First tokens that never define a cluster on their own.
 GENERIC_FIRST = {

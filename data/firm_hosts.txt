@@ -58,3 +58,6 @@ ok molawyersmedia.com
 ok myfloridalegal.com   # Florida Attorney General
 
 # riaclu.org (ACLU of Rhode Island) is left off both lists: David's call.
+
+# ---- Cleared 2026-12-18 ----
+ok jolt.law.harvard.edu  # Harvard Journal of Law & Technology digest (a law school journal)

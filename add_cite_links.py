@@ -97,6 +97,11 @@ CASES = [
      "4:23-cv-04107-SOH", "W.D. Ark., filed Nov. 8, 2023",
      [(PDF, "johnson-v-activision-blizzard-complaint.pdf")]),
     # AI cases. Case numbers: complaint stamp, the hub table, or the JCCP 5431 case list.
+    # Apple AirTag MDL (added 12/18/26). The citation is the MDL itself; the hosted filing is one
+    # member complaint, filed under a pseudonym (Jane A.C. Doe-11, 5:26-cv-13027-NW).
+    ("apple-airtag-lawsuit", "sources", "In re Apple AirTag Marketing, Sales Practices, and Products Liability Litigation",
+     "5:26-md-03199-NW", "N.D. Cal., MDL No. 3199, centralized Oct. 2, 2026",
+     [("Member complaint (PDF)", "airtag-doe-11-v-apple-complaint.pdf")]),
     ("raine-v-openai-lawsuit", "sources", "Raine v. OpenAI, Inc.",
      "CGC-25-628528", CA_SF + ", filed Aug. 26, 2025",
      [(PDF, "raine-v-openai-complaint.pdf"),
