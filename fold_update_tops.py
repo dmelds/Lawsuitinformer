@@ -52,6 +52,8 @@ SKIP = {"openai-lawsuits"}            # the hub keeps its own layout (LAYOUT_EXE
 # open, so the fold leaves them as they are.
 SKIP |= {"character-ai-lawsuit", "roblox-lawsuit", "camp-lejeune-water-contamination-lawsuit",
          "baby-food-lawsuit-settlement"}
+# The Apple AirTag case guide (added 12/18/26) keeps its boxes open on the same terms.
+SKIP |= {"apple-airtag-lawsuit"}
 
 BEGIN, END = "<!-- LI-FOLD:BEGIN -->", "<!-- LI-FOLD:END -->"
 CBEGIN, CEND = "<!-- LI-FOLD-CSS:BEGIN -->", "<!-- LI-FOLD-CSS:END -->"

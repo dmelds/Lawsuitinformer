@@ -1,0 +1,163 @@
+{
+  "after": "LI-RAIL",
+  "through": "2026-12-11",
+  "narrator": {
+    "name": "David Meldofsky",
+    "role": "editor of Lawsuit Informer",
+    "photo": "david-meldofsky.webp"
+  },
+  "invite": {
+    "title": "Want the story behind these updates?",
+    "text": "I'll walk you through what happened and what it means, one step at a time.",
+    "button": "Walk me through it"
+  },
+  "note": "General information for every reader. A question about your own situation needs a lawyer to review the facts.",
+  "cta_note": "Free and no obligation. Whether a case fits depends on the facts. A California-licensed attorney may refer your request to a participating law firm, and that firm may contact you. Submitting a review request does not create an attorney-client relationship.",
+  "follow": "Get the weekly email when this page changes",
+  "terms": {
+    "class action": "A class action is one lawsuit brought for a whole group of people, who share in any result without suing on their own.",
+    "test cases": "Test cases are a few cases picked to go to trial first, so both sides can see how juries respond.",
+    "pseudonym": "A pseudonym is a made-up name. Suing under one keeps your real name off public court filings.",
+    "status conference": "A status conference is a meeting in court where the judge and the lawyers go over where the cases stand and what comes next."
+  },
+  "stories": [
+    {
+      "id": "airtag",
+      "name": "The AirTag cases",
+      "sub": "Stalking claims against Apple",
+      "steps": [
+        {
+          "date": "December 2022 to March 2024",
+          "title": "The first case",
+          "say": "Start with the first large case, Hughes v. Apple. It was filed in December 2022 as a proposed [[class action]]. In March 2024 the judge let negligence and product liability claims go forward for three California plaintiffs.",
+          "entries": [
+            "dev-2024-03-15-hughes-ruling"
+          ]
+        },
+        {
+          "date": "March 9, 2026",
+          "title": "No class action",
+          "say": "On March 9, 2026, the court ruled that the case could not go forward as a [[class action]]. It found that state laws differ too much, and that each stalking incident turns on its own facts. More than 30 people then filed their own lawsuits."
+        },
+        {
+          "date": "Summer 2026",
+          "title": "Private settlements",
+          "say": "Apple then settled some cases one at a time. In an August 25 brief, Apple said 20 cases had settled in about two months. The terms were not made public, so no one knows what those people received.",
+          "entries": [
+            "dev-2026-08-25-apple-brief"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "20",
+                "Cases Apple said had settled in about two months"
+              ],
+              [
+                "285,000+",
+                "Pages of documents Apple said it had produced"
+              ]
+            ],
+            "note": "Both figures are from Apple's August 25, 2026 brief to the Panel."
+          }
+        },
+        {
+          "date": "October 2",
+          "title": "One judge for the federal cases",
+          "say": "On October 2 a federal panel sent the federal AirTag cases to Judge Noël Wise in San Jose. Apple opposed that. The panel named the questions every case shares.",
+          "entries": [
+            "dev-2026-10-02-cases-grouped"
+          ],
+          "visual": {
+            "kind": "list",
+            "items": [
+              "What Apple knew at launch about criminal misuse.",
+              "Whether Apple built in enough safeguards against stalking.",
+              "Whether safer designs were possible.",
+              "How Apple responded to stalking reports."
+            ]
+          }
+        },
+        {
+          "date": "October 13 to November 16",
+          "title": "The first steps",
+          "say": "On October 13 Judge Wise paused Apple's deadline to answer the complaints. The pause lasts until the first case management conference. She held the first [[status conference]] on November 16.",
+          "entries": [
+            "dev-2026-10-13-answer-paused",
+            "dev-2026-11-16-status-conference"
+          ]
+        },
+        {
+          "date": "November 2 to December 1",
+          "title": "More people filed",
+          "say": "The panel counts the open federal cases each month. Its November 2 report counted 29 AirTag cases. Its December 1 report counted 122.",
+          "entries": [
+            "dev-2026-12-01-panel-count"
+          ],
+          "visual": {
+            "kind": "bars",
+            "items": [
+              [
+                "November 2",
+                29
+              ],
+              [
+                "December 1",
+                122
+              ]
+            ],
+            "note": "Pending federal AirTag cases"
+          }
+        },
+        {
+          "date": "December 11",
+          "title": "Leaders for the people suing",
+          "say": "On December 11 Judge Wise named 15 lawyers to lead the plaintiffs' side for one year. Two of them will coordinate the choice of early [[test cases]] and any settlement talks. Another must set up a way to sue under a [[pseudonym]].",
+          "entries": [
+            "dev-2026-12-11-leadership"
+          ]
+        },
+        {
+          "date": "Today",
+          "title": "What nobody knows yet",
+          "say": "Three questions are still open. I'll update this page as each answer comes in.",
+          "visual": {
+            "kind": "list",
+            "items": [
+              "Which cases go first as test cases. The new leaders start on that choice now.",
+              "Whether Apple settles more cases, and for how much. Every amount so far is private.",
+              "What the judge sets at the next status conference, on January 14, 2027, in San Jose."
+            ]
+          }
+        }
+      ],
+      "cta": {
+        "title": "If this happened to you",
+        "say": "That is where the AirTag cases stand today. If someone used an AirTag to track you or your child, you can ask for a free case review.",
+        "ask": "Pick the situation that fits. It starts with a form that takes about five minutes.",
+        "options": [
+          {
+            "label": "A partner or ex tracked me",
+            "like": "airtag_hero_partner",
+            "slot": "airtag_walk_partner"
+          },
+          {
+            "label": "Someone else tracked me",
+            "like": "airtag_hero_other",
+            "slot": "airtag_walk_other"
+          },
+          {
+            "label": "I found an AirTag that is not mine",
+            "like": "airtag_hero_found",
+            "slot": "airtag_walk_found"
+          },
+          {
+            "label": "Someone tracked my child",
+            "like": "airtag_hero_child",
+            "slot": "airtag_walk_child"
+          }
+        ]
+      }
+    }
+  ]
+}

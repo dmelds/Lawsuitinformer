@@ -159,6 +159,10 @@ PAGES = [
     # The OpenAI hub doubles as the AI litigation's update page: its Recent Developments list is
     # a dev-list and it carries li:status / li:next like the update pages.
     ("openai-lawsuits", "ChatGPT and OpenAI", "JCCP 5431 · N.D. Cal. · N.D. Fla.", "", "openai-case-review"),
+    # Apple AirTag stalking (added 12/18/26): a case guide page with its own dated list, like the
+    # four above. Its file name does not end in update(s), so the workflows name it. It is not in
+    # ASK until a participating firm takes airtag-case-review leads on the Lead Desk.
+    ("apple-airtag-lawsuit", "Apple AirTag Stalking", "MDL 3199 · N.D. Cal.", "3199", "airtag-case-review"),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -196,6 +200,7 @@ ASK = {
 # here; a missing one is a warning and the row is left out of the list.
 DIRECTORY = {
     "afff-lawsuit-updates": ("afff-firefighting-foam-lawsuits", "AFFF Foam and Cancer", ""),
+    "apple-airtag-lawsuit": ("apple-airtag-lawsuit", "Apple AirTag Stalking", "apple-airtag-lawsuit#recent-developments"),
     "character-ai-lawsuit": ("character-ai-lawsuit", "AI Chatbots and Kids", "character-ai-lawsuit#recent-developments"),
     "baby-food-lawsuit-settlement": ("heavy-metals-baby-food-lawsuit", "Baby Food Heavy Metals", ""),
     "camp-lejeune-water-contamination-lawsuit": ("camp-lejeune-water-contamination-lawsuit", "Camp Lejeune Water", "camp-lejeune-water-contamination-lawsuit#recent-developments"),

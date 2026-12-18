@@ -96,6 +96,7 @@ export const config = {
 export const TOPICS = [
   ["afff-lawsuit-updates", "AFFF Firefighting Foam"],
   ["character-ai-lawsuit", "AI Chatbots and Kids"],
+  ["apple-airtag-lawsuit", "Apple AirTag Stalking"],
   ["baby-food-lawsuit-settlement", "Baby Food Heavy Metals"],
   ["camp-lejeune-water-contamination-lawsuit", "Camp Lejeune Water"],
   ["openai-lawsuits", "ChatGPT and OpenAI"],

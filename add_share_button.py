@@ -92,6 +92,8 @@ PAGES = [
     ("transvaginal-mesh-litigation-update", "h2:recent", "tvmupd_share", "update"),
     ("tylenol-lawsuit-updates", "h2:recent-developments", "tylupd_share", "update"),
     ("video-game-addiction-lawsuit-update", "h2:recent-developments", "vg_share", "update"),
+    # Apple AirTag case guide (added 12/18/26): before the dated list, where the Ask box sits.
+    ("apple-airtag-lawsuit", "h2:recent-developments", "airtag_share", "update"),
     # Hernia mesh keeps status on hernia-mesh-lawsuit (set 11/6/26), so that page is the
     # cluster's update page here; the button goes right after its update section.
     ("hernia-mesh-lawsuit", "h2:what-is-hernia-mesh", "hml_share", "update"),
