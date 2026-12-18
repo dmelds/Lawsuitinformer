@@ -1511,4 +1511,10 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "ozempic side effects reddit study what 400 000 posts show penn used ai read 410 198 about wegovy mounjaro zepbound people reported cannot prove researchers did symptoms flagged tell if have one these which lawsuits frequently asked questions sources request free case review causes period changes how many effect was most common described drug labels part science david meldofsky california licensed attorney founder lawsuit informer medically reviewed dr thomas hatzilabrou last updated december 13 2026 label lists showed up clinical trials taking talk more than april university pennsylvania published shots wrote here they found took drugs were later treated serious stomach problem sudden vision loss can ask whether history supports claim depends records deadline state pick fits artificial intelligence"
   },
+  {
+    title: "Apple AirTag Lawsuit: Stalking Cases and MDL 3199",
+    url: "apple-airtag-lawsuit",
+    category: "Lawsuit Topic",
+    text: "apple airtag lawsuit stalking cases mdl 3199 lawsuits what do when found moving why class action was denied where stands iphone says say there stand settlement claim form has happened recently how much could case pay who can still file deadline records help watch next frequently asked questions about ask sources related topics payout should if my many sue without using real name have consumer product liability grok xai every we track actions evidence helps author david meldofsky california licensed attorney founder informer last updated december 18 2026 some people learn they being tracked their shows alert others find small white tracker car bag coat pocket sometimes person planted ex partner way now suing one time knew launch stalkers would misuse airtags judge ruled march cannot go forward no program someone used free review whether depends kept state pick fits submitting does not create client relationship ai artificial intelligence"
+  },
 ];
