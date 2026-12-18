@@ -80,6 +80,8 @@ TITLES = {
         "LASST v. OpenAI Group PBC Complaint",
     "mdl-3109-order-denying-transfer.pdf":
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
+    "missouri-v-tiktok-complaint.pdf":
+        "Missouri v. TikTok Complaint",
     "montana-v-openai-complaint.pdf":
         "Montana v. OpenAI Complaint",
     "nebraska-v-openai-complaint.pdf":
@@ -122,6 +124,8 @@ TITLES = {
         "Wan v. OpenAI Complaint",
     "west-virginia-v-openai-complaint.pdf":
         "West Virginia v. OpenAI Complaint",
+    "webb-v-xai-grok-complaint.pdf":
+        "Crum v. xAI Complaint (Webb Grok Wrongful Death)",
     "west-virginia-v-snap-complaint.pdf":
         "West Virginia v. Snap Complaint",
     "zoroya-v-988-lifeline-complaint.pdf":
