@@ -14,8 +14,9 @@ Scope
 Two tiers.
 
 SITEWIDE, every page: the reader-adjudicating rule, the FAQ-schema rule,
-the paragraph-length rule and the CTA rules (CTA_EXEMPT aside). All three are universal by nature. Copy that tells a visitor whether they have a
-claim is wrong on any page the site publishes, and FAQ markup that disagrees
+the paragraph-length rule, the CTA rules (CTA_EXEMPT aside) and the safety
+lines rule. The first two are universal by nature. Copy that tells a visitor
+whether they have a claim is wrong on any page the site publishes, and FAQ markup that disagrees
 with the page is broken markup wherever it sits. Scoping them to one cluster
 was an accident of how this script grew: on 2026-09-05 a sitewide run found
 169 drifted FAQ questions across 47 pages, 31 of which were declaring
@@ -103,6 +104,30 @@ WARN   CTA set, sitewide outside CTA_EXEMPT. Added 2026-10-02 after a
        links. mesothelioma-lawsuit.html and who-qualifies-for-an-asbestos-
        lawsuit.html were among the 85: their CTA boxes link to other
        Informer pages, never to Center.
+
+WARN   Safety lines, sitewide outside SAFETY_EXEMPT. Added 2026-12-18. A
+       page that talks about suicide or self-harm SAFETY_MIN times or more
+       with no 988 line, or about the sexual exploitation of children
+       SAFETY_MIN times or more with no NCMEC CyberTipline or Take It Down
+       line. Every page in CASE_PAGES must carry a 988 line whatever its
+       count, because the house way to write a case page says "died" and
+       keeps the word suicide rare: Lacey, Shamblin, Garcia and Carrier
+       each use it three times or fewer, so a new page written like them
+       would slip under SAFETY_MIN. Adding a new case page to CASE_PAGES is
+       what puts it under this leg. The words inside a crisis box are not
+       counted, so the box cannot vouch for itself. Informer does not age-gate these pages,
+       because some of their readers are the teenagers the cases are about;
+       the crisis and reporting lines are what a reader gets instead, and
+       add_content_note.py puts them on. A page already listed in that
+       script and waiting on its hold date is not reported: the script's
+       daily run writes it. At 5 the rule flagged three pages on 2026-12-18
+       (roblox-lawsuit, snapchat-lawsuit, ai-lawsuits); at 3 it also caught
+       pages that only mention the subject, like the NCAA update and the
+       state laws listing, so 3 is too low. A count cannot tell one person's
+       story from a summary, which is why this warns and never errors, and
+       why it does not check the one-line content note: whether a page needs
+       the note is a call about the page, made when it is added to the
+       script.
 
 NEW TEXT, with --base. Added 2026-11-17. Every rule above reads a whole page,
 and only the AI cluster gets the jargon and sentence rules. The 20 update
@@ -195,6 +220,71 @@ def byline_problems(html):
     if any(found == BYLINE + t for t in BYLINE_TAILS):
         return []
     return [f"byline is {found[3:60]!r}...; want {BYLINE[3:]!r} + ' · Founder, Lawsuit Informer'"]
+
+# Safety lines (added 2026-12-18; see the rule above). SAFETY_MIN mentions of
+# suicide or self-harm need a 988 line; SAFETY_MIN mentions of child sexual
+# exploitation need a CyberTipline or Take It Down line. Add a page to
+# SAFETY_EXEMPT only with a reason beside it.
+SAFETY_MIN = 5
+SAFETY_EXEMPT = set()
+SUICIDE_WORDS = re.compile(
+    r"suicid|took (?:his|her|their) own life|self-harm", re.I)
+EXPLOIT_WORDS = re.compile(
+    r"sexual(?:ly)? (?:abuse|assault|exploit)|groom|predator|sextortion"
+    r"|child sexual abuse material", re.I)
+CRISIS_BOX = re.compile(
+    r'<div class="[^"]*\bcrisis-resource-box\b[^"]*">.*?</div>', re.S | re.I)
+MAIN_RE = re.compile(r"<main\b.*?</main>", re.S | re.I)
+LINE_988 = re.compile(r"\b988\b")
+REPORT_LINE = re.compile(r"cybertip|takeitdown", re.I)
+
+
+def _queued_in_content_notes(name):
+    """True when add_content_note.py lists the page and its hold date has not
+    come yet, so its daily run will write the lines. A listed page that is due
+    and still lacks them is reported: the run failed or has not happened."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import add_content_note as acn
+    except Exception:
+        return False
+    slug = name[:-5] if name.endswith(".html") else name
+    if slug not in acn.listed():
+        return False
+    hold = acn.HOLDS.get(slug)
+    if not hold:
+        return False
+    import datetime as _dt
+    today = _dt.datetime.now(acn.BOGOTA).date()
+    return today < _dt.date.fromisoformat(hold)
+
+
+def safety_problems(html, name):
+    """Findings for a page that talks about suicide or child sexual exploitation
+    and carries no crisis or reporting line. Counts read <main> with crisis
+    boxes taken out."""
+    m = MAIN_RE.search(html)
+    body = m.group(0) if m else html
+    body = STRIP.sub(" ", body)
+    without_box = CRISIS_BOX.sub(" ", body)
+    text = " ".join(re.sub(r"<[^>]+>", " ", without_box).split())
+    page_text = " ".join(re.sub(r"<[^>]+>", " ", body).split())
+    out = []
+    n_sui = len(SUICIDE_WORDS.findall(text))
+    if name in CASE_PAGES and not LINE_988.search(page_text):
+        out.append("case page with no 988 line: add the page to "
+                   "add_content_note.py NOTES (or BOXES)")
+    elif n_sui >= SAFETY_MIN and not LINE_988.search(page_text):
+        out.append(f"talks about suicide or self-harm {n_sui} times and has no "
+                   f"988 line: add the page to add_content_note.py")
+    n_exp = len(EXPLOIT_WORDS.findall(text))
+    if n_exp >= SAFETY_MIN and not REPORT_LINE.search(html):
+        out.append(f"talks about child sexual exploitation {n_exp} times and "
+                   f"has no CyberTipline or Take It Down line: add the page "
+                   f"to add_content_note.py REPORT")
+    if out and _queued_in_content_notes(name):
+        return []
+    return out
 
 # Pages with no intake job: legal notices, people pages, the form's own
 # confirmation page. Add to this set rather than loosening a CTA rule.
@@ -650,6 +740,9 @@ def check(path, in_cluster, base=None):
     if name not in BYLINE_EXEMPT:
         warnings.extend(byline_problems(html))
 
+    if name not in SAFETY_EXEMPT:
+        warnings.extend(safety_problems(html, name))
+
     firm_errors, firm_warnings = firm_link_problems(html)
     errors.extend(firm_errors)
     warnings.extend(firm_warnings)
@@ -721,8 +814,8 @@ def main():
           f"and sentence max {SENTENCE_MAX}; every page checked for "
           f"reader-adjudicating language, FAQ drift, doubled punctuation, "
           f"paragraphs of "
-          f"{PARAGRAPH_MAX}+ words, the CTA set, the byline and links to "
-          f"law firm sites)\n")
+          f"{PARAGRAPH_MAX}+ words, the CTA set, the byline, links to "
+          f"law firm sites and the safety lines)\n")
     if base is not None:
         print(f"New text read against {base}: sentences of {NEW_SENTENCE_MAX}+ "
               f"words, blocks of {UPDATE_PARAGRAPH_MAX}+ words, court wording, "

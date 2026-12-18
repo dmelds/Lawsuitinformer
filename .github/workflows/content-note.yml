@@ -1,0 +1,88 @@
+name: Content notes
+
+# Puts the one-line content note, the crisis box and the child-exploitation reporting lines on
+# the pages listed in add_content_note.py (NOTES, MOVES, BOXES, REPORT), and takes them off any
+# page no longer listed.
+# It runs when the script or this workflow changes on main, once a day, and on demand.
+#
+# Why once a day: HOLDS in the script keeps a page out until its date, because the page has a
+# test window open and words added above its case review buttons would muddy the read. The
+# daily run writes a held page on the first day it is due, so nobody has to come back to it.
+# The same run puts a block back when a page handover dropped it. The script writes a page only
+# when its block changed, so a run with nothing due commits nothing.
+#
+# These are safety lines, not case news, so the commit carries [skip lastmod]: no page's
+# <lastmod>, dateModified or Last updated stamp moves for it. [skip actions] keeps the commit
+# from re-triggering this or any other push workflow. The merge that brings this file to main
+# must NOT carry [skip actions] in its title, or the first run never starts.
+#
+# The script fails the run when a listed page is missing, or has lost the crisis box, opening
+# paragraph, hero action strip or status rail its block goes next to.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'add_content_note.py'
+      - '.github/workflows/content-note.yml'
+  schedule:
+    - cron: '23 11 * * *'   # 6:23 am Bogota
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (list the pages that would change, write nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-note
+  cancel-in-progress: false
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Place the notes
+        run: |
+          set -o pipefail
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python add_content_note.py --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python add_content_note.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit if changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo "Content notes unchanged."
+            exit 0
+          fi
+          python check_date_consistency.py --strict
+          git commit -m "Add content notes and reporting lines [skip lastmod] [skip actions]"
+          BRANCH="$(git branch --show-current)"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying"
+            sleep $(( attempt * 3 + RANDOM % 4 ))
+          done
+          echo "::error::Could not push after 5 attempts"
+          exit 1
