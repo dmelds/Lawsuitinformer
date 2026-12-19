@@ -399,9 +399,46 @@ div.li-cite p.li-cite-doc{display:inline-block;margin:8px 20px 0 0;font-family:v
 </style>
   <div class="li-cite" role="note" aria-label="Cite this case">
     <p class="li-cite-label">Cite this case</p>
-    <p class="li-cite-text"><em>Angelilli v. Activision Blizzard, Inc.</em>, No. 1:23-cv-16566 (N.D. Ill., filed Dec. 6, 2023).</p>
-    <p class="li-cite-doc"><a href="/case-filings/angelilli-v-activision-blizzard-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF)</a></p>
+    <p class="li-cite-text"><em>Angelilli v. Activision Blizzard, Inc.</em>, No. 1:23-cv-16566 (N.D. Ill., filed Dec. 6, 2023), available at <a href="https://lawsuitinformer.com/angelilli-v-activision-blizzard">lawsuitinformer.com/angelilli-v-activision-blizzard</a>.</p>
+    <p class="li-cite-doc"><a href="/case-filings/angelilli-v-activision-blizzard-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF, 210 pages)</a></p>
   </div>
+<script>
+(function(){
+  if (window.__liCite) return; window.__liCite = true;
+  function send(name, part){
+    if (typeof window.gtag !== 'function') return;
+    var canon = document.querySelector('link[rel="canonical"]');
+    var path = ((canon && canon.href) || location.pathname).split('#')[0].split('?')[0];
+    window.gtag('event', name, {item_id: path.replace(/\/+$/, '').split('/').pop() || 'home', cite_part: part});
+  }
+  function boxOf(node){
+    for (var n = node; n; n = n.parentNode) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains('li-cite')) return n;
+    }
+    return null;
+  }
+  function partOf(node){
+    for (var n = node; n; n = n.parentNode) {
+      if (n.nodeType !== 1 || !n.classList) continue;
+      if (n.classList.contains('li-cite-doc')) return 'filing';
+      if (n.tagName === 'A' && !/\.pdf($|[?#])/i.test(n.getAttribute('href') || '')) return 'page';
+      if (n.classList.contains('li-cite-text')) return 'citation';
+      if (n.classList.contains('li-cite')) return 'citation';
+    }
+    return 'citation';
+  }
+  document.addEventListener('copy', function(){
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    var a = boxOf(sel.anchorNode), f = boxOf(sel.focusNode);
+    if (a || f) send('cite_copy', partOf(a ? sel.anchorNode : sel.focusNode));
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.li-cite a') : null;
+    if (t) send('cite_click', partOf(t));
+  });
+})();
+</script>
   <!-- LI-CITE:END -->
 
   <div class="pdf-embed">
