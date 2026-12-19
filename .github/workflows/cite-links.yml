@@ -14,6 +14,10 @@ name: Cite links
 # The Copy link button is drawn when a page loads, so a dated entry added later needs no run.
 # A brand-new page with dated entries does: run this workflow once after it reaches main.
 #
+# Since 12/19/26 the citation line ends with "available at" the page's own address, each filing
+# link carries the document's page count (read with pikepdf, installed below), and the box sends
+# GA4 events cite_copy and cite_click.
+#
 # The script fails the run when a listed case page is missing, has lost the embedded complaint
 # or the Sources heading the box goes next to, or names a filing that is not in case-filings/.
 
@@ -48,6 +52,10 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      - name: Install pikepdf
+        # The script reads each hosted filing's page count for its link label (set 12/19/26).
+        run: pip install --quiet pikepdf
 
       - name: Place the blocks
         run: |

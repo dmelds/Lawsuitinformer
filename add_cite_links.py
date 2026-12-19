@@ -43,6 +43,20 @@ between <!-- LI-ENTRY-LINK:BEGIN --> and <!-- LI-ENTRY-LINK:END -->. A later run
 each in place, wherever it now sits, so a hand move survives. Page handovers must keep both
 pairs of markers.
 
+Changed 12/19/26 (David: "yes", after the citation links on record showed writers lift a status
+line, a count or the document, and no anchor read like a pasted case citation):
+
+- The citation line ends with ", available at lawsuitinformer.com/<page>", the page's own
+  canonical address as a working link. A writer who copies the line as plain text still carries
+  the address; one who pastes it formatted carries the link. "Available at" is how a legal
+  citation names where a document can be found.
+- Each filing link says how long the document is: "Complaint (PDF, 39 pages)". The count is
+  read from the PDF in case-filings/ with pikepdf, so nothing is typed by hand. When the count
+  cannot be read the label stays as it was and the run says so.
+- A copy of any text inside the box, or a click on one of its links, is GA4 event "cite_copy"
+  or "cite_click" with item_id (page slug) and cite_part ("citation", "filing" or "page").
+  Until then nothing measured whether anyone used the box.
+
 Neither changes a fact on the page, so the workflow commits with [skip lastmod]: no
 dateModified, Last updated stamp or sitemap <lastmod> moves. The box has no heading (case
 page headings are reader questions) and adds under 20 words a page that the page did not
@@ -60,6 +74,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import functools
 import html
 import os
 import re
@@ -72,6 +87,7 @@ CITE_BEGIN, CITE_END = "<!-- LI-CITE:BEGIN -->", "<!-- LI-CITE:END -->"
 LINK_BEGIN, LINK_END = "<!-- LI-ENTRY-LINK:BEGIN -->", "<!-- LI-ENTRY-LINK:END -->"
 
 LABEL = "Cite this case"
+SITE = "https://lawsuitinformer.com"
 PDF = "Complaint (PDF)"
 AMENDED = "Amended complaint (PDF)"
 CA_SF = "Cal. Super. Ct., S.F. Cnty."
@@ -140,6 +156,46 @@ div.li-cite p.li-cite-label{margin:0 0 4px;font-family:var(--sans);font-size:12.
 div.li-cite p.li-cite-text{margin:0;font-family:var(--sans);font-size:15.5px;line-height:1.55;color:var(--ink-strong);overflow-wrap:anywhere}
 div.li-cite p.li-cite-doc{display:inline-block;margin:8px 20px 0 0;font-family:var(--sans);font-size:14.5px;line-height:1.5}
 </style>"""
+
+# Measures use of the box: a copy of text inside it, or a click on one of its links. One
+# listener for the page, so a second box (there is none today) would not double the events.
+CITE_JS = r"""<script>
+(function(){
+  if (window.__liCite) return; window.__liCite = true;
+  function send(name, part){
+    if (typeof window.gtag !== 'function') return;
+    var canon = document.querySelector('link[rel="canonical"]');
+    var path = ((canon && canon.href) || location.pathname).split('#')[0].split('?')[0];
+    window.gtag('event', name, {item_id: path.replace(/\/+$/, '').split('/').pop() || 'home', cite_part: part});
+  }
+  function boxOf(node){
+    for (var n = node; n; n = n.parentNode) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains('li-cite')) return n;
+    }
+    return null;
+  }
+  function partOf(node){
+    for (var n = node; n; n = n.parentNode) {
+      if (n.nodeType !== 1 || !n.classList) continue;
+      if (n.classList.contains('li-cite-doc')) return 'filing';
+      if (n.tagName === 'A' && !/\.pdf($|[?#])/i.test(n.getAttribute('href') || '')) return 'page';
+      if (n.classList.contains('li-cite-text')) return 'citation';
+      if (n.classList.contains('li-cite')) return 'citation';
+    }
+    return 'citation';
+  }
+  document.addEventListener('copy', function(){
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    var a = boxOf(sel.anchorNode), f = boxOf(sel.focusNode);
+    if (a || f) send('cite_copy', partOf(a ? sel.anchorNode : sel.focusNode));
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('.li-cite a') : null;
+    if (t) send('cite_click', partOf(t));
+  });
+})();
+</script>"""
 
 # The button is drawn only where there is a mouse or trackpad. It stays in the page's tab
 # order while invisible and shows itself on focus, so a keyboard reader reaches it too.
@@ -254,28 +310,70 @@ CITE_BLOCK, CITE_PLACED = pair(CITE_BEGIN, CITE_END)
 LINK_RE, LINK_PLACED = pair(LINK_BEGIN, LINK_END)
 
 
-def citation(name: str, number: str, court: str) -> str:
-    """The citation line as HTML: the name in italics, then number, court and date."""
+def citation(name: str, number: str, court: str, url: str = "") -> str:
+    """The citation line as HTML: the name in italics, then number, court and date, then where
+    the case page can be found."""
     num = f", No. {esc(number)}" if number else ""
-    return f"<em>{esc(name)}</em>{num} ({esc(court)})."
+    where = ""
+    if url:
+        shown = re.sub(r"^https?://", "", url).rstrip("/")
+        where = f', available at <a href="{esc(url)}">{esc(shown)}</a>'
+    return f"<em>{esc(name)}</em>{num} ({esc(court)}){where}."
 
 
-def cite_block(name: str, number: str, court: str, filings: list, pad: str = "") -> str:
+CANON = re.compile(r'<link\b[^>]*\brel="canonical"[^>]*\bhref="([^"]+)"|<link\b[^>]*\bhref="([^"]+)"[^>]*\brel="canonical"')
+
+
+def page_url(text: str, slug: str) -> str:
+    """The page's canonical address when it is on this site, else the site address plus slug."""
+    m = CANON.search(text)
+    url = (m.group(1) or m.group(2)) if m else ""
+    return url if url.startswith(SITE + "/") else f"{SITE}/{slug}"
+
+
+@functools.lru_cache(maxsize=None)
+def page_count(pdf: str) -> int:
+    """Pages in case-filings/<pdf>, or 0 when pikepdf is missing or the file cannot be read."""
+    try:
+        import pikepdf
+        with pikepdf.open(os.path.join(ROOT, FILINGS, pdf)) as doc:
+            return len(doc.pages)
+    except Exception:  # noqa: BLE001 - a count we cannot read leaves the label as it was
+        return 0
+
+
+def doc_label(label: str, pdf: str) -> str:
+    """'Complaint (PDF)' becomes 'Complaint (PDF, 39 pages)'."""
+    n = page_count(pdf)
+    if not n:
+        return label
+    pages = f"{n} page" + ("" if n == 1 else "s")
+    if label.endswith("(PDF)"):
+        return label[:-1] + f", {pages})"
+    return f"{label} ({pages})"
+
+
+def cite_block(name: str, number: str, court: str, filings: list, pad: str = "", url: str = "") -> str:
     lines = [
         CITE_BEGIN,
         CITE_CSS,
         f'<div class="li-cite" role="note" aria-label="{esc(LABEL)}">',
         f'  <p class="li-cite-label">{esc(LABEL)}</p>',
-        f'  <p class="li-cite-text">{citation(name, number, court)}</p>',
+        f'  <p class="li-cite-text">{citation(name, number, court, url)}</p>',
     ]
     for label, pdf in filings:
         lines.append(f'  <p class="li-cite-doc"><a href="/{FILINGS}/{esc(pdf)}" target="_blank" '
-                     f'rel="noopener">{esc(label)}</a></p>')
-    lines += ["</div>", CITE_END]
-    # The style block keeps its own lines flush left; everything else takes the page's indent.
-    out = []
+                     f'rel="noopener">{esc(doc_label(label, pdf))}</a></p>')
+    lines += ["</div>", CITE_JS, CITE_END]
+    # The style and script blocks keep their own lines flush left; everything else takes the
+    # page's indent.
+    out, raw = [], False
     for line in "\n".join(lines).split("\n"):
-        out.append(line if line.startswith(("<style", "div.", "</style>")) else pad + line)
+        if line.startswith(("<style", "<script")):
+            raw = True
+        out.append(line if raw or line.startswith("div.") else pad + line)
+        if line.startswith(("</style>", "</script>")):
+            raw = False
     return "\n".join(out)
 
 
@@ -295,24 +393,25 @@ def indent_at(text: str, at: int) -> str:
 
 def place_cite(text: str, case: tuple) -> tuple:
     """(new_text, how). how is "" when the page has nowhere to put the box."""
-    _slug, where, name, number, court, filings = case
+    slug, where, name, number, court, filings = case
+    url = page_url(text, slug)
     m = CITE_BLOCK.search(text)
     if m:
-        blk = cite_block(name, number, court, filings, indent_at(text, m.start()))
+        blk = cite_block(name, number, court, filings, indent_at(text, m.start()), url)
         return text[:line_start(text, m.start())] + blk + text[m.end():], "replaced"
     if where == "embed":
         i = text.find(EMBED)
         if i == -1:
             return text, ""
         at = line_start(text, i)
-        blk = cite_block(name, number, court, filings, indent_at(text, i))
+        blk = cite_block(name, number, court, filings, indent_at(text, i), url)
         return text[:at] + blk + "\n\n" + text[at:], "before the embedded complaint"
     if where == "sources":
         m = SOURCES.search(text)
         if not m:
             return text, ""
         at = line_end(text, m.end())
-        blk = cite_block(name, number, court, filings, indent_at(text, m.start()))
+        blk = cite_block(name, number, court, filings, indent_at(text, m.start()), url)
         return text[:at] + blk + "\n\n" + text[at:], "under the Sources heading"
     return text, ""
 
@@ -374,6 +473,8 @@ def main() -> int:
         for _label, pdf in filings:
             if not os.path.exists(os.path.join(FILINGS, pdf)):
                 problems.append(f"{path}: {FILINGS}/{pdf} is not in the repo")
+            elif not page_count(pdf):
+                print(f"::warning::{path}: could not count the pages of {FILINGS}/{pdf}; its link keeps its old label")
         new, how = place_cite(new_text[path], case)
         if not how:
             problems.append(f"{path}: nowhere to put the box ({where} not found)")
