@@ -1,6 +1,6 @@
 {
   "after": "LI-RAIL",
-  "through": "2026-12-15",
+  "through": "2026-12-20",
   "narrator": {
     "name": "David Meldofsky",
     "role": "editor of Lawsuit Informer",
@@ -159,13 +159,14 @@
           ]
         },
         {
-          "date": "September 28 to December 15, 2026",
-          "title": "Congress is writing the rules into law",
-          "say": "The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate now has to vote on the House changes before the bill can go to the President.",
+          "date": "September 28 to December 20, 2026",
+          "title": "Congress passed the rules as a bill",
+          "say": "The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate passed that version early on December 20. The bill now goes to the President, and it becomes law when he signs it.",
           "entries": [
             "dev-2026-12-09-college-sports-act",
             "dev-2026-12-10-house-rule-fails",
-            "dev-2026-12-15-house-passes"
+            "dev-2026-12-15-house-passes",
+            "dev-2026-12-20-senate-passes"
           ],
           "visual": {
             "kind": "tiles",
@@ -181,9 +182,13 @@
               [
                 "218 to 205",
                 "House passes a changed version, December 15"
+              ],
+              [
+                "71 to 27",
+                "Senate passes the House version, December 20"
               ]
             ],
-            "note": "A bill that is not law by January 3, 2027 starts over in the new Congress."
+            "note": "The bill would let each school spend about $49 million a year on its athletes."
           }
         },
         {
@@ -193,7 +198,7 @@
           "visual": {
             "kind": "list",
             "items": [
-              "Whether the Senate passes the House version before January 3, 2027.",
+              "Whether the President signs the Protect College Sports Act.",
               "Whether the pay-cap lawsuit survives the request to dismiss it.",
               "Whether the court orders the Commission to hand over its documents.",
               "How Judge Wilken rules on the athletes' lawyers' request for about $18.6 million in fees."
@@ -202,8 +207,8 @@
         }
       ],
       "cta": {
-        "title": "Keep up with the vote",
-        "say": "The Senate vote and the pay-cap ruling are the next dates to watch. I'll add each one to this page when it happens."
+        "title": "Keep up with the bill",
+        "say": "The President's signature and the pay-cap ruling are the next things to watch. I'll add each one to this page when it happens."
       }
     }
   ]
