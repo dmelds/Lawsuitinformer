@@ -163,6 +163,11 @@ PAGES = [
     # four above. Its file name does not end in update(s), so the workflows name it. It is not in
     # ASK until a participating firm takes airtag-case-review leads on the Lead Desk.
     ("apple-airtag-lawsuit", "Apple AirTag Stalking", "MDL 3199 · N.D. Cal.", "3199", "airtag-case-review"),
+    # Spinal cord stimulators (added 12/21/26): a case guide page with its own dated list. Three
+    # federal groups, one per maker, so the label names all three and the row's pending count
+    # comes from MDL 3181, Boston Scientific, the largest and furthest along (the hernia mesh row
+    # does the same). It is not in ASK until a participating firm takes these leads on the desk.
+    ("spinal-cord-stimulator-lawsuit", "Spinal Cord Stimulators", "MDL 3181 · C.D. Cal. · MDL 3194 · N.D. Ill. · MDL 3195 · N.D. Cal.", "3181", "spinal-cord-stimulator-case-review"),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -216,6 +221,7 @@ DIRECTORY = {
     "roblox-lawsuit": ("roblox-lawsuit", "Roblox", "roblox-lawsuit#recent-developments"),
     "roundup-lawsuit-updates": ("roundup-cancer-lawsuits", "Roundup and Lymphoma", ""),
     "social-media-addiction-lawsuit-update": ("social-media-addiction-lawsuit", "Social Media Addiction", ""),
+    "spinal-cord-stimulator-lawsuit": ("spinal-cord-stimulator-lawsuit", "Spinal Cord Stimulators", "spinal-cord-stimulator-lawsuit#recent-developments"),
     "suboxone-lawsuit-updates": ("suboxone-lawsuit", "Suboxone Tooth Decay", ""),
     "talcum-powder-lawsuit-updates": ("talcum-powder-ovarian-cancer-lawsuit", "Talcum Powder and Cancer", ""),
     "transvaginal-mesh-litigation-update": ("transvaginal-mesh-lawsuits", "Transvaginal Mesh", ""),
