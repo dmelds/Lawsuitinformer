@@ -1523,4 +1523,10 @@ window.SEARCH_INDEX = [
     category: "Lawsuit Topic",
     text: "spinal cord stimulator spinal cord stimulators scs neurostimulator nerve stimulator back pain implant pulse generator lead boston scientific wavewriter abbott proclaim eterna st jude nevro senza hfx medtronic intellis vanta explant removal mdl 3181 mdl 3194 mdl 3195"
   },
+  {
+    title: "NEC Baby Formula Lawsuit: Similac Settlement and Verdicts",
+    url: "nec-baby-formula-lawsuit",
+    category: "Lawsuit Topic",
+    text: "nec baby formula lawsuit nec lawsuit similac lawsuit enfamil lawsuit baby formula lawsuit necrotizing enterocolitis premature baby preemie preterm infant nicu cow's milk formula human milk fortifier abbott mead johnson reckitt similac special care enfamil premature settlement verdict mdl 3026"
+  },
 ];

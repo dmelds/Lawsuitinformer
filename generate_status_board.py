@@ -168,6 +168,9 @@ PAGES = [
     # comes from MDL 3181, Boston Scientific, the largest and furthest along (the hernia mesh row
     # does the same). It is not in ASK until a participating firm takes these leads on the desk.
     ("spinal-cord-stimulator-lawsuit", "Spinal Cord Stimulators", "MDL 3181 · C.D. Cal. · MDL 3194 · N.D. Ill. · MDL 3195 · N.D. Cal.", "3181", "spinal-cord-stimulator-case-review"),
+    # NEC baby formula (added 12/22/26): a case guide page with its own dated list. It is not in
+    # ASK until a participating firm is confirmed taking baby-formula-nec-case-review on the desk.
+    ("nec-baby-formula-lawsuit", "NEC Baby Formula", "MDL 3026 · N.D. Ill.", "3026", "baby-formula-nec-case-review"),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -215,6 +218,7 @@ DIRECTORY = {
     "recent-developments-hernia-mesh-litigation": ("hernia-mesh-lawsuit", "Hernia Mesh", ""),
     "house-ncaa-settlement-update": ("house-ncaa-settlement-explained", "House v. NCAA Settlement", ""),
     "asbestos-lawsuit-updates": ("asbestos-exposure-lawsuits", "Mesothelioma and Asbestos", ""),
+    "nec-baby-formula-lawsuit": ("nec-baby-formula-lawsuit", "NEC Baby Formula", "nec-baby-formula-lawsuit#recent-developments"),
     "ozempic-lawsuit-updates": ("ozempic-lawsuits", "Ozempic and GLP-1 Drugs", ""),
     "paraquat-lawsuit-updates": ("paraquat-parkinsons-lawsuits", "Paraquat and Parkinson\u2019s", ""),
     "pfas-water-contamination-lawsuit-update": ("pfas-water-contamination-lawsuits", "PFAS Water Contamination", ""),
