@@ -59,6 +59,7 @@ NO_COUNT_PAGES = {"recent-developments-hernia-mesh-litigation"}
 EXTRA_MDLS = {
     "hernia-mesh-lawsuit": ["2846", "3029", "2753"],
     "ozempic-lawsuit-updates": ["3094", "3163"],
+    "spinal-cord-stimulator-lawsuit": ["3181", "3194", "3195"],
 }
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",

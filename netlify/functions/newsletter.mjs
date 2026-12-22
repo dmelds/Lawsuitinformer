@@ -111,6 +111,7 @@ export const TOPICS = [
   ["roblox-lawsuit", "Roblox"],
   ["roundup-lawsuit-updates", "Roundup"],
   ["social-media-addiction-lawsuit-update", "Social Media Addiction"],
+  ["spinal-cord-stimulator-lawsuit", "Spinal Cord Stimulators"],
   ["suboxone-lawsuit-updates", "Suboxone Tooth Decay"],
   ["talcum-powder-lawsuit-updates", "Talcum Powder"],
   ["tylenol-lawsuit-updates", "Tylenol and Autism"],

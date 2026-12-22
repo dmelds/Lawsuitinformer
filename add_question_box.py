@@ -71,6 +71,8 @@ PAGES = [
     ("hernia-mesh-lawsuit", "what-is-hernia-mesh", "hml"),
     # Added 12/18/26 with the page itself, so no test window is open on it.
     ("apple-airtag-lawsuit", "recent-developments", "airtag"),
+    # Added 12/21/26 with the page itself, so no test window is open on it.
+    ("spinal-cord-stimulator-lawsuit", "recent-developments", "scs"),
 ]
 # Held. Move a line up into PAGES to add the page (see the dates in the header).
 #   ("roundup-lawsuit-updates", "recent-developments", "rupd"),

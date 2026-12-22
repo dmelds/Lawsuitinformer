@@ -94,6 +94,8 @@ PAGES = [
     ("video-game-addiction-lawsuit-update", "h2:recent-developments", "vg_share", "update"),
     # Apple AirTag case guide (added 12/18/26): before the dated list, where the Ask box sits.
     ("apple-airtag-lawsuit", "h2:recent-developments", "airtag_share", "update"),
+    # Spinal cord stimulator case guide (added 12/21/26): same place.
+    ("spinal-cord-stimulator-lawsuit", "h2:recent-developments", "scs_share", "update"),
     # Hernia mesh keeps status on hernia-mesh-lawsuit (set 11/6/26), so that page is the
     # cluster's update page here; the button goes right after its update section.
     ("hernia-mesh-lawsuit", "h2:what-is-hernia-mesh", "hml_share", "update"),

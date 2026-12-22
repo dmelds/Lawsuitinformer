@@ -1517,4 +1517,10 @@ window.SEARCH_INDEX = [
     category: "Lawsuit Topic",
     text: "air tag air tags airtags air-tag apple air tag tracker tracking device bluetooth tracker location tracker stalker stalking tracked followed apple airtag lawsuit stalking cases mdl 3199 lawsuits what do when found moving why class action was denied where stands iphone says say there stand settlement claim form has happened recently how much could case pay who can still file deadline records help watch next frequently asked questions about ask sources related topics payout should if my many sue without using real name have consumer product liability grok xai every we track actions evidence helps author david meldofsky california licensed attorney founder informer last updated december 18 2026 some people learn they being tracked their shows alert others find small white tracker car bag coat pocket sometimes person planted ex partner someone used free review starts takes five minutes pick fits may refer request participating law firm contact whether depends facts state submitting does not create client relationship one 22 ai artificial intelligence"
   },
+  {
+    title: "Spinal Cord Stimulator Lawsuit: Injuries and MDL Status",
+    url: "spinal-cord-stimulator-lawsuit",
+    category: "Lawsuit Topic",
+    text: "spinal cord stimulator spinal cord stimulators scs neurostimulator nerve stimulator back pain implant pulse generator lead boston scientific wavewriter abbott proclaim eterna st jude nevro senza hfx medtronic intellis vanta explant removal mdl 3181 mdl 3194 mdl 3195"
+  },
 ];

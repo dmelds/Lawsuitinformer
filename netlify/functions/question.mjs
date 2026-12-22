@@ -49,6 +49,7 @@ export const PAGES = [
   "ozempic-lawsuit-updates",
   "hernia-mesh-lawsuit",
   "apple-airtag-lawsuit",
+  "spinal-cord-stimulator-lawsuit",
   "depo-provera-lawsuit-updates",
   "hair-relaxer-lawsuit-updates",
   "raine-v-openai-lawsuit",
