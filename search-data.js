@@ -1524,6 +1524,12 @@ window.SEARCH_INDEX = [
     text: "spinal cord stimulator spinal cord stimulators scs neurostimulator nerve stimulator back pain implant pulse generator lead boston scientific wavewriter abbott proclaim eterna st jude nevro senza hfx medtronic intellis vanta explant removal mdl 3181 mdl 3194 mdl 3195"
   },
   {
+    title: "Olympus Scope Lawsuit: Infections After ERCP or Colonoscopy",
+    url: "olympus-scope-infection-lawsuit",
+    category: "Lawsuit Topic",
+    text: "olympus scope olympus scopes olympus endoscope olympus endoscopes duodenoscope duodenoscopes colonoscope bronchoscope gastroscope endoscopy ercp colonoscopy bronchoscopy scope infection sepsis superbug cre mrsa vre c diff klebsiella e coli contaminated scope tjf-q190v tjf-q180v cf-hq190l fujifilm pentax import alert recall"
+  },
+  {
     title: "NEC Baby Formula Lawsuit: Similac Settlement and Verdicts",
     url: "nec-baby-formula-lawsuit",
     category: "Lawsuit Topic",

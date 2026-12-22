@@ -74,6 +74,8 @@ PAGES = [
     # Added 12/21/26 with the page itself, so no test window is open on it.
     ("spinal-cord-stimulator-lawsuit", "recent-developments", "scs"),
     # Added 12/22/26 with the page itself, so no test window is open on it.
+    ("olympus-scope-infection-lawsuit", "recent-developments", "oly"),
+    # Added 12/22/26 with the page itself, so no test window is open on it.
     ("nec-baby-formula-lawsuit", "recent-developments", "necf"),
 ]
 # Held. Move a line up into PAGES to add the page (see the dates in the header).
