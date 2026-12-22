@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- LI-DARK-INIT:BEGIN -->
+<script>
+(function () {
+  var t = null, qp = null;
+  /* Cross-property handoff: ?theme= from lawsuit.center wins, then vanishes */
+  try { qp = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  if (qp === 'dark' || qp === 'light') {
+    t = qp;
+    try { localStorage.setItem('li-theme', t); } catch (e) {}
+    try {
+      var sp = new URLSearchParams(location.search); sp.delete('theme');
+      var q = sp.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    try { t = localStorage.getItem('li-theme'); } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    /* No saved choice: follow the visitor's own clock. Dark from DARK_FROM to
+       DARK_UNTIL (24-hour, device local time). LI-DARK-JS keeps it in step. */
+    var DARK_FROM = 19, DARK_UNTIL = 7, h = new Date().getHours();
+    t = (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<!-- LI-DARK-INIT:END -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- perf:critical-css:start -->
+<style id="critical-css">@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/fraunces-v38-latin-regular.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/fraunces-v38-latin-500.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/fraunces-v38-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/fraunces-v38-latin-700.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-regular.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-500.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-600.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-700.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-regular.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-500.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces Fallback';src:local('Times New Roman');size-adjust:119.26%;ascent-override:82.00%;descent-override:21.38%;line-gap-override:0.00%}@font-face{font-family:'Source Serif Fallback';src:local('Georgia');size-adjust:107.45%;ascent-override:96.42%;descent-override:31.18%;line-gap-override:0.00%}@font-face{font-family:'IBM Plex Sans Fallback';src:local('Arial');size-adjust:101.17%;ascent-override:101.32%;descent-override:27.18%;line-gap-override:0.00%}:root{--bg:#fafaf7;--bg-alt:#f4f3ee;--surface:#ffffff;--border:#e5e3dc;--border-strong:#cfccc1;--rule:#d8d5cc;--ink:#1a1a1a;--ink-strong:#0a0a0a;--ink-muted:#5a5750;--ink-soft:#8a877e;--link:#b04a2f;--link-hover:#8a3621;--amber:#d4a24e;--amber-bright:#e7b961;--amber-deep:#b88a3d;--display:"Fraunces","Fraunces Fallback","Times New Roman",serif;--serif:"Source Serif 4","Source Serif Fallback",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--container:1180px;--reading:680px;--gutter:clamp(20px,4vw,64px);--radius:4px;--radius-lg:12px;--ease:cubic-bezier(.2,.8,.2,1)}*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}img{display:block;max-width:100%;height:auto}a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(176,74,47,.3);transition:color .2s var(--ease),border-color .2s var(--ease)}a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}ul,ol{padding-left:22px}button,input,textarea,select{font:inherit}::selection{background:var(--amber);color:#1a1306}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.narrow{max-width:var(--reading);margin:0 auto}.site-header,header.site-header{position:sticky;top:0;z-index:50;background:#fafaf7;border-bottom:1px solid var(--rule)}html:root[data-theme="dark"] .site-header,html:root[data-theme="dark"] header.site-header{background:#161411}.site-header .container.nav,header .container.nav,.site-header .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding-top:8px;padding-bottom:8px}.logo,.logo-link{display:inline-flex;align-items:center;flex-shrink:0;border-bottom:0;background:transparent !important;padding:0 !important}.logo a,.logo-link a{border-bottom:0}.logo img,.site-logo{width:auto !important;height:44px !important;max-width:220px;max-height:none !important;object-fit:contain}.brand{display:flex;flex-direction:column;flex-shrink:0;line-height:1.05;border-bottom:0;color:var(--ink-strong)}.brand:hover{border-bottom:0;color:var(--ink-strong)}.brand__name{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.015em;color:var(--ink-strong);white-space:nowrap}.brand__tag{font-family:var(--sans);font-size:10.5px;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;font-weight:500}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:flex;align-items:center;gap:26px}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{font-family:var(--sans);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.005em;white-space:nowrap;border-bottom:0;transition:color .2s var(--ease)}.site-nav a:hover,.site-nav a[aria-current="page"],header nav a:hover,header nav a[aria-current="page"],#site-nav a:hover,#site-nav a[aria-current="page"],#site-menu a:hover,#site-menu a[aria-current="page"],.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--link)}.nav-toggle,.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--border-strong);border-radius:8px;cursor:pointer;flex-shrink:0}.nav-toggle span,.menu-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .25s ease}.nav-toggle.active span:nth-child(1),.menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-toggle.active span:nth-child(2),.menu-toggle.active span:nth-child(2){opacity:0}.nav-toggle.active span:nth-child(3),.menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.btn,.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);padding:12px 22px;border:1px solid var(--ink-strong);border-radius:999px;background:var(--ink-strong);color:var(--bg);font-weight:600;font-size:14.5px;letter-spacing:.005em;cursor:pointer;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.btn:hover,.btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg);transform:translateY(-1px);text-decoration:none}.btn-secondary{background:transparent;border:1px solid var(--border-strong);color:var(--ink-strong)}.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong);transform:translateY(-1px);text-decoration:none}.btn--amber,.case-review-cta-btn,.case-review-box .btn-primary,.btn-primary[href*="lawsuit.center"],.btn-primary[href*="case-review"]{background:var(--amber);color:#1a1306;border-color:var(--amber)}.btn--amber:hover,.case-review-cta-btn:hover,.case-review-box .btn-primary:hover,.btn-primary[href*="lawsuit.center"]:hover,.btn-primary[href*="case-review"]:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306}.cta-buttons,.next-buttons,.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.eyebrow,.resource-label,.card-label,.stat-block-title,.professor-label,.popular-label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link);margin:0 0 14px}.hero{padding:clamp(72px,9vw,120px) 0 clamp(56px,7vw,88px);text-align:left;background:var(--bg);border-bottom:1px solid var(--rule);position:relative}.hero-inner{text-align:left;max-width:var(--reading);margin:0 auto}.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5.8vw,4.4rem);line-height:1.02;letter-spacing:-.025em;color:var(--ink-strong);margin:0 0 22px;max-width:16ch}.hero p,.hero-subtext{font-family:var(--serif);font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink-muted);max-width:60ch;margin:0 auto 24px;margin-inline:0}.hero-buttons{justify-content:flex-start}.hero-search{max-width:580px;margin:0 0 14px;display:flex;gap:10px;align-items:center}.hero-search input[type="search"]{flex:1;min-width:0;font-family:var(--sans);padding:14px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);outline:none;font-size:15px;transition:border-color .2s var(--ease)}.hero-search input[type="search"]::placeholder{color:var(--ink-soft)}.hero-search input[type="search"]:focus{border-color:var(--ink-strong)}.hero-search .btn{white-space:nowrap}.search-helper{font-family:var(--sans);margin:4px 0 18px;max-width:580px;color:var(--ink-muted);font-size:13px}.search-examples{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;max-width:580px;align-items:center}.search-examples-label{font-family:var(--sans);color:var(--ink-muted);font-weight:500;font-size:13px;margin-right:4px;align-self:center}.search-examples a{font-family:var(--sans);display:inline-flex;align-items:center;padding:6px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-size:13px;font-weight:500;line-height:1.3}.search-examples a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.hero-paths{margin:18px 0 0;max-width:580px;font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--ink-muted)}.hero-paths a{display:inline-block;margin:4px 6px 4px 0;padding:5px 12px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500}.hero-paths a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.start-here-bridge{margin:18px 0 0;max-width:580px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink);font-size:15px;line-height:1.65}.start-here-bridge a{color:var(--link);font-weight:500;border-bottom:1px solid rgba(176,74,47,.3)}.start-here-bridge a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}.popular-topics-bar{padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg-alt)}.popular-topics-bar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}.popular-topics-bar a{font-family:var(--sans);display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500;font-size:13.5px;line-height:1.2}.popular-topics-bar a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.page-hero{padding:56px 0 36px;border-bottom:1px solid var(--rule);background:var(--bg)}.page-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.022em;color:var(--ink-strong)}.page-hero .hero-subtext{margin:0 0 14px;color:var(--ink-muted);font-size:1.1rem;line-height:1.7;max-width:60ch}.page-intro{font-family:var(--serif);max-width:60ch;margin:0;font-size:1.1rem;color:var(--ink-muted);line-height:1.7}.start-here{padding:clamp(72px,8vw,110px) 0;background:var(--bg-alt);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:left}.start-here .container,.start-here .narrow{text-align:left}.start-here h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);margin:0 0 16px;letter-spacing:-.022em;color:var(--ink-strong)}.content-page,.legal-page,.editorial-policy{max-width:var(--reading);margin:0 auto 80px;padding:40px 20px 0;position:relative;z-index:1}.content-page h1,.legal-page h1,.editorial-policy h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink-strong)}.content-page h2,.legal-page h2,.editorial-policy h2{font-family:var(--display);font-weight:600;margin-top:56px;margin-bottom:16px;padding-top:28px;border-top:1px solid var(--rule);font-size:1.65rem;line-height:1.2;letter-spacing:-.012em;color:var(--ink-strong)}.content-page h3,.legal-page h3,.editorial-policy h3{font-family:var(--display);font-weight:600;margin-top:36px;margin-bottom:12px;font-size:1.3rem;line-height:1.25;color:var(--ink-strong)}.content-page p,.legal-page p,.editorial-policy p{font-family:var(--serif);font-size:1.13rem;line-height:1.75;color:var(--ink);margin:0 0 20px}.content-page li,.legal-page li,.editorial-policy li{font-family:var(--serif);color:var(--ink);line-height:1.7;margin-bottom:10px;font-size:1.08rem}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol,.legal-page ul,.legal-page ol,.editorial-policy ul,.editorial-policy ol{margin:14px 0 24px;padding-left:22px}.content-page ul:not(.toc-list):not(.footer-links) li::marker,.content-page ol li::marker,.legal-page ul li::marker,.legal-page ol li::marker,.editorial-policy ul li::marker,.editorial-policy ol li::marker{color:var(--ink-muted)}.article-intro{font-family:var(--serif);font-size:1.25rem;line-height:1.6;color:var(--ink-strong);font-weight:400}.content-page p a,.content-page li a,.content-page td a,.legal-page p a,.legal-page li a,.editorial-policy p a,.editorial-policy li a,.article-intro a{color:var(--link);border-bottom:1px solid rgba(176,74,47,.3)}.content-page p a:hover,.content-page li a:hover,.content-page td a:hover,.legal-page p a:hover,.legal-page li a:hover,.editorial-policy p a:hover,.editorial-policy li a:hover,.article-intro a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover);background:transparent}.article-reviewer{font-family:var(--sans);margin:0 0 8px;font-size:14px;color:var(--ink-muted)}.article-reviewer a{font-weight:600}.article-date{font-family:var(--sans);margin:0 0 24px;color:var(--ink-soft);font-size:13px;letter-spacing:.02em}.breadcrumb,.breadcrumbs{font-family:var(--sans);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin-bottom:20px;color:var(--ink-muted)}.breadcrumb a,.breadcrumbs a{color:var(--ink-muted);border-bottom:1px solid var(--border)}.breadcrumb a:hover,.breadcrumbs a:hover{color:var(--link);border-bottom-color:var(--link)}.breadcrumb .breadcrumb-separator,.breadcrumbs .breadcrumb-separator{color:var(--ink-soft)}.breadcrumb [aria-current="page"],.breadcrumbs [aria-current="page"]{color:var(--ink-strong);font-weight:500}.start-here-inline{background:var(--bg-alt);border-left:3px solid var(--amber);padding:18px 22px;margin:28px 0;color:var(--ink);font-family:var(--serif)}.article-disclaimer{font-family:var(--sans);font-size:12.5px;color:var(--ink-muted);border-left:2px solid var(--border);padding:4px 0 4px 14px;margin:4px 0 24px}.case-review-box .btn-primary,.cta-box .btn-primary{background:var(--amber);color:#1a1306;border-color:var(--amber)}.case-review-box .btn-primary:hover,.cta-box .btn-primary:hover{background:var(--amber-bright);color:#1a1306;border-color:var(--amber-bright)}.case-review-box .btn.btn-secondary,.cta-box .btn.btn-secondary{background:transparent;border-color:rgba(250,250,247,.45);color:#fafaf7}.case-review-box .btn.btn-secondary:hover,.cta-box .btn.btn-secondary:hover{background:rgba(250,250,247,.1);border-color:#fafaf7;color:#fafaf7}.case-review-box .cta-buttons,.cta-box .cta-buttons,.case-review-box .next-buttons,.cta-box .next-buttons,.case-review-box .hero-buttons,.cta-box .hero-buttons,.section.cta .cta-buttons{justify-content:center}.subscribe-box .container{max-width:620px;text-align:center}.author-hero{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin:32px 0 28px}.author-hero-photo{padding-top:6px}.author-hero-photo img{width:100%;max-width:280px;border-radius:var(--radius);border:1px solid var(--border)}.author-hero-text h2{font-family:var(--display);font-weight:600;margin-top:0;color:var(--ink-strong)}.browse-hero{padding:96px 0 48px;text-align:left}.browse-hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);margin-bottom:18px;letter-spacing:-.025em;color:var(--ink-strong)}.browse-hero p{font-family:var(--serif);color:var(--ink-muted);max-width:60ch;font-size:1.1rem;line-height:1.65}.review-hero{padding:80px 0 28px}.review-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink-strong);letter-spacing:-.022em}.review-hero p{font-family:var(--serif);max-width:60ch;font-size:1.1rem;line-height:1.7;color:var(--ink)}.on-this-page{margin:32px 0 36px}.on-this-page strong{font-family:var(--sans);display:block;margin-bottom:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}.toc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.toc-list li{margin:0;padding:0;border-bottom:1px solid var(--rule)}.toc-list li + li{margin-top:0}.toc-list a{font-family:var(--sans);display:block;padding:14px 0;background:transparent;border:0;color:var(--ink-strong);font-weight:500;font-size:15px;line-height:1.4}.toc-list a:hover{color:var(--link);transform:none;background:transparent;border:0}.info-box .hero-subtext{font-family:var(--serif);margin:0 0 6px;color:var(--ink);font-size:1rem;line-height:1.6}.info-box .hero-credibility{font-family:var(--sans);display:block;margin:0;padding:0;font-size:12px;line-height:1.4;color:var(--ink-muted)}.btn,.btn-primary{background:var(--link);border-color:var(--link);color:var(--bg)}.btn:hover,.btn-primary:hover{background:var(--link-hover);border-color:var(--link-hover);color:var(--bg)}.btn.btn-secondary{background:transparent;border-color:var(--border-strong);color:var(--ink-strong)}.btn.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong)}.hero-search input[type="search"]:focus,.case-review-form input:focus,.case-review-form textarea:focus,.case-review-form select:focus,.subscribe-box input[type="email"]:focus{border-color:var(--link)}.inline-cta .btn-primary{display:inline-flex;background:var(--amber);color:#1a1306;border-color:var(--amber)}.inline-cta .btn-primary:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px)}.hero-action-strip{margin:24px 0 28px;padding:22px 24px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius)}.hero-action-prompt{font-family:var(--serif);margin:0 0 16px;color:var(--ink);font-size:1.02rem;line-height:1.6}.hero-action-prompt strong{color:var(--ink-strong);font-weight:600}.hero-action-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-action-btn{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-weight:600;font-size:14px;text-align:center;text-decoration:none;border-bottom:0;line-height:1.3;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.hero-action-btn:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px);border-bottom:0}.hero-action-note{font-family:var(--sans);margin:14px 0 0;font-size:12.5px;color:var(--ink-muted);line-height:1.5}@media (max-width:600px){.hero-action-strip{padding:18px 18px}.hero-action-buttons{grid-template-columns:1fr}.hero-action-btn{width:100%;padding:14px 16px}}@media (max-width:900px){.site-header .container.nav,header .container.nav,.site-header .header-inner{flex-wrap:wrap;min-height:60px;padding-top:8px;padding-bottom:8px}.logo img,.site-logo{height:38px !important;max-width:180px}.nav-toggle,.menu-toggle{display:flex;margin-left:auto}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 4px}.site-nav.open,.site-nav.nav-open,header nav.open,header nav.nav-open,#site-nav.open,#site-nav.nav-open,#site-menu.open,#site-menu.nav-open,.main-nav.open,.main-nav.nav-open{display:flex}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{display:block;width:100%;padding:14px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px}}@media (max-width:768px){.author-hero{grid-template-columns:1fr;gap:24px}.author-hero-photo img{max-width:220px;margin:0 auto}.popular-topics-bar{padding:20px 0}.popular-topics-bar .container{gap:10px}.popular-topics-bar a{padding:10px 16px;min-height:42px;justify-content:center}.content-page,.legal-page,.editorial-policy{padding:24px 16px 0;margin:24px auto 64px}.content-page h1,.legal-page h1,.editorial-policy h1{font-size:2rem}.content-page h2,.legal-page h2,.editorial-policy h2{font-size:1.4rem;margin-top:40px;padding-top:22px}.content-page h3,.legal-page h3,.editorial-policy h3{font-size:1.18rem}.content-page p,.legal-page p,.editorial-policy p,.content-page li,.legal-page li,.editorial-policy li{font-size:1rem}.breadcrumb,.breadcrumbs{margin-bottom:12px;font-size:12.5px}.btn,.btn-primary,.btn-secondary{width:100%;text-align:center}.cta-buttons,.next-buttons,.hero-buttons{flex-direction:column}.hero-search{flex-direction:column;align-items:stretch}.hero-search .btn{width:100%}.search-helper{font-size:14px;line-height:1.6;margin-bottom:14px}.search-examples{gap:10px;margin-bottom:24px}.search-examples-label{width:100%;margin-bottom:4px}.search-examples a{justify-content:center;min-height:42px;padding:9px 14px}.info-box .hero-credibility{font-size:11.5px;line-height:1.4}.article-reviewer,.article-date{font-size:13px}.inline-cta .btn-primary{width:100%;text-align:center}}@media (max-width:700px){.hero{padding:56px 0 48px}.hero-paths{margin-top:18px}.hero-paths a{margin:4px 4px 8px 0;padding:6px 12px;font-size:14px}.start-here-bridge{padding:14px 16px;font-size:14.5px;line-height:1.65}}@media (min-width:1024px){.content-page{max-width:1080px}.content-page .author-hero{grid-template-columns:320px 1fr;gap:48px;max-width:100%}.content-page > *:not(.author-hero):not(ul):not(ol){max-width:680px;margin-left:auto;margin-right:auto}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol{max-width:680px;margin-left:auto;margin-right:auto;padding-left:22px;list-style-position:outside;box-sizing:border-box}}@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}.press-section .container{max-width:780px}.press-section .eyebrow{text-align:center;margin-bottom:32px}@media (min-width:1024px){.content-page > .info-box.crisis-resource-box,.content-page > .info-box.alert-box{max-width:680px;margin-left:auto;margin-right:auto}}.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:var(--ink-strong);color:#fff;padding:10px 18px;border-radius:0 0 10px 0;font-weight:600;font-size:14px;font-family:var(--sans);text-decoration:none;border-bottom:0}.skip-link:focus{left:0;color:#fff}</style>
+<link rel="preload" href="/fonts/fraunces-v38-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/style.css"></noscript>
+<!-- perf:critical-css:end -->
+
+<title>NEC Baby Formula Lawsuit: Similac Settlement and Verdicts</title>
+<meta name="description" content="NEC baby formula lawsuits over Similac and Enfamil: what families say, the $670 million Abbott settlement, the verdicts, and where cases stand now.">
+<meta name="search-keywords" content="nec baby formula lawsuit nec lawsuit similac lawsuit enfamil lawsuit baby formula lawsuit necrotizing enterocolitis premature baby preemie preterm infant nicu cow's milk formula human milk fortifier abbott mead johnson reckitt similac special care enfamil premature settlement verdict mdl 3026">
+<meta name="li:status" content="Some Abbott claims settled">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fbf6e8">
+<link rel="canonical" href="https://lawsuitinformer.com/nec-baby-formula-lawsuit">
+
+<link rel="author" href="david-meldofsky">
+<link rel="publisher" href="about">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lawsuitinformer.com/nec-baby-formula-lawsuit">
+  <meta property="og:title" content="NEC Baby Formula Lawsuit: Similac Settlement and Verdicts | Lawsuit Informer">
+  <meta property="og:description" content="If your premature baby had NEC after cow’s milk formula or fortifier in the NICU, here is what the lawsuits say, what has settled and where the cases stand.">
+  <meta property="og:image" content="https://lawsuitinformer.com/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lawsuit Informer">
+  <meta property="og:site_name" content="Lawsuit Informer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEC Baby Formula Lawsuit: Similac Settlement and Verdicts | Lawsuit Informer">
+  <meta name="twitter:description" content="If your premature baby had NEC after cow’s milk formula or fortifier in the NICU, here is what the lawsuits say, what has settled and where the cases stand.">
+  <meta name="twitter:image" content="https://lawsuitinformer.com/og-default.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NEC Baby Formula Lawsuit",
+  "description": "If your premature baby had NEC after cow’s milk formula or fortifier in the NICU, here is what the lawsuits say, what has settled and where the cases stand.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://davidmeldofsky.com/#person",
+    "name": "David Meldofsky",
+    "url": "https://lawsuitinformer.com/david-meldofsky"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lawsuit Informer",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lawsuitinformer.com/lawsuit-informer-1.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://lawsuitinformer.com/og-default.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lawsuitinformer.com/nec-baby-formula-lawsuit"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lawsuitinformer.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Browse Lawsuits",
+      "item": "https://lawsuitinformer.com/browse-lawsuits"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "NEC Baby Formula Lawsuit",
+      "item": "https://lawsuitinformer.com/nec-baby-formula-lawsuit"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an NEC baby formula class action?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. These are individual lawsuits. The federal cases are grouped before one judge in Chicago so the shared work happens once. Each family keeps its own case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a settlement for NEC baby formula cases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Part of the litigation has settled. In August 2026, Abbott agreed to pay about $670 million to resolve one Missouri case and claims for about 2,000 more babies. We have found no settlement from Mead Johnson and no claim form that is open to every family."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much could an NEC baby formula case pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No one can say ahead of time. Abbott has not said how its $670 million will be divided. Jury results have run from $495 million to nothing, and some large verdicts were later overturned or settled. What a case is worth depends on its own facts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which formulas are in the NEC lawsuits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The lawsuits name cow’s milk products made for premature babies under the Similac and Enfamil brands. They include hospital formulas and the fortifiers mixed into breast milk. Regular formula sold in stores for full-term babies is not what these cases are about."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My baby had breast milk. Could a fortifier matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It might. Hospitals often mix a fortifier into breast milk, and many are made from cow’s milk. The companies have asked the judge to look harder at cases that involve only fortifier. The feeding records show what your baby was given."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as the 2022 Similac recall?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 2022 recall was about bacteria at one Abbott plant. The NEC cases are about cow’s milk products given to premature babies and what the companies told hospitals and parents about the risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need my baby’s medical records first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A review can start without them, and a law firm that takes the request can ask the hospital. If you want your own copy, the hospital’s medical records office can tell you how to get it."
+      }
+    }
+  ]
+}
+</script>
+<!-- LI-DARK-CSS:BEGIN -->
+<style id="li-theme">
+/* Lawsuit Informer dark mode.
+   Night values for the site's own tokens, plus pins for components that
+   must stay dark bands (they carry hardcoded light text) and light-only
+   tints. All text pairs measured >= 5:1 on their backgrounds (WCAG AA;
+   body text passes AAA). */
+
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  --bg: #161411;            /* warm near-black */
+  --bg-alt: #1d1a15;
+  --surface: #201d18;
+  --border: #37332b;
+  --border-strong: #4d473c;
+  --rule: #3b362e;
+
+  --ink: #e6e1d6;           /* 14.1:1 on --bg */
+  --ink-strong: #f6f2e9;    /* 16.5:1 */
+  --ink-muted: #aaa294;     /* 7.3:1 */
+  --ink-soft: #8b8577;      /* 5.0:1 */
+
+  --link: #e08d6a;          /* terracotta, lifted — 7.2:1 */
+  --link-hover: #eea985;    /* 9.3:1 */
+
+  --amber: #d4a24e;         /* unchanged: 8.0:1 on --bg, #1a1306 text on amber holds */
+  --amber-bright: #e7b961;
+  --amber-deep: #c9973f;    /* 7.0:1 */
+
+  color-scheme: dark;
+}
+
+/* Link underlines: the rgba(--link light) tint used across the site */
+:root[data-theme="dark"] a { border-bottom-color: rgba(224, 141, 106, .38); }
+
+/* Masthead: translucent dark instead of translucent paper */
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] header.site-header {
+  background: rgba(22, 20, 17, .92);
+}
+
+/* Dark bands stay dark: they carry hardcoded rgba(250,250,247,*) text.
+   Pinned a step below page bg so the band still reads as a band. */
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .case-review-box,
+:root[data-theme="dark"] .cta-box {
+  background: #0d0b09;
+  color: #e6e1d6;
+}
+:root[data-theme="dark"] .case-review-box h2,
+:root[data-theme="dark"] .cta-box h2,
+:root[data-theme="dark"] .footer-content > div:first-child h3 {
+  color: #f6f2e9;
+}
+:root[data-theme="dark"] .footer-content a:hover,
+:root[data-theme="dark"] .footer-grid a:hover,
+:root[data-theme="dark"] .footer-col a:hover,
+:root[data-theme="dark"] .footer-bottom a:hover,
+:root[data-theme="dark"] .social-links a:hover { color: #fff; }
+
+:root[data-theme="dark"] .skip-link { background: #0a0a0a; color: #fff; }
+:root[data-theme="dark"] .video-wrapper .play-button { color: #fafaf7; }
+
+/* Light-only notice tints -> night equivalents */
+:root[data-theme="dark"] .info-box.crisis-resource-box { background: #241b15; border-color: #4a3628; }
+:root[data-theme="dark"] .info-box.alert-box { background: #2a1a16; border-color: #55302a; }
+
+/* Logo: monochrome #111 mark on transparency -> light */
+:root[data-theme="dark"] .logo img { content: url("/lawsuit-informer-1-dark.png"); }
+
+/* ---------- Theme toggle (masthead) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; flex-shrink: 0;
+  background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+  color: var(--ink); cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.theme-toggle:hover { background: var(--bg-alt); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Dual placement: nav instance on desktop, bar instance beside the
+   hamburger on mobile. The bar instance's auto margin pulls the pair
+   right; the hamburger stays outermost (its own auto margin is zeroed). */
+.theme-toggle--bar { display: none; }
+@media (max-width: 900px) {
+  #site-menu .theme-toggle { display: none; }
+  .theme-toggle--bar { display: inline-flex; margin-left: auto; width: 40px; height: 40px; }
+  .container.nav .menu-toggle, .site-header .header-inner .menu-toggle { margin-left: 0; }
+}
+
+/* Switch transition: only after first user toggle; honors reduced motion */
+html.theme-anim body { transition: background-color .15s ease, color .15s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim body { transition: none; }
+}
+
+/* Print: ink-safe light regardless of theme; hide the control */
+@media print {
+  :root[data-theme="dark"] {
+    --bg: #fff; --bg-alt: #fff; --surface: #fff;
+    --border: #ccc; --border-strong: #999; --rule: #ccc;
+    --ink: #000; --ink-strong: #000; --ink-muted: #333; --ink-soft: #555;
+    --link: #000; --link-hover: #000;
+  }
+  .theme-toggle { display: none; }
+}
+</style>
+<!-- LI-DARK-CSS:END -->
+<!-- LI-FOLD-CSS:BEGIN -->
+<style id="li-fold">
+.page-disclosures{margin:0 0 28px;border-top:1px solid var(--rule)}
+details.page-disclosure{border-bottom:1px solid var(--rule)}
+details.page-disclosure>summary{font-family:var(--sans);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px;min-height:46px;box-sizing:border-box;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);cursor:pointer;list-style:none}
+details.page-disclosure>summary::-webkit-details-marker{display:none}
+details.page-disclosure>summary::after{content:"";width:8px;height:8px;flex-shrink:0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+details.page-disclosure[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.page-disclosure>summary:hover{color:var(--link)}
+details.page-disclosure>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+details.page-disclosure .disclosure-body{padding:0 0 18px}
+details.page-disclosure .disclosure-body>p{font-family:var(--serif);font-size:1rem;line-height:1.6;color:var(--ink);margin:0}
+details.page-disclosure .disclosure-body>ul{margin-top:0;margin-bottom:0}
+details.page-disclosure .on-this-page{margin:0;padding:0;border:0;background:none}
+details.page-disclosure .toc-list{border-top:0}
+details.page-disclosure .toc-list li:last-child{border-bottom:0}
+@media (prefers-reduced-motion:reduce){details.page-disclosure>summary::after{transition:none}}
+</style>
+<!-- LI-FOLD-CSS:END -->
+<!-- LI-TIDY-CSS:BEGIN -->
+<style id="li-tidy-css">
+html .content-page ul.dev-list.is-tidy{list-style:none;padding-left:0}
+html .content-page ul.dev-list.is-tidy>li{margin:0 0 20px;padding:0 0 0 14px;border-left:2px solid var(--rule)}
+html .content-page ul.dev-list.is-tidy>li.dev-key{border-left-color:var(--amber)}
+.dev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 3px;font-family:var(--sans);font-size:12px;line-height:1.5;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted)}
+.dev-head .dev-kind{font-weight:700;color:var(--ink-strong)}
+.li-folded{display:none!important}
+.li-more{display:block;margin:4px auto 28px;padding:11px 22px;min-height:44px;border:1px solid var(--border-strong);border-radius:999px;background:transparent;color:var(--link);font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.3;cursor:pointer}
+.content-page>.li-more,.content-page .container>.li-more{max-width:680px}
+.li-more:hover{background:var(--bg-alt)}
+.li-more:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media print{.li-folded{display:list-item!important}.li-more{display:none}}
+</style>
+<!-- LI-TIDY-CSS:END -->
+<!-- LI-RAIL-CSS:BEGIN -->
+<style id="li-rail-css">
+.li-rail{margin:0 auto 28px;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink)}
+.li-rail-in{padding:14px 16px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius)}
+.li-rail .li-rail-name{margin:0 0 8px;padding:0;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
+.li-rail .li-rail-row{margin:0 0 6px;padding:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink)}
+.li-rail .li-rail-row:last-of-type{margin-bottom:0}
+.li-rail .li-rail-k{margin-right:6px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.li-rail .li-rail-status{font-weight:600;color:var(--ink-strong)}
+.li-rail a{color:var(--link);border-bottom:1px solid rgba(176,74,47,.3);text-decoration:none}
+.li-rail a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}
+.li-rail a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.li-rail .li-rail-wide{display:none}
+@media (min-width:1180px){
+html main.content-page{position:relative}
+html main.content-page aside.li-rail{position:absolute;top:0;bottom:0;left:calc(50% + 364px);width:212px;max-width:none;margin:0;padding-top:52px;box-sizing:border-box;pointer-events:none}
+.li-rail-in{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:16px 16px 14px;pointer-events:auto}
+.li-rail .li-rail-wide{display:block}
+.li-rail .li-rail-row{margin-bottom:10px}
+.li-rail .li-rail-k{display:block;margin:0 0 1px}
+.content-page .li-rail ul.li-rail-jump{list-style:none;max-width:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--border)}
+.li-rail .li-rail-jump li{margin:0 0 6px;padding:0;font-family:var(--sans);font-size:13.5px;line-height:1.4}
+.li-rail a.li-rail-btn{display:flex;align-items:center;justify-content:center;margin:14px 0 0;padding:11px 12px;min-height:44px;box-sizing:border-box;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.3;text-align:center}
+.li-rail a.li-rail-btn:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306}
+.li-rail p.li-rail-note{margin:8px 0 0;padding:0;font-family:var(--sans);font-size:11.5px;line-height:1.45;color:var(--ink-muted)}
+}
+@media print{.li-rail{display:none}}
+</style>
+<!-- LI-RAIL-CSS:END -->
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+    <div class="container nav">
+      <div class="logo">
+        <a href="/" aria-label="Lawsuit Informer home">
+          <img src="lawsuit-informer-1.png" alt="Lawsuit Informer" width="703" height="160" />
+        </a>
+      </div>
+
+      <!-- LI-DARK-BTN2:BEGIN -->
+<!-- Bar instance: renders only <=900px, beside the hamburger.
+     The in-nav instance hides at that width. `hidden` removed by JS. -->
+<button class="theme-toggle theme-toggle--bar" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN2:END -->
+<button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-menu" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="start-here">Start Here</a>
+        <a href="legal-guides">Guides</a>
+        <a href="browse-lawsuits" aria-current="page">Browse Lawsuits</a>
+        <a href="news-and-analysis">News &amp; Analysis</a>
+        <a href="illnesses-linked-to-lawsuits">Illnesses</a>
+        <a href="symptoms-linked-to-lawsuits">Symptoms</a>
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+      <!-- LI-DARK-BTN:BEGIN -->
+<!-- Sits inside #site-menu after Contact. On mobile it lives in the expanded menu.
+     `hidden` is removed by the toggle script — no JS, no dead button. -->
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN:END -->
+</nav>
+    </div>
+  </header>
+
+<main id="main" class="content-page">
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="breadcrumb-separator">›</span>
+    <a href="browse-lawsuits">Browse Lawsuits</a>
+    <span class="breadcrumb-separator">›</span>
+    <span aria-current="page">NEC Baby Formula Lawsuit</span>
+  </nav>
+
+  <h1>NEC Baby Formula Lawsuit</h1>
+
+  <p class="article-byline">
+    By <a href="david-meldofsky">David Meldofsky</a>, California-licensed attorney · Founder, Lawsuit Informer
+  </p>
+
+  <p class="article-date">
+    Last updated: <time datetime="2026-12-22">December 22, 2026</time>
+  </p>
+
+  <p class="article-intro">
+    Your baby came early, and nurses in the NICU handled the feedings. Then a doctor told you about NEC, a serious illness of the intestines. Many parents never saw what was in the bottle, or what the hospital mixed into breast milk.
+  </p>
+
+
+  <div class="hero-action-strip">
+    <p class="hero-action-prompt"><strong>If your premature baby had NEC after formula or fortifier in the NICU, you can ask for a free case review.</strong> It starts with a form that takes about five minutes. Pick what fits:</p>
+    <div class="hero-action-buttons">
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_hero_surgery&amp;situation=NEC%20Surgery" rel="noopener">My baby needed surgery</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_hero_lasting&amp;situation=NEC%20Long-Term%20Problems" rel="noopener">My child has lasting problems</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_hero_loss&amp;situation=NEC%20Wrongful%20Death" rel="noopener">We lost our baby</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_hero_unsure&amp;situation=Not%20Sure" rel="noopener">I am not sure it was NEC</a>
+    </div>
+    <p class="hero-action-note">Free review. A California-licensed attorney may refer your request to a participating law firm, and that firm may contact you. Whether a claim fits depends on the facts and your state&rsquo;s deadline. Submitting does not create an attorney-client relationship.</p>
+  </div>
+
+  <!-- LI-CASE-LINKS:BEGIN -->
+  <p class="case-also" style="display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 auto 28px;font-family:var(--sans);font-size:14px;line-height:1.7;color:var(--ink-muted)">
+    <!-- LI-BOARD-LINK:BEGIN -->
+    <a href="current-mass-tort-cases" style="color:inherit;border-bottom-color:var(--border-strong)">One of 24 cases we track</a>
+    <!-- LI-BOARD-LINK:END -->
+  </p>
+  <!-- LI-CASE-LINKS:END -->
+  <!-- LI-RAIL:BEGIN -->
+  <aside class="li-rail" aria-label="Case status">
+    <div class="li-rail-in">
+      <p class="li-rail-name">NEC Baby Formula</p>
+      <p class="li-rail-row"><span class="li-rail-k">Status</span> <span class="li-rail-status">Some Abbott claims settled</span></p>
+      <p class="li-rail-row"><span class="li-rail-k">Latest</span> <a href="#dev-2026-12-07-supreme-court"><time datetime="2026-12-07">December 7</time></a>: The U.S. Supreme Court turned down Mead Johnson’s appeal over where families can sue.</p>
+      <ul class="li-rail-jump li-rail-wide">
+        <li><a href="#current-status">Where it stands</a></li>
+        <li><a href="#recent-developments">What happened recently</a></li>
+        <li><a href="#what-to-watch">What to watch next</a></li>
+      </ul>
+      <a class="li-rail-btn li-rail-wide" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_rail" rel="noopener">Ask for a free case review</a>
+      <p class="li-rail-note li-rail-wide">Free review. Submitting does not create an attorney-client relationship.</p>
+    </div>
+  </aside>
+  <!-- LI-RAIL:END -->
+
+  <p class="article-intro">
+    Families are suing Abbott, which makes Similac, and Mead Johnson, which makes Enfamil. They say cow&rsquo;s milk products raised the risk of NEC for premature babies, and that the companies did not warn them. The companies deny it. As of December 22, 2026, Abbott has settled some of the claims, and many cases are still open.
+  </p>
+
+  <div class="info-box">
+    <strong>If your baby is in the NICU now:</strong>
+    <p>Talk with your baby&rsquo;s doctors before anyone changes how your baby is fed. Federal health agencies say preterm formula is an important option when a premature baby cannot get enough breast milk.</p>
+  </div>
+
+  <!-- LI-FOLD:BEGIN -->
+  <div class="page-disclosures">
+    <details class="page-disclosure" data-fold="toc" data-box="1|content-box on-this-page|On This Page">
+      <summary>On this page</summary>
+      <div class="disclosure-body">
+<div class="content-box on-this-page">
+    <ul class="toc-list">
+      <li><a href="#what-nec-is">What NEC is</a></li>
+      <li><a href="#what-families-say">What families say happened</a></li>
+      <li><a href="#not-about">What these cases are not about</a></li>
+      <li><a href="#current-status">Where the lawsuits stand</a></li>
+      <li><a href="#settlement">Is there a settlement?</a></li>
+      <li><a href="#verdicts">What juries and judges have decided</a></li>
+      <li><a href="#recent-developments">What has happened recently</a></li>
+      <li><a href="#deadline">Is there a deadline to file?</a></li>
+      <li><a href="#common-questions">Frequently asked questions</a></li>
+    </ul>
+        </div>
+      </div>
+    </details>
+    <details class="page-disclosure" data-fold="notice" data-box="0|info-box|Important:">
+      <summary>Important notice</summary>
+      <div class="disclosure-body">
+    <p>This page gives general educational information about lawsuits over NEC and preterm formula. The claims are allegations, and the companies dispute them. This page is not legal or medical advice.</p>
+      </div>
+    </details>
+  </div>
+  <!-- LI-FOLD:END -->
+
+  <h2 id="what-nec-is">What NEC Is</h2>
+
+  <p>
+    NEC is short for necrotizing enterocolitis. The lining of the intestine becomes inflamed, and a dangerous infection can follow. It mostly affects babies who are born early. Some babies are treated without surgery. Others need an operation, and some children have health problems that last.
+  </p>
+
+  <p>
+    Doctors do not fully understand what causes it. In October 2024, the FDA, the CDC and the National Institutes of Health put out a joint statement. They said there is strong evidence that human milk helps protect babies from NEC. They also said there is no conclusive evidence that preterm formula causes it.
+  </p>
+
+  <p>
+    That gap is what the lawsuits argue about. Experts for the families say cow&rsquo;s milk products made NEC more likely. The companies point to how early the babies were born and to their other medical problems.
+  </p>
+
+  <h2 id="what-families-say">What Families Say Happened</h2>
+
+  <p>
+    The stories often start the same way. A baby is born weeks too soon and goes to the NICU. The hospital feeds the baby a cow&rsquo;s milk formula, or adds a cow&rsquo;s milk fortifier to breast milk. Days or weeks later, the baby has NEC.
+  </p>
+
+  <p>
+    The lawsuits make three main claims:
+  </p>
+
+  <ul class="lawsuit-list">
+    <li>Cow&rsquo;s milk products made for premature babies raised the risk of NEC.</li>
+    <li>Abbott and Mead Johnson knew about the risk and did not clearly warn hospitals and parents.</li>
+    <li>Safer choices were available.</li>
+  </ul>
+
+  <p>
+    A fortifier is a powder or liquid that adds calories and protein to breast milk. Parents who pumped every day may not know the hospital used one. Our guide to the <a href="nec-formula-products-and-brand-names">formula and fortifier brands named in the cases</a> lists each product.
+  </p>
+
+  <div class="inline-cta">
+    <p>
+      <strong>Did your baby need surgery for NEC?</strong>
+      A free case review can look at what happened and what your baby was fed. It covers babies born before 37 weeks, in 2006 or later.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_inline_surgery&amp;situation=NEC%20Surgery" rel="noopener">
+      Ask About an NEC Case
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="not-about">What These Cases Are Not About</h2>
+
+  <p>
+    Three different stories about baby food and formula get mixed up. The NEC cases are about premature babies and cow&rsquo;s milk formula or fortifier, mostly in the hospital.
+  </p>
+
+  <ul class="lawsuit-list">
+    <li><strong>Heavy metals in baby food.</strong> Those cases are about lead and arsenic in store-bought food for older babies. They have their own page: <a href="heavy-metals-baby-food-lawsuit">Heavy Metals in Baby Food</a>.</li>
+    <li><strong>The 2022 formula recall.</strong> Abbott recalled powdered formula after reports of bacterial infections. The NEC cases do not say the products had germs in them.</li>
+  </ul>
+
+  <h2 id="current-status">Where the NEC Lawsuits Stand</h2>
+
+  <h3>The federal cases</h3>
+
+  <p>
+    A federal panel grouped these cases in April 2022. Lawyers call a group like this an MDL, and this one is MDL 3026. Judge Rebecca Pallmeyer runs it in Chicago. One judge handles the work the cases share, and each family keeps its own lawsuit.
+  </p>
+
+  <p>
+    The group held 855 pending cases on December 1, 2026, up from 847 a month earlier. In all, 1,090 cases have been filed there since it began.
+  </p>
+
+  <p>
+    Those cases may not stay together. On October 23, a large group of families asked the judge to send their cases back to other courts. We have found no ruling on that request as of December 22, 2026. If she agrees, those cases would go on in separate courts, with separate schedules.
+  </p>
+
+  <p>
+    The judge has also said that more test trials may not help end the litigation. The next one had been set for October 15 against Abbott. She took it off the calendar on September 30, and we have found no new date.
+  </p>
+
+  <h3>A request that could affect some families</h3>
+
+  <p>
+    On October 2, both companies asked the judge to make three groups of families show why their cases should go on. Judge Pallmeyer heard arguments on November 18, and we have found no decision. The three groups are:
+  </p>
+
+  <ul class="lawsuit-list">
+    <li>Babies who were given only fortifier, and no formula</li>
+    <li>Babies born at 34 weeks or later</li>
+    <li>Babies who weighed 1,500 grams or more at birth, which is about 3 pounds 5 ounces</li>
+  </ul>
+
+  <h3>The state cases</h3>
+
+  <p>
+    Many families sued in state court instead, in places such as Illinois, Missouri and Pennsylvania. Abbott said in August 2026 that about 1,700 lawsuits remained after its settlement, in federal and state courts combined. They cover about 12,700 babies. Abbott says that number includes duplicates and babies who never had NEC.
+  </p>
+
+  <p>
+    Mead Johnson tried to stop out-of-state families from suing in Illinois. The U.S. Supreme Court turned down its appeal on December 7, 2026.
+  </p>
+
+  <h2 id="settlement">Is There a Settlement for NEC Baby Formula Cases?</h2>
+
+  <p>
+    Yes, for part of the litigation. On August 20, 2026, Abbott said it had agreed to pay about $670 million. The money resolves one Missouri case and the claims of about 2,000 more babies. Abbott called it a compromise and did not admit fault.
+  </p>
+
+  <p>
+    It does not cover everyone. Three law firms agreed to it for the families they represent. We have found no sign-up form for other families. Abbott told investors in its autumn report that it had set aside no extra money for the NEC cases that remain.
+  </p>
+
+  <p>
+    We have found no settlement by Mead Johnson. The company says it will keep fighting the cases.
+  </p>
+
+  <p>
+    Families outside the August agreements still have their own cases, and those cases go on in court. If you already have a lawyer, ask whether your case is part of the agreement.
+  </p>
+
+  <div class="inline-cta">
+    <p>
+      <strong>Is your child still living with problems after NEC?</strong>
+      A free case review can look at your child&rsquo;s history if you do not have a lawyer yet.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_inline_lasting&amp;situation=NEC%20Long-Term%20Problems" rel="noopener">
+      Request a Free Case Review
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="verdicts">What Juries and Judges Have Decided</h2>
+
+  <p>
+    The results have gone both ways. Families have won large verdicts in state court. Federal judges have sided with the companies so far.
+  </p>
+
+  <h3>State court trials</h3>
+
+  <ul class="lawsuit-list">
+    <li><strong>Illinois, March 2024.</strong> A jury ordered Mead Johnson to pay $60 million to a mother who lost her son. An appeals court threw out the verdict in June 2026 and ordered a new trial. It said the jury should have been told that the company&rsquo;s duty was to warn doctors. The Illinois Supreme Court agreed on November 25 to review that decision.</li>
+    <li><strong>Missouri, July 2024.</strong> A jury ordered Abbott to pay $495 million in one family&rsquo;s case. An appeals court upheld the verdict in May 2026. The case is now part of Abbott&rsquo;s August settlement.</li>
+    <li><strong>Missouri, October 2024.</strong> A jury sided with Abbott and Mead Johnson. The trial judge later ordered a new trial, and an appeals court agreed in August 2026. We have found no date for it.</li>
+    <li><strong>Chicago, April 2026.</strong> A jury ordered Abbott to pay $70 million to four families. Their children survived NEC, and three needed surgery. Abbott said it would appeal.</li>
+    <li><strong>Missouri, July 2026.</strong> A St. Louis jury sided with Mead Johnson.</li>
+  </ul>
+
+  <h3>Federal test cases</h3>
+
+  <p>
+    Judge Pallmeyer picked four cases to go first. Abbott won the first three before trial, because the judge found the families did not have enough proof to reach a jury. In July 2026, an appeals court upheld one of those rulings. It said the mother could not show that a stronger warning would have changed what the doctors did.
+  </p>
+
+  <p>
+    The fourth case went to trial against Mead Johnson in August 2026. On August 31, the jury sided with the company. It was the first federal jury to decide an NEC formula case.
+  </p>
+
+  <p>
+    A loss in one case does not end the others. Each family&rsquo;s case turns on its own medical records, and on what that hospital and its doctors knew at the time.
+  </p>
+
+<!-- LI-SHARE:BEGIN -->
+<style id="li-share-css">
+.li-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:28px 0;padding:14px 18px;background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--sans);text-align:left}
+.li-share[hidden]{display:none}
+.content-box .li-share{margin:20px 0 4px}
+.li-share .li-share-text{margin:0;font-family:var(--sans);font-size:15px;line-height:1.4;font-weight:600;color:var(--ink-strong)}
+.li-share .li-share-btn{min-height:44px;padding:10px 20px;border:1px solid var(--link);border-radius:999px;background:var(--bg);color:var(--link);font-family:var(--sans);font-size:14.5px;font-weight:600;line-height:1.3;cursor:pointer}
+.li-share .li-share-btn:hover{background:var(--link);color:var(--bg)}
+.li-share .li-share-btn:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-share .li-share-status{flex-basis:100%;margin:0;font-family:var(--sans);font-size:14px;line-height:1.5;color:var(--ink-strong);overflow-wrap:anywhere}
+.li-share .li-share-status:empty{display:none}
+@media (max-width:600px){.li-share{padding:14px 16px}.li-share .li-share-btn{width:100%}}
+</style>
+<div class="li-share" role="group" aria-label="Send them this page" data-page="nec-baby-formula-lawsuit" data-slot="necf_share" hidden>
+  <p class="li-share-text">Know someone who needs these updates?</p>
+  <button type="button" class="li-share-btn">Send them this page</button>
+  <p class="li-share-status" role="status" aria-live="polite"></p>
+</div>
+<script>
+(function(){
+  if (window.__liShare) return; window.__liShare = true;
+  var COPIED = 'Link copied. Paste it into a text or an email.';
+  function ga(p){ if (typeof window.gtag === 'function') window.gtag('event', 'share', p); }
+  function boot(){
+    var boxes = document.querySelectorAll('.li-share');
+    Array.prototype.forEach.call(boxes, function(box){
+      var btn = box.querySelector('.li-share-btn');
+      var st = box.querySelector('.li-share-status');
+      if (!btn || !st) return;
+      var page = box.getAttribute('data-page') || '';
+      var slot = box.getAttribute('data-slot') || 'share';
+      var hash = box.getAttribute('data-hash') || '';
+      var canon = document.querySelector('link[rel="canonical"]');
+      var base = ((canon && canon.href) || (location.origin + location.pathname)).split('#')[0].split('?')[0];
+      var url = base + '?utm_source=share&utm_medium=referral&utm_campaign=reader_share&utm_content=' +
+                encodeURIComponent(slot) + (hash ? '#' + hash : '');
+      var h1 = document.querySelector('h1');
+      var title = (h1 && h1.textContent.replace(/\s+/g, ' ').trim()) || document.title;
+      var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      function say(t){ st.textContent = t; }
+      function byHand(){ say('Copy this link: ' + url); }
+      function oldCopy(){
+        var ok = false, ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta); btn.focus();
+        return ok;
+      }
+      function copy(){
+        function done(){ say(COPIED); }
+        function fallback(){ if (oldCopy()) done(); else byHand(); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+        } else { fallback(); }
+      }
+      btn.addEventListener('click', function(){
+        var native = touch && typeof navigator.share === 'function';
+        ga({method: native ? 'native' : 'copy', content_type: 'page', item_id: page, slot: slot});
+        if (!native) { copy(); return; }
+        try {
+          navigator.share({title: title, url: url}).catch(function(err){
+            if (!err || err.name !== 'AbortError') copy();
+          });
+        } catch (e) { copy(); }
+      });
+      box.hidden = false;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-SHARE:END -->
+
+<!-- LI-ASK:BEGIN -->
+<style id="li-ask-css">
+.li-ask{margin:40px 0;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);font-family:var(--sans);text-align:left}
+.li-ask>details>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:18px 24px;cursor:pointer;list-style:none}
+.li-ask>details>summary::-webkit-details-marker{display:none}
+.li-ask>details>summary::after{content:"";width:9px;height:9px;flex-shrink:0;border-right:2px solid var(--link);border-bottom:2px solid var(--link);transform:translateY(-3px) rotate(45deg);transition:transform .2s var(--ease)}
+.li-ask>details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.li-ask>details>summary:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-ask .li-ask-title{display:block;font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.3;letter-spacing:-.01em;color:var(--ink-strong)}
+.li-ask .li-ask-open{display:block;margin-top:4px;font-size:14px;font-weight:600;color:var(--link)}
+.li-ask>details[open] .li-ask-open{display:none}
+.li-ask form{padding:0 24px 22px}
+.li-ask .li-ask-text{font-family:var(--serif);font-size:1.02rem;line-height:1.6;color:var(--ink);margin:0 0 14px}
+.li-ask label{display:block;font-size:14px;font-weight:600;color:var(--ink-strong);margin:12px 0 6px}
+.li-ask label span{font-weight:400;color:var(--ink-muted)}
+.li-ask .li-ask-hint{font-size:13px;line-height:1.5;color:var(--ink-muted);margin:-2px 0 6px}
+.li-ask textarea,.li-ask input[type=email]{display:block;width:100%;min-height:44px;padding:11px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+.li-ask textarea{min-height:96px;resize:vertical}
+.li-ask textarea:focus,.li-ask input[type=email]:focus{outline:none;border-color:var(--link)}
+.li-ask button{margin-top:14px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--link);color:var(--bg);font-family:var(--sans);font-size:14.5px;font-weight:600;cursor:pointer}
+.li-ask button:hover{background:var(--link-hover)}
+.li-ask button:disabled{opacity:.6;cursor:default}
+.li-ask .li-ask-status{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-strong)}
+.li-ask .li-ask-status:empty{display:none}
+.li-ask .li-ask-note{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted)}
+.li-ask form.is-done .li-ask-fields{display:none}
+.li-ask form.is-done .li-ask-status{font-family:var(--serif);font-size:1rem;margin:0 0 12px}
+.li-ask .li-ask-done p{font-family:var(--serif);font-size:1rem;line-height:1.6;color:var(--ink);margin:0 0 12px}
+.li-ask .li-ask-done .li-ask-note{font-family:var(--sans);font-size:12.5px;color:var(--ink-muted)}
+.li-ask .li-ask-done .btn{border-bottom:0}
+@media (max-width:600px){.li-ask>details>summary{padding:16px 18px}.li-ask form{padding:0 18px 20px}.li-ask button{width:100%}}
+@media (prefers-reduced-motion:reduce){.li-ask>details>summary::after{transition:none}}
+</style>
+<aside class="li-ask" id="ask-a-question" aria-label="Ask a question about this page">
+  <details>
+    <summary><span><span class="li-ask-title">Have a question this page does not answer?</span><span class="li-ask-open">Ask it here</span></span></summary>
+    <form class="li-ask-form" method="post" action="/api/question" data-page="nec-baby-formula-lawsuit">
+      <div class="li-ask-fields">
+        <p class="li-ask-text">We read every question. When we answer one, the answer goes on this page, where every reader can see it. Please leave out names, medical records and other private details.</p>
+        <input type="hidden" name="page" value="nec-baby-formula-lawsuit">
+        <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="li-ask-q">Your question</label>
+        <textarea id="li-ask-q" name="question" rows="3" minlength="10" maxlength="1500" required></textarea>
+        <label for="li-ask-email">Email <span>(optional)</span></label>
+        <p class="li-ask-hint" id="li-ask-email-hint">Leave your email if you want a note when this page answers your question.</p>
+        <input type="email" id="li-ask-email" name="email" autocomplete="email" aria-describedby="li-ask-email-hint">
+        <button type="submit">Send my question</button>
+        <p class="li-ask-note">Answers on this page are general information for every reader. A question about your own situation needs a lawyer to review the facts. <a href="/privacy-policy">Privacy policy</a></p>
+      </div>
+      <p class="li-ask-status" role="status" aria-live="polite"></p>
+      <div class="li-ask-done" hidden>
+        <p>Is your question about your own situation? A lawyer has to look at the facts before anyone can answer it. Filing deadlines keep running while a question waits for an answer.</p>
+        <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_ask_cta" rel="noopener">Request a free case review</a>
+        <p class="li-ask-note cta-note">Free and no obligation. Submitting a review request does not create an attorney-client relationship.</p>
+      </div>
+    </form>
+  </details>
+</aside>
+<script>
+(function(){
+  if (window.__liAsk) return; window.__liAsk = true;
+  function boot(){
+    var forms = document.querySelectorAll('form.li-ask-form');
+    Array.prototype.forEach.call(forms, function(f){
+      var st = f.querySelector('.li-ask-status');
+      var btn = f.querySelector('button[type="submit"]');
+      var done = f.querySelector('.li-ask-done');
+      var fold = f.closest ? f.closest('details') : null;
+      var page = f.getAttribute('data-page') || '';
+      var g = '', gAt = 0, asked = false, real = 0, started = false, opened = false;
+      function ga(name, extra){
+        if (typeof window.gtag !== 'function') return;
+        var p = {page: page}; for (var k in (extra || {})) p[k] = extra[k];
+        window.gtag('event', name, p);
+      }
+      if (fold) fold.addEventListener('toggle', function(){
+        if (fold.open && !opened) { opened = true; ga('question_open'); }
+      });
+      function ask(){
+        if (asked || !window.fetch) return;
+        asked = true;
+        fetch(f.getAttribute('action'), {headers: {'accept': 'application/json'}})
+          .then(function(r){ return r.json(); })
+          .then(function(j){ g = (j && j.g) || ''; gAt = Date.now(); })
+          .catch(function(){ gAt = -1; });
+      }
+      ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function(type){
+        f.addEventListener(type, function(e){
+          if (!e.isTrusted) return;
+          real++; ask();
+          if (!started) { started = true; ga('question_start'); }
+        }, true);
+      });
+      f.addEventListener('focusin', ask);
+      function plain(){ HTMLFormElement.prototype.submit.call(f); }
+      function show(){
+        var box = (f.closest && f.closest('.li-ask')) || f;
+        var r = box.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top >= 0 && r.bottom <= vh) return;
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { box.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}); }
+        catch (err) { box.scrollIntoView(); }
+      }
+      var MSG = {
+        email: 'That email address did not look right. Check it, or leave it empty.',
+        short: 'Add a little more to your question, then send it again.',
+        long: 'That question is too long to send. Cut it to 1,500 characters or fewer, then send it again.',
+        links: 'Take the web links out of your question, then send it again.'
+      };
+      f.addEventListener('submit', function(e){
+        if (!window.fetch || !window.JSON) return;
+        e.preventDefault();
+        var q = f.querySelector('textarea[name="question"]').value.trim();
+        var email = f.querySelector('input[name="email"]').value.trim();
+        if (q.length < 10) { st.textContent = MSG.short; return; }
+        btn.disabled = true; st.textContent = 'Sending';
+        ask();
+        var tries = 0;
+        function post(){
+          fetch(f.getAttribute('action'), {
+            method: 'POST',
+            headers: {'content-type': 'application/json', 'accept': 'application/json'},
+            body: JSON.stringify({question: q, email: email, page: page,
+                                  'bot-field': f.querySelector('input[name="bot-field"]').value,
+                                  g: g, ev: real, wd: navigator.webdriver === true})
+          }).then(function(r){
+            return r.json().then(function(j){ return {ok: r.ok, j: j}; }, function(){ return {ok: false, j: {}}; });
+          }).then(function(x){
+            if (x.ok) {
+              f.classList.add('is-done');
+              st.textContent = 'Your question reached us. When we answer it, the answer goes on this page.';
+              if (done) done.hidden = false;
+              show();
+              ga('question_sent', {with_email: email ? 'yes' : 'no'});
+            } else if (x.j.error === 'verify') {
+              plain();
+            } else {
+              btn.disabled = false;
+              st.textContent = MSG[x.j.error] || 'Your question did not go through. Try again in a minute.';
+            }
+          }).catch(function(){
+            btn.disabled = false;
+            st.textContent = 'Your question did not go through. Try again in a minute.';
+          });
+        }
+        (function go(){
+          if (!gAt && tries++ < 25) { setTimeout(go, 200); return; }
+          if (!g) { plain(); return; }
+          var wait = 2600 - (Date.now() - gAt);
+          if (wait > 0) { setTimeout(go, wait); return; }
+          post();
+        })();
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-ASK:END -->
+
+  <h2 id="recent-developments">What has happened recently</h2>
+
+  <ul class="lawsuit-list dev-list" data-mdl="3026">
+    <li id="dev-2026-12-07-supreme-court" data-kind="ruling"><time datetime="2026-12-07">December 7, 2026</time>, <strong>the U.S. Supreme Court turned down Mead Johnson&rsquo;s appeal over where families can sue.</strong> The company had tried to keep out-of-state families out of Illinois courts. <a href="#current-status">Where the cases stand</a>.</li>
+    <li id="dev-2026-12-01-panel-count" data-kind="count"><time datetime="2026-12-01">December 1, 2026</time>, <strong>the Panel&rsquo;s monthly report counted 855 pending federal NEC cases.</strong> The November 2 report had counted 847.</li>
+    <li id="dev-2026-11-25-illinois-review" data-kind="order"><time datetime="2026-11-25">November 25, 2026</time>, <strong>the Illinois Supreme Court agreed to review the $60 million Enfamil case.</strong> A lower court had thrown out the verdict in June. <a href="#verdicts">What juries and judges decided</a>.</li>
+    <li id="dev-2026-11-18-three-groups" data-kind="hearing"><time datetime="2026-11-18">November 18, 2026</time>, <strong>Judge Pallmeyer heard the companies&rsquo; request about three groups of cases.</strong> They want those families to show why their cases should go on. She did not rule that day.</li>
+    <li id="dev-2026-10-23-send-back" data-kind="filing"><time datetime="2026-10-23">October 23, 2026</time>, <strong>a large group of families asked the judge to send their cases back to other courts.</strong> <a href="#what-to-watch">Why it matters</a>.</li>
+    <li id="dev-2026-09-30-trial-off" data-kind="order"><time datetime="2026-09-30">September 30, 2026</time>, <strong>the judge took the next Abbott trial off the calendar.</strong> It had been set for October 15.</li>
+    <li id="dev-2026-08-31-first-federal-verdict" data-kind="verdict"><time datetime="2026-08-31">August 31, 2026</time>, <strong>a federal jury in Chicago sided with Mead Johnson.</strong> It was the first NEC formula case to reach a federal jury.</li>
+    <li id="dev-2026-08-20-abbott-settlement" data-kind="settlement"><time datetime="2026-08-20">August 20, 2026</time>, <strong>Abbott agreed to pay about $670 million to settle some of the claims.</strong> The deal covers one Missouri case and about 2,000 more babies. <a href="#settlement">What it covers</a>.</li>
+    <li id="dev-2026-08-11-missouri-retrial" data-kind="ruling"><time datetime="2026-08-11">August 11, 2026</time>, <strong>a Missouri appeals court agreed that one family should get a new trial.</strong> The first jury had sided with Abbott and Mead Johnson.</li>
+    <li id="dev-2026-07-24-appeals-court" data-kind="ruling"><time datetime="2026-07-24">July 24, 2026</time>, <strong>a federal appeals court upheld Abbott&rsquo;s win in one of the first test cases.</strong></li>
+    <li id="dev-2026-06-12-enfamil-verdict" data-kind="ruling"><time datetime="2026-06-12">June 12, 2026</time>, <strong>an Illinois appeals court threw out the $60 million Enfamil verdict.</strong> It ordered a new trial.</li>
+    <li id="dev-2026-04-10-chicago-verdict" data-kind="verdict"><time datetime="2026-04-10">April 10, 2026</time>, <strong>a Chicago jury finished its $70 million verdict against Abbott.</strong> Four families shared the case.</li>
+  </ul>
+
+  <!-- LI-SIGNUP:BEGIN -->
+<style id="li-signup-css">
+.li-signup{margin:40px 0;padding:24px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);font-family:var(--sans);text-align:left}
+.li-signup .li-signup-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link);margin:0 0 8px}
+.li-signup .li-signup-title{font-family:var(--display);font-weight:600;font-size:1.4rem;line-height:1.25;letter-spacing:-.01em;color:var(--ink-strong);margin:0 0 8px;padding:0;border:0}
+.li-signup .li-signup-text{font-family:var(--serif);font-size:1.02rem;line-height:1.6;color:var(--ink);margin:0 0 14px}
+.li-signup .li-signup-topic{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;line-height:1.3;color:var(--ink);cursor:pointer}
+.li-signup input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--link)}
+.li-signup details{margin:0 0 8px}
+.li-signup summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:14px;font-weight:500;color:var(--link)}
+.li-signup .li-signup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;margin:0 0 6px}
+.li-signup .li-signup-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.li-signup .li-signup-row input[type=email]{flex:1 1 240px;min-width:0;min-height:44px;padding:11px 16px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px}
+.li-signup .li-signup-row input[type=email]:focus{outline:none;border-color:var(--link)}
+.li-signup .li-signup-row button{flex:0 0 auto;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--link);color:var(--bg);font-family:var(--sans);font-size:14.5px;font-weight:600;cursor:pointer}
+.li-signup .li-signup-row button:hover{background:var(--link-hover)}
+.li-signup .li-signup-row button:disabled{opacity:.6;cursor:default}
+.li-signup .li-signup-status{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink-strong)}
+.li-signup .li-signup-status:empty{display:none}
+.li-signup .li-signup-note{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-muted)}
+.li-signup form.is-done .li-signup-fields{display:none}
+.li-signup form.is-done .li-signup-status{font-size:1rem;font-family:var(--serif);margin:0}
+@media (max-width:600px){.li-signup{padding:20px 18px}.li-signup .li-signup-grid{grid-template-columns:1fr}.li-signup .li-signup-row button{width:100%}}
+</style>
+<aside class="li-signup" aria-label="Weekly email updates for NEC Baby Formula">
+  <p class="li-signup-eyebrow">Weekly email</p>
+  <p class="li-signup-title">Follow NEC Baby Formula by email</p>
+  <p class="li-signup-text">Once a week, we email you the new developments we add to this page. You can add other cases or stop the emails at any time.</p>
+  <form class="li-signup-form" method="post" action="/api/subscribe" data-source="nec-baby-formula-lawsuit">
+    <div class="li-signup-fields">
+      <input type="hidden" name="source" value="nec-baby-formula-lawsuit">
+      <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="li-signup-topic"><input type="checkbox" name="topic" value="nec-baby-formula-lawsuit" checked> NEC Baby Formula</label>
+      <details>
+        <summary>Follow other cases too</summary>
+        <div class="li-signup-grid">
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="all"> Every case we track</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="afff-lawsuit-updates"> AFFF Firefighting Foam</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="character-ai-lawsuit"> AI Chatbots and Kids</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="apple-airtag-lawsuit"> Apple AirTag Stalking</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="baby-food-lawsuit-settlement"> Baby Food Heavy Metals</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="camp-lejeune-water-contamination-lawsuit"> Camp Lejeune Water</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="openai-lawsuits"> ChatGPT and OpenAI</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="depo-provera-lawsuit-updates"> Depo-Provera</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="hair-relaxer-lawsuit-updates"> Hair Relaxer</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="recent-developments-hernia-mesh-litigation"> Hernia Mesh</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="house-ncaa-settlement-update"> House v. NCAA Settlement</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="asbestos-lawsuit-updates"> Mesothelioma and Asbestos</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="ozempic-lawsuit-updates"> Ozempic and GLP-1 Drugs</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="paraquat-lawsuit-updates"> Paraquat</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="pfas-water-contamination-lawsuit-update"> PFAS Water Contamination</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="roblox-lawsuit"> Roblox</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="roundup-lawsuit-updates"> Roundup</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="social-media-addiction-lawsuit-update"> Social Media Addiction</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="spinal-cord-stimulator-lawsuit"> Spinal Cord Stimulators</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="suboxone-lawsuit-updates"> Suboxone Tooth Decay</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="talcum-powder-lawsuit-updates"> Talcum Powder</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="transvaginal-mesh-litigation-update"> Transvaginal Mesh</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="tylenol-lawsuit-updates"> Tylenol and Autism</label>
+        <label class="li-signup-topic"><input type="checkbox" name="topic" value="video-game-addiction-lawsuit-update"> Video Games and Roblox</label>
+        </div>
+      </details>
+      <div class="li-signup-row">
+        <label for="li-signup-email" class="sr-only">Email address</label>
+        <input type="email" id="li-signup-email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Send me updates</button>
+      </div>
+      <p class="li-signup-note">We email you a link to confirm first. Updates start only after you confirm. Each email has a link to change cases or unsubscribe. <a href="/privacy-policy">Privacy policy</a></p>
+    </div>
+    <p class="li-signup-status" role="status" aria-live="polite"></p>
+  </form>
+</aside>
+<script>
+(function(){
+  if (window.__liSignup) return; window.__liSignup = true;
+  function boot(){
+    var forms = document.querySelectorAll('form.li-signup-form');
+    Array.prototype.forEach.call(forms, function(f){
+      var all = f.querySelector('input[name="topic"][value="all"]');
+      var st = f.querySelector('.li-signup-status');
+      var btn = f.querySelector('button[type="submit"]');
+      var g = '', gAt = 0, asked = false, real = 0;
+      function ask(){
+        if (asked || !window.fetch) return;
+        asked = true;
+        fetch(f.getAttribute('action'), {headers: {'accept': 'application/json'}})
+          .then(function(r){ return r.json(); })
+          .then(function(j){ g = (j && j.g) || ''; gAt = Date.now(); })
+          .catch(function(){ gAt = -1; });
+      }
+      ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function(type){
+        f.addEventListener(type, function(e){ if (e.isTrusted) { real++; ask(); } }, true);
+      });
+      f.addEventListener('focusin', ask);
+      function plain(){ HTMLFormElement.prototype.submit.call(f); }
+      function show(){
+        var box = (f.closest && f.closest('.li-signup')) || f;
+        var r = box.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        if (r.top >= 0 && r.bottom <= vh) return;
+        var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { box.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'}); }
+        catch (err) { box.scrollIntoView(); }
+      }
+      f.addEventListener('change', function(e){
+        var t = e.target;
+        if (t.name !== 'topic' || !t.checked) return;
+        if (t === all) {
+          Array.prototype.forEach.call(f.querySelectorAll('input[name="topic"]'), function(c){ if (c !== all) c.checked = false; });
+        } else if (all) { all.checked = false; }
+      });
+      f.addEventListener('submit', function(e){
+        if (!window.fetch || !window.JSON) return;
+        e.preventDefault();
+        var topics = Array.prototype.map.call(f.querySelectorAll('input[name="topic"]:checked'), function(c){ return c.value; });
+        var email = f.querySelector('input[name="email"]').value.trim();
+        if (!topics.length) { st.textContent = 'Pick at least one case to follow.'; return; }
+        if (!email) { st.textContent = 'Enter your email address.'; return; }
+        btn.disabled = true; st.textContent = 'Sending';
+        ask();
+        var tries = 0;
+        function post(){
+          fetch(f.getAttribute('action'), {
+            method: 'POST',
+            headers: {'content-type': 'application/json', 'accept': 'application/json'},
+            body: JSON.stringify({email: email, topic: topics, source: f.getAttribute('data-source') || '',
+                                  'bot-field': f.querySelector('input[name="bot-field"]').value,
+                                  g: g, ev: real, wd: navigator.webdriver === true})
+          }).then(function(r){
+            return r.json().then(function(j){ return {ok: r.ok, j: j}; }, function(){ return {ok: false, j: {}}; });
+          }).then(function(x){
+            if (x.ok) {
+              f.classList.add('is-done');
+              st.textContent = 'Check your email for a message from Lawsuit Informer. Open it and press the button to confirm. Your updates start after you confirm. If you do not see it, look in your spam folder.';
+              show();
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'newsletter_signup', {topics: topics.join(','), source: f.getAttribute('data-source') || ''});
+              }
+            } else if (x.j.error === 'verify') {
+              plain();
+            } else {
+              btn.disabled = false;
+              st.textContent = x.j.error === 'email' ? 'That email address did not look right. Check it and try again.'
+                : x.j.error === 'topics' ? 'Pick at least one case to follow.'
+                : 'The signup did not go through. Try again in a minute.';
+            }
+          }).catch(function(){
+            btn.disabled = false;
+            st.textContent = 'The signup did not go through. Try again in a minute.';
+          });
+        }
+        (function go(){
+          if (!gAt && tries++ < 25) { setTimeout(go, 200); return; }
+          if (!g) { plain(); return; }
+          var wait = 2600 - (Date.now() - gAt);
+          if (wait > 0) { setTimeout(go, wait); return; }
+          post();
+        })();
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-SIGNUP:END -->
+
+  <h2 id="who-can-file">Who is still filing NEC baby formula lawsuits?</h2>
+
+  <p>
+    Families are still filing. The total number of federal cases ever filed went from 1,077 to 1,090 between the November and December reports.
+  </p>
+
+  <p>
+    The people filing are mostly parents of premature babies who were given cow&rsquo;s milk formula or fortifier and then had NEC. Some lost their child. Others are raising a child who had surgery or still has health problems. A child who is now grown may be able to act on their own.
+  </p>
+
+  <p>
+    Whether your family has a claim depends on the facts. How early your baby was born matters. So do the products used, the diagnosis, the hospital&rsquo;s records and your state&rsquo;s deadline. A free case review is how you have someone look at your situation.
+  </p>
+
+  <h2 id="deadline">Is there a deadline to file?</h2>
+
+  <p>
+    Yes. Every state sets its own time limit, and some are short. More than one deadline can apply to the same family. A claim for a child, a parent&rsquo;s own claim and a claim after a death can each follow a different clock.
+  </p>
+
+  <p>
+    Many states pause the clock on a child&rsquo;s own claim until the child grows up. That pause does not last forever, and it may not cover a parent&rsquo;s claim. Our guide to <a href="statute-of-limitations-basics">how filing deadlines work</a> explains the basics. A lawyer can tell you which dates apply to you.
+  </p>
+
+  <div class="inline-cta">
+    <p>
+      <strong>Was your baby treated for NEC without surgery?</strong>
+      You can still ask for a free case review. It can look at your dates and your state&rsquo;s time limit.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_inline_deadline&amp;situation=NEC%20Treated%20Without%20Surgery" rel="noopener">
+      Ask About My Deadline
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="records">Records That Help</h2>
+
+  <p>
+    You do not need records to ask a question. If you decide to look for them, start with the hospital&rsquo;s medical records office. Someone you trust can make the call for you.
+  </p>
+
+  <ul class="lawsuit-list">
+    <li>NICU feeding orders and daily feeding charts, which name the product</li>
+    <li>The discharge summary</li>
+    <li>The notes on the NEC diagnosis and any surgery</li>
+    <li>Records of care your child has needed since then</li>
+  </ul>
+
+  <p>
+    For more on what each record shows, see <a href="what-evidence-helps-a-lawsuit">What Evidence Helps a Lawsuit?</a>
+  </p>
+
+  <h2 id="what-to-watch">What to Watch Next</h2>
+
+  <p>
+    The ruling to watch is on the request to send cases back. It would decide whether many federal cases go on in Chicago or move to other courts. The judge also has to decide the companies&rsquo; request about the three groups of cases.
+  </p>
+
+  <p>
+    The Illinois Supreme Court will decide whether the $60 million verdict stays thrown out. Its answer could shape other Illinois cases about who the companies had to warn. We will add each ruling here once we have read it.
+  </p>
+
+  <h2 id="common-questions">Frequently Asked Questions About NEC Baby Formula Lawsuits</h2>
+
+  <div class="faq-section">
+
+    <div class="faq-item">
+      <h3>Is there an NEC baby formula class action?</h3>
+      <p>
+        No. These are individual lawsuits. The federal cases are grouped before one judge in Chicago so the shared work happens once. Each family keeps its own case.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is there a settlement for NEC baby formula cases?</h3>
+      <p>
+        Part of the litigation has settled. In August 2026, Abbott agreed to pay about $670 million to resolve one Missouri case and claims for about 2,000 more babies. We have found no settlement from Mead Johnson and no claim form that is open to every family.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How much could an NEC baby formula case pay?</h3>
+      <p>
+        No one can say ahead of time. Abbott has not said how its $670 million will be divided. Jury results have run from $495 million to nothing, and some large verdicts were later overturned or settled. What a case is worth depends on its own facts.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Which formulas are in the NEC lawsuits?</h3>
+      <p>
+        The lawsuits name cow&rsquo;s milk products made for premature babies under the Similac and Enfamil brands. They include hospital formulas and the fortifiers mixed into breast milk. Regular formula sold in stores for full-term babies is not what these cases are about.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>My baby had breast milk. Could a fortifier matter?</h3>
+      <p>
+        It might. Hospitals often mix a fortifier into breast milk, and many are made from cow&rsquo;s milk. The companies have asked the judge to look harder at cases that involve only fortifier. The feeding records show what your baby was given.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is this the same as the 2022 Similac recall?</h3>
+      <p>
+        No. The 2022 recall was about bacteria at one Abbott plant. The NEC cases are about cow&rsquo;s milk products given to premature babies and what the companies told hospitals and parents about the risk.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do I need my baby&rsquo;s medical records first?</h3>
+      <p>
+        No. A review can start without them, and a law firm that takes the request can ask the hospital. If you want your own copy, the hospital&rsquo;s medical records office can tell you how to get it.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="cta-box">
+
+    <h2>Ask About an NEC Baby Formula Case</h2>
+
+    <p>
+      Not sure if it was NEC, or what your baby was fed? You can still ask. The case review on Lawsuit Center is free.
+    </p>
+
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_cta_box&amp;situation=Not%20Sure" rel="noopener">
+        Get a Free Case Review
+      </a>
+      <a class="btn btn-secondary" href="https://lawsuit.center/how-case-review-works?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necf_cta_how" rel="noopener">
+        See How a Case Review Works
+      </a>
+    </div>
+
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+
+  </div>
+
+  <h2 id="sources">Sources</h2>
+
+  <ul class="lawsuit-list">
+    <li><a href="https://www.jpml.uscourts.gov/sites/jpml/files/MDL-3026-Initial-Transfer-Order-3-22.pdf" target="_blank" rel="noopener">Judicial Panel on Multidistrict Litigation, order creating MDL 3026 (April 8, 2022) (PDF)</a> &mdash; the judge, the court and what the first cases said.</li>
+    <li><a href="https://www.jpml.uscourts.gov/sites/jpml/files/Pending_MDL_Dockets_By_Actions_Pending-December-1-2026.pdf" target="_blank" rel="noopener">Judicial Panel, pending cases by MDL, December 1, 2026 (PDF)</a> and <a href="https://www.jpml.uscourts.gov/sites/jpml/files/Pending_MDL_Dockets_By_Actions_Pending-November-2-2026.pdf" target="_blank" rel="noopener">November 2, 2026 (PDF)</a> &mdash; the case counts.</li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0000001800/000110465926099247/tm2623675d1_8k.htm" target="_blank" rel="noopener">Abbott, Form 8-K (August 20, 2026)</a> &mdash; the settlement, the Missouri verdict and appeal, and Abbott&rsquo;s count of the cases.</li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/0000001800/000162828026070154/abt-20260930.htm" target="_blank" rel="noopener">Abbott, Form 10-Q for the quarter ending September 30, 2026</a> &mdash; no added reserves for the cases that remain, and the first three federal test cases.</li>
+    <li><a href="https://www.insurancejournal.com/news/national/2026/08/21/882383.htm" target="_blank" rel="noopener">Reuters, in Insurance Journal (August 21, 2026)</a> &mdash; who agreed to the settlement and where the state cases are.</li>
+    <li><a href="https://lawsuitintelligencer.com/nec-mdl-first-federal-jury" target="_blank" rel="noopener">Lawsuit Intelligencer, on the federal docket (updated November 4, 2026)</a> &mdash; the October 23 request, the July 24 appeals ruling and the federal trial.</li>
+    <li><a href="https://mdlupdate.com/mdl/3026-abbott-laboratories-et-al-preterm-infant-nutrition/" target="_blank" rel="noopener">MDL Update, NEC infant formula cases (December 1, 2026)</a> &mdash; the October 2 request, the November 18 hearing and the canceled trial date.</li>
+    <li><a href="https://www.supremecourt.gov/docket/docketfiles/html/public/26-29.html" target="_blank" rel="noopener">U.S. Supreme Court docket, <em>Mead Johnson v. Greear</em>, No. 26-29</a> &mdash; the December 7, 2026 denial.</li>
+    <li><a href="https://www.illinoiscourts.gov/courts/supreme-court/leave-to-appeal/" target="_blank" rel="noopener">Illinois Supreme Court, leave to appeal list for November 25, 2026</a> &mdash; review allowed in <em>Watson v. Mead Johnson</em>, No. 133334.</li>
+    <li><a href="https://www.isba.org/cases/illinois/appellate/2026/06/12/watsonvmeadjohnsoncompanyllc" target="_blank" rel="noopener">Illinois State Bar Association, summary of <em>Watson v. Mead Johnson</em>, 2026 IL App (5th) 240936 (June 12, 2026)</a> &mdash; why the $60 million verdict was thrown out.</li>
+    <li><a href="https://www.insurancejournal.com/news/national/2026/04/13/865692.htm" target="_blank" rel="noopener">Reuters, in Insurance Journal (April 13, 2026)</a> &mdash; the $70 million Chicago verdict.</li>
+    <li><a href="https://mdlupdate.com/mdl/3026-abbott-laboratories-et-al-preterm-infant-nutrition/verdicts-and-appeals/" target="_blank" rel="noopener">MDL Update, NEC verdicts and appeals (December 1, 2026)</a> &mdash; the Missouri trials and the August 11 ruling that allows a new trial.</li>
+    <li><a href="https://finanznachrichten.de/nachrichten-2026-08/69455860-mead-johnson-welcomes-defense-verdict-in-inman-case-004.htm" target="_blank" rel="noopener">Mead Johnson statement (August 31, 2026)</a> &mdash; the federal verdict and the company&rsquo;s position.</li>
+    <li><a href="https://www.hpnonline.com/regulatory/news/55233318/statement-on-premature-infants-and-necrotizing-enterocolitis" target="_blank" rel="noopener">FDA, CDC and NIH joint statement, as printed by Healthcare Purchasing News (October 2024)</a> &mdash; what NEC is, and what the agencies said about breast milk and formula.</li>
+    <li><a href="https://www.everycrsreport.com/reports/IN12591.html" target="_blank" rel="noopener">Congressional Research Service, preterm formula and NEC lawsuits (August 4, 2025)</a> &mdash; what is known about the cause of NEC.</li>
+  </ul>
+
+  <h2>Related Lawsuit Topics</h2>
+
+  <div class="topic-grid">
+    <a class="topic-card" href="nec-formula-products-and-brand-names">
+      <h3>NEC Formula Products and Brand Names</h3>
+      <p>See which Similac and Enfamil hospital products the lawsuits name, and where to find them in the records.</p>
+    </a>
+
+    <a class="topic-card" href="heavy-metals-baby-food-lawsuit">
+      <h3>Heavy Metals in Baby Food</h3>
+      <p>Read about the separate cases over lead and arsenic in store-bought baby food.</p>
+    </a>
+
+    <a class="topic-card" href="statute-of-limitations-basics">
+      <h3>Filing Deadlines</h3>
+      <p>Learn when the clock starts on an injury claim and why the date matters.</p>
+    </a>
+
+    <a class="topic-card" href="mdl-basics">
+      <h3>MDL Basics</h3>
+      <p>See what it means when one judge handles many people&rsquo;s cases at once.</p>
+    </a>
+
+    <a class="topic-card" href="what-evidence-helps-a-lawsuit">
+      <h3>What Evidence Helps a Lawsuit?</h3>
+      <p>See which records and documents can support an injury or product claim.</p>
+    </a>
+
+    <a class="topic-card" href="current-mass-tort-cases">
+      <h3>Every Case We Track</h3>
+      <p>Follow the latest court dates and rulings across the mass tort cases we cover.</p>
+    </a>
+  </div>
+
+
+  <section class="article-meta">
+    <div class="author-box">
+
+      <div class="author-photo">
+        <img src="david-meldofsky.webp" alt="David Meldofsky" loading="lazy">
+      </div>
+
+      <div class="author-details">
+        <h3>About the Author</h3>
+
+        <p>
+          <strong><a href="david-meldofsky">David Meldofsky</a></strong> is a California-licensed attorney and the founder of Lawsuit Informer. The site helps people understand lawsuits, consumer safety issues, and legal rights related to defective products and toxic exposures.
+        </p>
+
+        <p>
+          Learn more about our
+          <a href="editorial-policy">Editorial Policy</a>
+          or
+          <a href="contact">Contact us</a>.
+        </p>
+
+        <p>
+          <strong>Last Updated:</strong> <time datetime="2026-12-22">December 22, 2026</time>
+        </p>
+
+        <p>
+          Educational information only. Not legal advice. No attorney-client relationship is formed.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content footer-content--split">
+      <div class="footer-brand">
+        <h3>Lawsuit Informer</h3>
+        <p>Lawsuit Informer is a legal education site edited by David Meldofsky, a California attorney. It explains lawsuits, consumer safety issues, toxic exposure and legal rights in plain language.</p>
+        <p class="footer-contact">Questions about the site or its educational content?<br><a href="mailto:hello@lawsuitinformer.com">hello@lawsuitinformer.com</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="start-here">Start Here</a></li>
+          <li><a href="how-lawsuits-work">How Lawsuits Work</a></li>
+          <li><a href="legal-guides">Legal Guides</a></li>
+          <li><a href="browse-lawsuits">Browse Lawsuits</a></li>
+          <li><a href="illnesses-linked-to-lawsuits">Illnesses</a></li>
+          <li><a href="symptoms-linked-to-lawsuits">Symptoms</a></li>
+          <li><a href="news-and-analysis">News &amp; Analysis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul class="footer-links">
+          <li><a href="about">About</a></li>
+          <li><a href="dr-thomas-hatzilabrou">Medical Reviewer</a></li>
+          <li><a href="professor-perspective">Professor Perspective</a></li>
+          <li><a href="editorial-policy">Editorial Policy</a></li>
+          <li><a href="contributor-guidelines">Write for Us</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--network">
+        <h3>Network</h3>
+        <ul class="footer-links">
+          <li><a href="https://lawsuit.center" target="_blank" rel="noopener">Lawsuit Center</a><span class="footer-label">Case review and referral</span></li>
+          <li><a href="https://lawsuitintelligencer.com" target="_blank" rel="noopener">Lawsuit Intelligencer</a><span class="footer-label">Industry analysis</span></li>
+          <li><a href="https://davidmeldofsky.com" target="_blank" rel="noopener">David Meldofsky</a><span class="footer-label">Editor &amp; founder</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <h3>Follow Lawsuit Informer</h3>
+        <div class="social-links">
+          <a href="https://linkedin.com/company/lawsuitinformer" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <p>Attorney-led legal education. Information provided for educational purposes only and not legal advice. No attorney-client relationship is formed.</p>
+      <p class="footer-attorney">Attorney advertising. Responsible attorney: David Meldofsky, 6210 Wilshire Blvd. Ste 200, Los Angeles, CA 90048.</p>
+      <p class="footer-legal">&copy; 2026 Lawsuit Informer. All rights reserved. <a href="privacy-policy">Privacy Policy</a> <a href="disclaimer">Legal Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.getElementById("site-menu");
+
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+      const isOpen = menu.classList.toggle("open");
+      toggle.classList.toggle("active", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+  });
+</script>
+
+<!-- LI-DARK-JS:BEGIN -->
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+  if (!btns.length) return;
+
+  var root = document.documentElement;
+  var LIGHT_BAR = '#fbf6e8';   /* existing theme-color meta value */
+  var DARK_BAR  = '#161411';   /* keep in sync with dark --bg */
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function paint(t) {
+    root.setAttribute('data-theme', t);
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(t === 'dark'));
+      btns[i].setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? DARK_BAR : LIGHT_BAR);
+  }
+
+  function onToggle() {
+    root.classList.add('theme-anim');
+    var next = current() === 'dark' ? 'light' : 'dark';
+    paint(next);
+    try { localStorage.setItem('li-theme', next); } catch (e) {}
+    decorate();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].hidden = false;
+    btns[i].addEventListener('click', onToggle);
+  }
+  paint(current());
+
+  /* Carry the live theme onto lawsuit.center links (decorate + just-in-time) */
+  var PARTNER = /(^|\.)lawsuit\.center$/i;
+  function stamp(a) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (!PARTNER.test(u.hostname)) return;
+      u.searchParams.set('theme', current());
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  function decorate() {
+    var links = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < links.length; i++) stamp(links[i]);
+  }
+  function freshen(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (a) stamp(a);
+  }
+  document.addEventListener('click', freshen, true);
+  document.addEventListener('auxclick', freshen, true);
+  decorate();
+
+  /* Outbound CTA click -> GA4. cta_click listener v5. The form lives on
+     lawsuit.center, so this is the only conversion signal Informer can record
+     on its own side. cta_href is the destination path with no query string,
+     so BigQuery can tell an intake form from a case guide or a PDF. A plain
+     same-tab click is held until GA4 confirms the send or 300 ms pass, so the
+     event is not lost to the navigation. v5 also copies the slot name into a
+     plain slot= parameter on every tagged Center link, because link-cleaning
+     browser tools remove utm_* before the Center page loads. Center reads
+     slot when utm_content is missing. It runs with or without gtag. */
+  function slotStamp(a) {
+    try {
+      if (a.closest && a.closest('footer, nav, header')) return;
+      var u = new URL(a.href, location.href);
+      var c = u.searchParams.get('utm_content');
+      if (!c || u.searchParams.get('slot') === c) return;
+      u.searchParams.set('slot', c);
+      a.href = u.toString();
+    } catch (err) {}
+  }
+  (function () {
+    var all = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < all.length; i++) slotStamp(all[i]);
+  })();
+  function ctaClick(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (!a) return;
+    slotStamp(a);
+    if (typeof window.gtag !== 'function') return;
+    /* Chrome is not a CTA. The sitewide footer link to lawsuit.center appears on
+       every page untagged, so counting it would bury every real referral under
+       one enormous 'unknown' slot. */
+    if (a.closest && a.closest('footer, nav, header')) return;
+    var slot = 'unknown';
+    var href = 'unknown';
+    try {
+      var u = new URL(a.href, location.href);
+      slot = u.searchParams.get('utm_content') || 'unknown';
+      href = (u.pathname || '/').slice(0, 100);
+    } catch (err) {}
+    var params = {
+      cta_slot: slot,
+      cta_page: location.pathname,
+      cta_label: (a.textContent || '').trim().slice(0, 60),
+      cta_href: href,
+      transport_type: 'beacon'
+    };
+    /* Only a plain left click that will navigate this tab needs holding. */
+    var hold = e.type === 'click' && e.button === 0 && !e.defaultPrevented &&
+      !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+      (a.target || '_self') === '_self' && !a.hasAttribute('download');
+    if (!hold) { window.gtag('event', 'cta_click', params); return; }
+    e.preventDefault();
+    var done = false;
+    var go = function () { if (done) return; done = true; location.href = a.href; };
+    params.event_callback = go;
+    params.event_timeout = 300;
+    window.gtag('event', 'cta_click', params);
+    setTimeout(go, 300);
+  }
+  document.addEventListener('click', ctaClick, true);
+  document.addEventListener('auxclick', ctaClick, true);
+
+  /* Time-of-day theme: with no saved choice, switch at 7 pm and 7 am on the
+     visitor's clock while the page is open, and recheck when the tab comes
+     back. Keep DARK_FROM / DARK_UNTIL in step with LI-DARK-INIT. */
+  var DARK_FROM = 19, DARK_UNTIL = 7, clockTimer = null;
+  function saved() {
+    var s = null;
+    try { s = localStorage.getItem('li-theme'); } catch (err) {}
+    return (s === 'dark' || s === 'light') ? s : null;
+  }
+  function byClock() {
+    var h = new Date().getHours();
+    return (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  function followClock() {
+    clearTimeout(clockTimer);
+    if (saved()) return;
+    if (current() !== byClock()) paint(byClock());
+    var now = new Date(), next = new Date(now);
+    next.setHours(byClock() === 'dark' ? DARK_UNTIL : DARK_FROM, 0, 5, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    clockTimer = setTimeout(followClock, Math.min(next - now, 3600000));
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) followClock();
+  });
+  followClock();
+})();
+</script>
+<!-- LI-DARK-JS:END -->
+<!-- LI-TIDY:BEGIN -->
+<script>
+/* Update page tidy (add_update_tidy.py). Folds the dated list after its 8 newest entries and
+   the Sources list after its first 3, and gives each dated entry a kind-and-date header.
+   Nothing is removed from the page: with scripts off everything shows, and a link to a
+   folded item opens its fold first. */
+(function () {
+  if (window.__liTidy) return; window.__liTidy = true;
+  var KIND = {order: 'Order', ruling: 'Ruling', filing: 'Filing', count: 'Case count',
+    settlement: 'Settlement', hearing: 'Hearing', verdict: 'Verdict', trial: 'Trial',
+    deadline: 'Court deadline', congress: 'Congress'};
+  var KEY = {ruling: 1, verdict: 1, settlement: 1, trial: 1};
+  var folds = [];
+  function target(id) {
+    if (!id) return null;
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return document.getElementById(id);
+  }
+  function heads(list) {
+    var items = list.children;
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i], t = li.firstElementChild;
+      if (!t || t.tagName !== 'TIME') continue;
+      var sep = t.nextSibling;
+      if (!sep || sep.nodeType !== 3 || !/^\s*,\s*$/.test(sep.nodeValue)) continue;
+      var lead = sep.nextSibling;
+      if (!lead || lead.nodeType !== 1 || lead.tagName !== 'STRONG') continue;
+      var head = document.createElement('span');
+      head.className = 'dev-head';
+      var k = li.getAttribute('data-kind');
+      if (KIND[k]) {
+        var kind = document.createElement('span');
+        kind.className = 'dev-kind';
+        kind.textContent = KIND[k];
+        head.appendChild(kind);
+        head.appendChild(document.createTextNode(' '));
+      }
+      if (KEY[k]) li.className = (li.className ? li.className + ' ' : '') + 'dev-key';
+      li.insertBefore(head, t);
+      head.appendChild(t);
+      li.removeChild(sep);
+      var walk = document.createTreeWalker(lead, NodeFilter.SHOW_TEXT, null), n = walk.nextNode();
+      while (n && !/\S/.test(n.nodeValue)) n = walk.nextNode();
+      if (n) n.nodeValue = n.nodeValue.replace(/^(\s*)([a-z])(?![A-Z])/, function (m, a, b) { return a + b.toUpperCase(); });
+    }
+    list.className += ' is-tidy';
+  }
+  function fold(list, show, label) {
+    var items = list.children;
+    if (items.length <= show + 1) return;
+    var hidden = [];
+    for (var i = show; i < items.length; i++) hidden.push(items[i]);
+    function holds(el) {
+      if (!el) return false;
+      for (var j = 0; j < hidden.length; j++) { if (hidden[j] === el || hidden[j].contains(el)) return true; }
+      return false;
+    }
+    var f = {holds: holds, open: null};
+    folds.push(f);
+    if (holds(target(location.hash.slice(1)))) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'li-more';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = label(hidden.length);
+    for (var h = 0; h < hidden.length; h++) hidden[h].className = (hidden[h].className ? hidden[h].className + ' ' : '') + 'li-folded';
+    f.open = function () {
+      for (var o = 0; o < hidden.length; o++) hidden[o].className = hidden[o].className.replace(/(^|\s)li-folded(?=\s|$)/, '').replace(/^\s+|\s+$/g, '');
+      if (btn.parentNode) btn.parentNode.removeChild(btn);
+      f.open = null;
+    };
+    list.parentNode.insertBefore(btn, list.nextSibling);
+    btn.addEventListener('click', function () {
+      f.open();
+      hidden[0].setAttribute('tabindex', '-1');
+      hidden[0].focus();
+    });
+  }
+  function openFor(el) {
+    var opened = false;
+    for (var i = 0; i < folds.length; i++) { if (folds[i].open && folds[i].holds(el)) { folds[i].open(); opened = true; } }
+    return opened;
+  }
+  var dev = document.querySelector('main ul.dev-list');
+  if (dev) {
+    heads(dev);
+    fold(dev, 8, function (n) { return 'See ' + n + ' earlier development' + (n === 1 ? '' : 's'); });
+  }
+  var hs = document.querySelectorAll('main h2'), src = null;
+  for (var i = 0; i < hs.length; i++) {
+    if (hs[i].id === 'sources' || /^\s*sources\b/i.test(hs[i].textContent)) { src = hs[i]; break; }
+  }
+  for (var el = src && src.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+    if (el.tagName === 'UL' || el.tagName === 'OL') {
+      fold(el, 3, function (n) { return 'See ' + n + ' more source' + (n === 1 ? '' : 's'); });
+      break;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) openFor(target(a.getAttribute('href').slice(1)));
+  }, true);
+  window.addEventListener('hashchange', function () {
+    var el = target(location.hash.slice(1));
+    if (openFor(el) && el.scrollIntoView) el.scrollIntoView();
+  });
+})();
+</script>
+<!-- LI-TIDY:END -->
+<!-- LI-ENTRY-LINK:BEGIN -->
+<style id="li-entry-link-css">
+.dev-list>li:target{outline:2px solid var(--link);outline-offset:6px;border-radius:4px}
+.li-entry-link{margin-left:6px;padding:1px 10px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--link);font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;cursor:pointer;opacity:0}
+.dev-list>li:hover>.li-entry-link,.li-entry-link:focus-visible,.li-entry-link.is-done{opacity:1}
+.li-entry-link:hover{background:var(--link);color:var(--bg)}
+.li-entry-link:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+.li-entry-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media print{.li-entry-link{display:none}}
+</style>
+<script>
+(function(){
+  if (window.__liEntryLink) return; window.__liEntryLink = true;
+  var LABEL = 'Copy link', DONE = 'Link copied', BAR = 'Link is in the address bar';
+  function base(){
+    var canon = document.querySelector('link[rel="canonical"]');
+    return ((canon && canon.href) || (location.origin + location.pathname)).split('#')[0].split('?')[0];
+  }
+  function reveal(){
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    if (id.indexOf('dev-') !== 0) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var opened = false;
+    for (var p = el.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      if (p.tagName === 'DETAILS' && !p.open) { p.open = true; opened = true; }
+    }
+    if (opened && el.scrollIntoView) el.scrollIntoView();
+  }
+  function boot(){
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    if (!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+    var items = document.querySelectorAll('.dev-list > li[id^="dev-"]');
+    if (!items.length) return;
+    var page = base().replace(/\/+$/, '').split('/').pop() || 'home';
+    var live = document.createElement('p');
+    live.className = 'li-entry-status';
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    document.body.appendChild(live);
+    Array.prototype.forEach.call(items, function(li){
+      if (li.querySelector('.li-entry-link')) return;
+      var time = li.querySelector('time');
+      var when = time ? time.textContent.replace(/\s+/g, ' ').trim() : '';
+      var btn = document.createElement('button');
+      var timer = null;
+      btn.type = 'button';
+      btn.className = 'li-entry-link';
+      btn.textContent = LABEL;
+      btn.setAttribute('aria-label', when ? 'Copy link to the ' + when + ' entry' : 'Copy link to this entry');
+      function say(text){
+        btn.textContent = text;
+        btn.classList.add('is-done');
+        live.textContent = text + '.';
+        clearTimeout(timer);
+        timer = setTimeout(function(){
+          btn.textContent = LABEL; btn.classList.remove('is-done'); live.textContent = '';
+        }, 2500);
+      }
+      function oldCopy(url){
+        var ok = false, ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', ''); ta.setAttribute('aria-hidden', 'true');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta); btn.focus();
+        return ok;
+      }
+      btn.addEventListener('click', function(){
+        var url = base() + '#' + li.id;
+        function done(){ say(DONE); }
+        function inBar(){ location.hash = li.id; say(BAR); }
+        function fallback(){ if (oldCopy(url)) done(); else inBar(); }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'entry_link', {item_id: page, entry_id: li.id, entry_kind: li.getAttribute('data-kind') || ''});
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { navigator.clipboard.writeText(url).then(done, fallback); } catch (e) { fallback(); }
+        } else { fallback(); }
+      });
+      li.appendChild(document.createTextNode(' '));
+      li.appendChild(btn);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<!-- LI-ENTRY-LINK:END -->
+<!-- LI-READ:BEGIN -->
+<script>
+/* Read depth (add_read_depth.py). read-depth v1. Tells GA4 how far down the article a
+   reader got (read_depth, section_reached), what they opened (fold_open), and which
+   same-site links they used (jump_click, page_link). Nothing on the page changes and no
+   click is held. Events wait for gtag in a short queue and are dropped if it never loads. */
+(function () {
+  if (window.__liRead) return; window.__liRead = true;
+  var main = document.querySelector('main');
+  if (!main) return;
+
+  var queue = [], timer = null, tries = 0;
+  function flush() {
+    timer = null;
+    if (typeof window.gtag !== 'function') {
+      if (queue.length && tries++ < 40) timer = setTimeout(flush, 500);
+      return;
+    }
+    while (queue.length) { var ev = queue.shift(); window.gtag('event', ev[0], ev[1]); }
+  }
+  function send(name, p) {
+    if (queue.length >= 40) return;
+    p.transport_type = 'beacon';
+    queue.push([name, p]);
+    if (!timer) flush();
+  }
+
+  /* Seconds the page has been in front of the reader. */
+  var shown = 0, since = document.hidden ? 0 : Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (since) shown += Date.now() - since; since = 0; }
+    else if (!since) since = Date.now();
+  });
+  function secs() { return Math.round((shown + (since ? Date.now() - since : 0)) / 1000); }
+
+  var jumped = location.hash.length > 1 ? 1 : 0;
+  window.addEventListener('hashchange', function () { jumped = 1; });
+
+  /* How far the bottom of the screen has got through <main>. */
+  var MARKS = [25, 50, 75, 90], hit = {}, left = MARKS.length, waiting = false;
+  function depth() {
+    waiting = false;
+    if (!left || document.hidden) return;
+    var r = main.getBoundingClientRect();
+    if (!(r.height > 0)) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var pct = (vh - r.top) / r.height * 100;
+    for (var i = 0; i < MARKS.length; i++) {
+      if (pct >= MARKS[i] && !hit[MARKS[i]]) {
+        hit[MARKS[i]] = 1; left--;
+        send('read_depth', {depth: MARKS[i], secs: secs(), jumped: jumped});
+      }
+    }
+  }
+  function onScroll() { if (waiting) return; waiting = true; setTimeout(depth, 200); }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  setTimeout(depth, 3000);
+
+  /* Each h2 with an id, the first time it is on screen. */
+  var heads = Array.prototype.slice.call(main.querySelectorAll('h2[id]'), 0, 24);
+  if (heads.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en.isIntersecting) continue;
+        io.unobserve(en.target);
+        send('section_reached', {section: en.target.id.slice(0, 60),
+          section_n: heads.indexOf(en.target) + 1, section_of: heads.length,
+          secs: secs(), jumped: jumped});
+      }
+    });
+    for (var h = 0; h < heads.length; h++) io.observe(heads[h]);
+  }
+
+  function text(el) { return (el.textContent || '').replace(/\s+/g, ' ').replace(/^ | $/g, '').slice(0, 60); }
+  function sectionOf(el) {
+    var id = '';
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].compareDocumentPosition(el) & 4) id = heads[i].id; else break;
+    }
+    return id.slice(0, 60);
+  }
+  function areaOf(el) {
+    if (el.closest('.li-rail')) return 'rail';
+    if (el.closest('.on-this-page, .toc-list')) return 'toc';
+    var d = el.closest('details.page-disclosure');
+    return d ? (d.getAttribute('data-fold') || 'fold') : 'body';
+  }
+  function pathOf(p) { return p.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+
+  /* Capture phase, so the fold's state is read before the click changes it. */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !main.contains(t)) return;
+    var sum = t.closest('summary');
+    if (sum && sum.parentNode && sum.parentNode.tagName === 'DETAILS') {
+      /* The Ask a question box sends its own question_open. */
+      var box = sum.parentNode;
+      if (!box.open && !box.closest('.li-ask')) {
+        var kind = box.getAttribute('data-fold') || (box.className || '').split(' ')[0] ||
+          (box.closest('.li-signup') ? 'signup' : 'details');
+        send('fold_open', {fold: kind.slice(0, 40), fold_label: text(sum), section: sectionOf(sum)});
+      }
+      return;
+    }
+    var more = t.closest('button.li-more');
+    if (more) {
+      send('fold_open', {fold: 'more', fold_label: text(more), section: sectionOf(more)});
+      return;
+    }
+    var a = t.closest('a[href]');
+    if (!a || a.closest('nav, header, footer')) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.hostname !== location.hostname) return;
+    if (/\.[a-z0-9]{2,5}$/i.test(u.pathname) && !/\.html$/i.test(u.pathname)) return;
+    if (pathOf(u.pathname) === pathOf(location.pathname)) {
+      if (u.hash.length > 1) send('jump_click', {jump_to: u.hash.slice(1, 81), link_area: areaOf(a)});
+      return;
+    }
+    send('page_link', {link_path: pathOf(u.pathname).slice(0, 100), link_area: areaOf(a),
+      section: sectionOf(a)});
+  }, true);
+})();
+</script>
+<!-- LI-READ:END -->
+</body>
+</html>

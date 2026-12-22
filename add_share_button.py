@@ -96,6 +96,10 @@ PAGES = [
     ("apple-airtag-lawsuit", "h2:recent-developments", "airtag_share", "update"),
     # Spinal cord stimulator case guide (added 12/21/26): same place.
     ("spinal-cord-stimulator-lawsuit", "h2:recent-developments", "scs_share", "update"),
+    # Olympus scope case guide (added 12/22/26): same place.
+    ("olympus-scope-infection-lawsuit", "h2:recent-developments", "oly_share", "update"),
+    # NEC baby formula case guide (added 12/22/26): same place.
+    ("nec-baby-formula-lawsuit", "h2:recent-developments", "necf_share", "update"),
     # Hernia mesh keeps status on hernia-mesh-lawsuit (set 11/6/26), so that page is the
     # cluster's update page here; the button goes right after its update section.
     ("hernia-mesh-lawsuit", "h2:what-is-hernia-mesh", "hml_share", "update"),

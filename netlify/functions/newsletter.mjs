@@ -105,6 +105,7 @@ export const TOPICS = [
   ["recent-developments-hernia-mesh-litigation", "Hernia Mesh"],
   ["house-ncaa-settlement-update", "House v. NCAA Settlement"],
   ["asbestos-lawsuit-updates", "Mesothelioma and Asbestos"],
+  ["nec-baby-formula-lawsuit", "NEC Baby Formula"],
   ["ozempic-lawsuit-updates", "Ozempic and GLP-1 Drugs"],
   ["paraquat-lawsuit-updates", "Paraquat"],
   ["pfas-water-contamination-lawsuit-update", "PFAS Water Contamination"],
