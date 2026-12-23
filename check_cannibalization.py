@@ -147,6 +147,7 @@ CLUSTER_RULES = [
     (r"^(depo-provera|coming-off-depo)", "depo"),
     (r"^(nec-|baby-formula)", "nec"),         # added 12/22/26: Informer nec-baby-formula-lawsuit, Center baby-formula-nec-case-review
     (r"^(apple-airtag|airtag)", "airtag"),   # added 12/18/26: Informer apple-airtag-lawsuit, Center airtag-case-review
+    (r"^(olympus|infection-after-ercp)", "olympus"),   # added 12/23/26: guide infection-after-ercp-or-colonoscopy with its case page
 ]
 # First tokens that never define a cluster on their own.
 GENERIC_FIRST = {
