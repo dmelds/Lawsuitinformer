@@ -1547,4 +1547,10 @@ window.SEARCH_INDEX = [
     category: "Lawsuit Topic",
     text: "nec baby formula lawsuit nec lawsuit similac lawsuit enfamil lawsuit baby formula lawsuit necrotizing enterocolitis premature baby preemie preterm infant nicu cow's milk formula human milk fortifier abbott mead johnson reckitt similac special care enfamil premature settlement verdict mdl 3026"
   },
+  {
+    title: "Necrotizing Enterocolitis (NEC): A Guide for Parents",
+    url: "nec-in-premature-babies",
+    category: "Legal Guide",
+    text: "necrotizing enterocolitis nec in premature babies nec in preemies necrotizing enterocolitis long term effects nec symptoms signs nec treatment nec surgery ostomy stoma stricture short bowel syndrome growth development delay preterm infant nicu human milk donor milk formula fortifier swollen belly"
+  },
 ];

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- LI-DARK-INIT:BEGIN -->
+<script>
+(function () {
+  var t = null, qp = null;
+  /* Cross-property handoff: ?theme= from lawsuit.center wins, then vanishes */
+  try { qp = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  if (qp === 'dark' || qp === 'light') {
+    t = qp;
+    try { localStorage.setItem('li-theme', t); } catch (e) {}
+    try {
+      var sp = new URLSearchParams(location.search); sp.delete('theme');
+      var q = sp.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    try { t = localStorage.getItem('li-theme'); } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    /* No saved choice: follow the visitor's own clock. Dark from DARK_FROM to
+       DARK_UNTIL (24-hour, device local time). LI-DARK-JS keeps it in step. */
+    var DARK_FROM = 19, DARK_UNTIL = 7, h = new Date().getHours();
+    t = (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<!-- LI-DARK-INIT:END -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- perf:critical-css:start -->
+<style id="critical-css">@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/fraunces-v38-latin-regular.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/fraunces-v38-latin-500.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/fraunces-v38-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/fraunces-v38-latin-700.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-regular.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-500.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-600.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-700.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-regular.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-500.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces Fallback';src:local('Times New Roman');size-adjust:119.26%;ascent-override:82.00%;descent-override:21.38%;line-gap-override:0.00%}@font-face{font-family:'Source Serif Fallback';src:local('Georgia');size-adjust:107.45%;ascent-override:96.42%;descent-override:31.18%;line-gap-override:0.00%}@font-face{font-family:'IBM Plex Sans Fallback';src:local('Arial');size-adjust:101.17%;ascent-override:101.32%;descent-override:27.18%;line-gap-override:0.00%}:root{--bg:#fafaf7;--bg-alt:#f4f3ee;--surface:#ffffff;--border:#e5e3dc;--border-strong:#cfccc1;--rule:#d8d5cc;--ink:#1a1a1a;--ink-strong:#0a0a0a;--ink-muted:#5a5750;--ink-soft:#8a877e;--link:#b04a2f;--link-hover:#8a3621;--amber:#d4a24e;--amber-bright:#e7b961;--amber-deep:#b88a3d;--display:"Fraunces","Fraunces Fallback","Times New Roman",serif;--serif:"Source Serif 4","Source Serif Fallback",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--container:1180px;--reading:680px;--gutter:clamp(20px,4vw,64px);--radius:4px;--radius-lg:12px;--ease:cubic-bezier(.2,.8,.2,1)}*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}img{display:block;max-width:100%;height:auto}a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(176,74,47,.3);transition:color .2s var(--ease),border-color .2s var(--ease)}a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}ul,ol{padding-left:22px}button,input,textarea,select{font:inherit}::selection{background:var(--amber);color:#1a1306}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.narrow{max-width:var(--reading);margin:0 auto}.site-header,header.site-header{position:sticky;top:0;z-index:50;background:#fafaf7;border-bottom:1px solid var(--rule)}html:root[data-theme="dark"] .site-header,html:root[data-theme="dark"] header.site-header{background:#161411}.site-header .container.nav,header .container.nav,.site-header .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding-top:8px;padding-bottom:8px}.logo,.logo-link{display:inline-flex;align-items:center;flex-shrink:0;border-bottom:0;background:transparent !important;padding:0 !important}.logo a,.logo-link a{border-bottom:0}.logo img,.site-logo{width:auto !important;height:44px !important;max-width:220px;max-height:none !important;object-fit:contain}.brand{display:flex;flex-direction:column;flex-shrink:0;line-height:1.05;border-bottom:0;color:var(--ink-strong)}.brand:hover{border-bottom:0;color:var(--ink-strong)}.brand__name{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.015em;color:var(--ink-strong);white-space:nowrap}.brand__tag{font-family:var(--sans);font-size:10.5px;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;font-weight:500}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:flex;align-items:center;gap:26px}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{font-family:var(--sans);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.005em;white-space:nowrap;border-bottom:0;transition:color .2s var(--ease)}.site-nav a:hover,.site-nav a[aria-current="page"],header nav a:hover,header nav a[aria-current="page"],#site-nav a:hover,#site-nav a[aria-current="page"],#site-menu a:hover,#site-menu a[aria-current="page"],.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--link)}.nav-toggle,.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--border-strong);border-radius:8px;cursor:pointer;flex-shrink:0}.nav-toggle span,.menu-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .25s ease}.nav-toggle.active span:nth-child(1),.menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-toggle.active span:nth-child(2),.menu-toggle.active span:nth-child(2){opacity:0}.nav-toggle.active span:nth-child(3),.menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.btn,.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);padding:12px 22px;border:1px solid var(--ink-strong);border-radius:999px;background:var(--ink-strong);color:var(--bg);font-weight:600;font-size:14.5px;letter-spacing:.005em;cursor:pointer;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.btn:hover,.btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg);transform:translateY(-1px);text-decoration:none}.btn-secondary{background:transparent;border:1px solid var(--border-strong);color:var(--ink-strong)}.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong);transform:translateY(-1px);text-decoration:none}.btn--amber,.case-review-cta-btn,.case-review-box .btn-primary,.btn-primary[href*="lawsuit.center"],.btn-primary[href*="case-review"]{background:var(--amber);color:#1a1306;border-color:var(--amber)}.btn--amber:hover,.case-review-cta-btn:hover,.case-review-box .btn-primary:hover,.btn-primary[href*="lawsuit.center"]:hover,.btn-primary[href*="case-review"]:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306}.cta-buttons,.next-buttons,.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.eyebrow,.resource-label,.card-label,.stat-block-title,.professor-label,.popular-label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link);margin:0 0 14px}.hero{padding:clamp(72px,9vw,120px) 0 clamp(56px,7vw,88px);text-align:left;background:var(--bg);border-bottom:1px solid var(--rule);position:relative}.hero-inner{text-align:left;max-width:var(--reading);margin:0 auto}.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5.8vw,4.4rem);line-height:1.02;letter-spacing:-.025em;color:var(--ink-strong);margin:0 0 22px;max-width:16ch}.hero p,.hero-subtext{font-family:var(--serif);font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink-muted);max-width:60ch;margin:0 auto 24px;margin-inline:0}.hero-buttons{justify-content:flex-start}.hero-search{max-width:580px;margin:0 0 14px;display:flex;gap:10px;align-items:center}.hero-search input[type="search"]{flex:1;min-width:0;font-family:var(--sans);padding:14px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);outline:none;font-size:15px;transition:border-color .2s var(--ease)}.hero-search input[type="search"]::placeholder{color:var(--ink-soft)}.hero-search input[type="search"]:focus{border-color:var(--ink-strong)}.hero-search .btn{white-space:nowrap}.search-helper{font-family:var(--sans);margin:4px 0 18px;max-width:580px;color:var(--ink-muted);font-size:13px}.search-examples{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;max-width:580px;align-items:center}.search-examples-label{font-family:var(--sans);color:var(--ink-muted);font-weight:500;font-size:13px;margin-right:4px;align-self:center}.search-examples a{font-family:var(--sans);display:inline-flex;align-items:center;padding:6px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-size:13px;font-weight:500;line-height:1.3}.search-examples a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.hero-paths{margin:18px 0 0;max-width:580px;font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--ink-muted)}.hero-paths a{display:inline-block;margin:4px 6px 4px 0;padding:5px 12px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500}.hero-paths a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.start-here-bridge{margin:18px 0 0;max-width:580px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink);font-size:15px;line-height:1.65}.start-here-bridge a{color:var(--link);font-weight:500;border-bottom:1px solid rgba(176,74,47,.3)}.start-here-bridge a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}.popular-topics-bar{padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg-alt)}.popular-topics-bar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}.popular-topics-bar a{font-family:var(--sans);display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500;font-size:13.5px;line-height:1.2}.popular-topics-bar a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.page-hero{padding:56px 0 36px;border-bottom:1px solid var(--rule);background:var(--bg)}.page-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.022em;color:var(--ink-strong)}.page-hero .hero-subtext{margin:0 0 14px;color:var(--ink-muted);font-size:1.1rem;line-height:1.7;max-width:60ch}.page-intro{font-family:var(--serif);max-width:60ch;margin:0;font-size:1.1rem;color:var(--ink-muted);line-height:1.7}.start-here{padding:clamp(72px,8vw,110px) 0;background:var(--bg-alt);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:left}.start-here .container,.start-here .narrow{text-align:left}.start-here h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);margin:0 0 16px;letter-spacing:-.022em;color:var(--ink-strong)}.content-page,.legal-page,.editorial-policy{max-width:var(--reading);margin:0 auto 80px;padding:40px 20px 0;position:relative;z-index:1}.content-page h1,.legal-page h1,.editorial-policy h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink-strong)}.content-page h2,.legal-page h2,.editorial-policy h2{font-family:var(--display);font-weight:600;margin-top:56px;margin-bottom:16px;padding-top:28px;border-top:1px solid var(--rule);font-size:1.65rem;line-height:1.2;letter-spacing:-.012em;color:var(--ink-strong)}.content-page h3,.legal-page h3,.editorial-policy h3{font-family:var(--display);font-weight:600;margin-top:36px;margin-bottom:12px;font-size:1.3rem;line-height:1.25;color:var(--ink-strong)}.content-page p,.legal-page p,.editorial-policy p{font-family:var(--serif);font-size:1.13rem;line-height:1.75;color:var(--ink);margin:0 0 20px}.content-page li,.legal-page li,.editorial-policy li{font-family:var(--serif);color:var(--ink);line-height:1.7;margin-bottom:10px;font-size:1.08rem}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol,.legal-page ul,.legal-page ol,.editorial-policy ul,.editorial-policy ol{margin:14px 0 24px;padding-left:22px}.content-page ul:not(.toc-list):not(.footer-links) li::marker,.content-page ol li::marker,.legal-page ul li::marker,.legal-page ol li::marker,.editorial-policy ul li::marker,.editorial-policy ol li::marker{color:var(--ink-muted)}.article-intro{font-family:var(--serif);font-size:1.25rem;line-height:1.6;color:var(--ink-strong);font-weight:400}.content-page p a,.content-page li a,.content-page td a,.legal-page p a,.legal-page li a,.editorial-policy p a,.editorial-policy li a,.article-intro a{color:var(--link);border-bottom:1px solid rgba(176,74,47,.3)}.content-page p a:hover,.content-page li a:hover,.content-page td a:hover,.legal-page p a:hover,.legal-page li a:hover,.editorial-policy p a:hover,.editorial-policy li a:hover,.article-intro a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover);background:transparent}.article-reviewer{font-family:var(--sans);margin:0 0 8px;font-size:14px;color:var(--ink-muted)}.article-reviewer a{font-weight:600}.article-date{font-family:var(--sans);margin:0 0 24px;color:var(--ink-soft);font-size:13px;letter-spacing:.02em}.breadcrumb,.breadcrumbs{font-family:var(--sans);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin-bottom:20px;color:var(--ink-muted)}.breadcrumb a,.breadcrumbs a{color:var(--ink-muted);border-bottom:1px solid var(--border)}.breadcrumb a:hover,.breadcrumbs a:hover{color:var(--link);border-bottom-color:var(--link)}.breadcrumb .breadcrumb-separator,.breadcrumbs .breadcrumb-separator{color:var(--ink-soft)}.breadcrumb [aria-current="page"],.breadcrumbs [aria-current="page"]{color:var(--ink-strong);font-weight:500}.start-here-inline{background:var(--bg-alt);border-left:3px solid var(--amber);padding:18px 22px;margin:28px 0;color:var(--ink);font-family:var(--serif)}.article-disclaimer{font-family:var(--sans);font-size:12.5px;color:var(--ink-muted);border-left:2px solid var(--border);padding:4px 0 4px 14px;margin:4px 0 24px}.case-review-box .btn-primary,.cta-box .btn-primary{background:var(--amber);color:#1a1306;border-color:var(--amber)}.case-review-box .btn-primary:hover,.cta-box .btn-primary:hover{background:var(--amber-bright);color:#1a1306;border-color:var(--amber-bright)}.case-review-box .btn.btn-secondary,.cta-box .btn.btn-secondary{background:transparent;border-color:rgba(250,250,247,.45);color:#fafaf7}.case-review-box .btn.btn-secondary:hover,.cta-box .btn.btn-secondary:hover{background:rgba(250,250,247,.1);border-color:#fafaf7;color:#fafaf7}.case-review-box .cta-buttons,.cta-box .cta-buttons,.case-review-box .next-buttons,.cta-box .next-buttons,.case-review-box .hero-buttons,.cta-box .hero-buttons,.section.cta .cta-buttons{justify-content:center}.subscribe-box .container{max-width:620px;text-align:center}.author-hero{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin:32px 0 28px}.author-hero-photo{padding-top:6px}.author-hero-photo img{width:100%;max-width:280px;border-radius:var(--radius);border:1px solid var(--border)}.author-hero-text h2{font-family:var(--display);font-weight:600;margin-top:0;color:var(--ink-strong)}.browse-hero{padding:96px 0 48px;text-align:left}.browse-hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);margin-bottom:18px;letter-spacing:-.025em;color:var(--ink-strong)}.browse-hero p{font-family:var(--serif);color:var(--ink-muted);max-width:60ch;font-size:1.1rem;line-height:1.65}.review-hero{padding:80px 0 28px}.review-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink-strong);letter-spacing:-.022em}.review-hero p{font-family:var(--serif);max-width:60ch;font-size:1.1rem;line-height:1.7;color:var(--ink)}.on-this-page{margin:32px 0 36px}.on-this-page strong{font-family:var(--sans);display:block;margin-bottom:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}.toc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.toc-list li{margin:0;padding:0;border-bottom:1px solid var(--rule)}.toc-list li + li{margin-top:0}.toc-list a{font-family:var(--sans);display:block;padding:14px 0;background:transparent;border:0;color:var(--ink-strong);font-weight:500;font-size:15px;line-height:1.4}.toc-list a:hover{color:var(--link);transform:none;background:transparent;border:0}.info-box .hero-subtext{font-family:var(--serif);margin:0 0 6px;color:var(--ink);font-size:1rem;line-height:1.6}.info-box .hero-credibility{font-family:var(--sans);display:block;margin:0;padding:0;font-size:12px;line-height:1.4;color:var(--ink-muted)}.btn,.btn-primary{background:var(--link);border-color:var(--link);color:var(--bg)}.btn:hover,.btn-primary:hover{background:var(--link-hover);border-color:var(--link-hover);color:var(--bg)}.btn.btn-secondary{background:transparent;border-color:var(--border-strong);color:var(--ink-strong)}.btn.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong)}.hero-search input[type="search"]:focus,.case-review-form input:focus,.case-review-form textarea:focus,.case-review-form select:focus,.subscribe-box input[type="email"]:focus{border-color:var(--link)}.inline-cta .btn-primary{display:inline-flex;background:var(--amber);color:#1a1306;border-color:var(--amber)}.inline-cta .btn-primary:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px)}.hero-action-strip{margin:24px 0 28px;padding:22px 24px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius)}.hero-action-prompt{font-family:var(--serif);margin:0 0 16px;color:var(--ink);font-size:1.02rem;line-height:1.6}.hero-action-prompt strong{color:var(--ink-strong);font-weight:600}.hero-action-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-action-btn{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-weight:600;font-size:14px;text-align:center;text-decoration:none;border-bottom:0;line-height:1.3;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.hero-action-btn:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px);border-bottom:0}.hero-action-note{font-family:var(--sans);margin:14px 0 0;font-size:12.5px;color:var(--ink-muted);line-height:1.5}@media (max-width:600px){.hero-action-strip{padding:18px 18px}.hero-action-buttons{grid-template-columns:1fr}.hero-action-btn{width:100%;padding:14px 16px}}@media (max-width:900px){.site-header .container.nav,header .container.nav,.site-header .header-inner{flex-wrap:wrap;min-height:60px;padding-top:8px;padding-bottom:8px}.logo img,.site-logo{height:38px !important;max-width:180px}.nav-toggle,.menu-toggle{display:flex;margin-left:auto}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 4px}.site-nav.open,.site-nav.nav-open,header nav.open,header nav.nav-open,#site-nav.open,#site-nav.nav-open,#site-menu.open,#site-menu.nav-open,.main-nav.open,.main-nav.nav-open{display:flex}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{display:block;width:100%;padding:14px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px}}@media (max-width:768px){.author-hero{grid-template-columns:1fr;gap:24px}.author-hero-photo img{max-width:220px;margin:0 auto}.popular-topics-bar{padding:20px 0}.popular-topics-bar .container{gap:10px}.popular-topics-bar a{padding:10px 16px;min-height:42px;justify-content:center}.content-page,.legal-page,.editorial-policy{padding:24px 16px 0;margin:24px auto 64px}.content-page h1,.legal-page h1,.editorial-policy h1{font-size:2rem}.content-page h2,.legal-page h2,.editorial-policy h2{font-size:1.4rem;margin-top:40px;padding-top:22px}.content-page h3,.legal-page h3,.editorial-policy h3{font-size:1.18rem}.content-page p,.legal-page p,.editorial-policy p,.content-page li,.legal-page li,.editorial-policy li{font-size:1rem}.breadcrumb,.breadcrumbs{margin-bottom:12px;font-size:12.5px}.btn,.btn-primary,.btn-secondary{width:100%;text-align:center}.cta-buttons,.next-buttons,.hero-buttons{flex-direction:column}.hero-search{flex-direction:column;align-items:stretch}.hero-search .btn{width:100%}.search-helper{font-size:14px;line-height:1.6;margin-bottom:14px}.search-examples{gap:10px;margin-bottom:24px}.search-examples-label{width:100%;margin-bottom:4px}.search-examples a{justify-content:center;min-height:42px;padding:9px 14px}.info-box .hero-credibility{font-size:11.5px;line-height:1.4}.article-reviewer,.article-date{font-size:13px}.inline-cta .btn-primary{width:100%;text-align:center}}@media (max-width:700px){.hero{padding:56px 0 48px}.hero-paths{margin-top:18px}.hero-paths a{margin:4px 4px 8px 0;padding:6px 12px;font-size:14px}.start-here-bridge{padding:14px 16px;font-size:14.5px;line-height:1.65}}@media (min-width:1024px){.content-page{max-width:1080px}.content-page .author-hero{grid-template-columns:320px 1fr;gap:48px;max-width:100%}.content-page > *:not(.author-hero):not(ul):not(ol){max-width:680px;margin-left:auto;margin-right:auto}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol{max-width:680px;margin-left:auto;margin-right:auto;padding-left:22px;list-style-position:outside;box-sizing:border-box}}@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}.press-section .container{max-width:780px}.press-section .eyebrow{text-align:center;margin-bottom:32px}@media (min-width:1024px){.content-page > .info-box.crisis-resource-box,.content-page > .info-box.alert-box{max-width:680px;margin-left:auto;margin-right:auto}}.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:var(--ink-strong);color:#fff;padding:10px 18px;border-radius:0 0 10px 0;font-weight:600;font-size:14px;font-family:var(--sans);text-decoration:none;border-bottom:0}.skip-link:focus{left:0;color:#fff}</style>
+<link rel="preload" href="/fonts/fraunces-v38-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/style.css"></noscript>
+<!-- perf:critical-css:end -->
+<title>Necrotizing Enterocolitis (NEC): A Guide for Parents</title>
+<meta name="description" content="Necrotizing enterocolitis (NEC) explained for parents: the signs, how it is treated, when surgery is needed and long-term effects like short bowel syndrome.">
+<meta name="search-keywords" content="necrotizing enterocolitis nec in premature babies nec in preemies necrotizing enterocolitis long term effects nec symptoms signs nec treatment nec surgery ostomy stoma stricture short bowel syndrome growth development delay preterm infant nicu human milk donor milk formula fortifier swollen belly">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fbf6e8">
+<link rel="canonical" href="https://lawsuitinformer.com/nec-in-premature-babies">
+
+<link rel="author" href="david-meldofsky">
+<link rel="publisher" href="about">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lawsuitinformer.com/nec-in-premature-babies">
+  <meta property="og:title" content="Necrotizing Enterocolitis (NEC) in Premature Babies: A Guide for Parents">
+  <meta property="og:description" content="Necrotizing enterocolitis (NEC) explained for parents: the signs, how it is treated, when surgery is needed and long-term effects like short bowel syndrome.">
+  <meta property="og:image" content="https://lawsuitinformer.com/og/nec-in-premature-babies.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Necrotizing Enterocolitis (NEC) in Premature Babies: A Guide for Parents — Lawsuit Informer">
+  <meta property="og:site_name" content="Lawsuit Informer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Necrotizing Enterocolitis (NEC) in Premature Babies: A Guide for Parents">
+  <meta name="twitter:description" content="Necrotizing enterocolitis (NEC) explained for parents: the signs, how it is treated, when surgery is needed and long-term effects like short bowel syndrome.">
+  <meta name="twitter:image" content="https://lawsuitinformer.com/og/nec-in-premature-babies.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Necrotizing Enterocolitis (NEC) in Premature Babies: A Guide for Parents",
+  "description": "Necrotizing enterocolitis (NEC) explained for parents: the signs, how it is treated, when surgery is needed and long-term effects like short bowel syndrome.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://davidmeldofsky.com/#person",
+    "name": "David Meldofsky",
+    "url": "https://lawsuitinformer.com/david-meldofsky"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lawsuit Informer",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lawsuitinformer.com/lawsuit-informer-1.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://lawsuitinformer.com/og/nec-in-premature-babies.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lawsuitinformer.com/nec-in-premature-babies"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lawsuitinformer.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Browse Lawsuits",
+      "item": "https://lawsuitinformer.com/browse-lawsuits"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "NEC Baby Formula Lawsuit",
+      "item": "https://lawsuitinformer.com/nec-baby-formula-lawsuit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "NEC Explained for Parents",
+      "item": "https://lawsuitinformer.com/nec-in-premature-babies"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the main cause of necrotizing enterocolitis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Doctors do not know the exact cause. Being born early is the main risk factor. An immature gut, reduced blood flow to the bowel and bacteria may all play a part."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a baby fully recover from NEC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Children’s hospitals say most babies who get NEC recover and have no more feeding problems. Babies who lose part of the bowel are more likely to need long-term care."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can NEC come back?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can. Children’s Healthcare of Atlanta tells parents that NEC can happen more than once in the same baby. Ask the care team which signs to watch for after you go home."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does formula cause NEC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The FDA, the CDC and the NIH say there is no conclusive evidence that preterm formula causes it. They also say there is strong evidence that human milk helps protect against it. Families and formula makers are arguing over this question in court."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have a case if my baby had NEC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the facts. How early your baby was born, the products used, the medical records and your state’s deadline all matter. A free case review can look at your situation."
+      }
+    }
+  ]
+}
+</script>
+<!-- LI-DARK-CSS:BEGIN -->
+<style id="li-theme">
+/* Lawsuit Informer dark mode.
+   Night values for the site's own tokens, plus pins for components that
+   must stay dark bands (they carry hardcoded light text) and light-only
+   tints. All text pairs measured >= 5:1 on their backgrounds (WCAG AA;
+   body text passes AAA). */
+
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  --bg: #161411;            /* warm near-black */
+  --bg-alt: #1d1a15;
+  --surface: #201d18;
+  --border: #37332b;
+  --border-strong: #4d473c;
+  --rule: #3b362e;
+
+  --ink: #e6e1d6;           /* 14.1:1 on --bg */
+  --ink-strong: #f6f2e9;    /* 16.5:1 */
+  --ink-muted: #aaa294;     /* 7.3:1 */
+  --ink-soft: #8b8577;      /* 5.0:1 */
+
+  --link: #e08d6a;          /* terracotta, lifted — 7.2:1 */
+  --link-hover: #eea985;    /* 9.3:1 */
+
+  --amber: #d4a24e;         /* unchanged: 8.0:1 on --bg, #1a1306 text on amber holds */
+  --amber-bright: #e7b961;
+  --amber-deep: #c9973f;    /* 7.0:1 */
+
+  color-scheme: dark;
+}
+
+/* Link underlines: the rgba(--link light) tint used across the site */
+:root[data-theme="dark"] a { border-bottom-color: rgba(224, 141, 106, .38); }
+
+/* Masthead: translucent dark instead of translucent paper */
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] header.site-header {
+  background: rgba(22, 20, 17, .92);
+}
+
+/* Dark bands stay dark: they carry hardcoded rgba(250,250,247,*) text.
+   Pinned a step below page bg so the band still reads as a band. */
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .case-review-box,
+:root[data-theme="dark"] .cta-box {
+  background: #0d0b09;
+  color: #e6e1d6;
+}
+:root[data-theme="dark"] .case-review-box h2,
+:root[data-theme="dark"] .cta-box h2,
+:root[data-theme="dark"] .footer-content > div:first-child h3 {
+  color: #f6f2e9;
+}
+:root[data-theme="dark"] .footer-content a:hover,
+:root[data-theme="dark"] .footer-grid a:hover,
+:root[data-theme="dark"] .footer-col a:hover,
+:root[data-theme="dark"] .footer-bottom a:hover,
+:root[data-theme="dark"] .social-links a:hover { color: #fff; }
+
+:root[data-theme="dark"] .skip-link { background: #0a0a0a; color: #fff; }
+:root[data-theme="dark"] .video-wrapper .play-button { color: #fafaf7; }
+
+/* Light-only notice tints -> night equivalents */
+:root[data-theme="dark"] .info-box.crisis-resource-box { background: #241b15; border-color: #4a3628; }
+:root[data-theme="dark"] .info-box.alert-box { background: #2a1a16; border-color: #55302a; }
+
+/* Logo: monochrome #111 mark on transparency -> light */
+:root[data-theme="dark"] .logo img { content: url("/lawsuit-informer-1-dark.png"); }
+
+/* ---------- Theme toggle (masthead) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; flex-shrink: 0;
+  background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+  color: var(--ink); cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.theme-toggle:hover { background: var(--bg-alt); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Dual placement: nav instance on desktop, bar instance beside the
+   hamburger on mobile. The bar instance's auto margin pulls the pair
+   right; the hamburger stays outermost (its own auto margin is zeroed). */
+.theme-toggle--bar { display: none; }
+@media (max-width: 900px) {
+  #site-menu .theme-toggle { display: none; }
+  .theme-toggle--bar { display: inline-flex; margin-left: auto; width: 40px; height: 40px; }
+  .container.nav .menu-toggle, .site-header .header-inner .menu-toggle { margin-left: 0; }
+}
+
+/* Switch transition: only after first user toggle; honors reduced motion */
+html.theme-anim body { transition: background-color .15s ease, color .15s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim body { transition: none; }
+}
+
+/* Print: ink-safe light regardless of theme; hide the control */
+@media print {
+  :root[data-theme="dark"] {
+    --bg: #fff; --bg-alt: #fff; --surface: #fff;
+    --border: #ccc; --border-strong: #999; --rule: #ccc;
+    --ink: #000; --ink-strong: #000; --ink-muted: #333; --ink-soft: #555;
+    --link: #000; --link-hover: #000;
+  }
+  .theme-toggle { display: none; }
+}
+</style>
+<!-- LI-DARK-CSS:END -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+    <div class="container nav">
+      <div class="logo">
+        <a href="/" aria-label="Lawsuit Informer home">
+          <img src="lawsuit-informer-1.png" alt="Lawsuit Informer" width="703" height="160" />
+        </a>
+      </div>
+
+      <!-- LI-DARK-BTN2:BEGIN -->
+<!-- Bar instance: renders only <=900px, beside the hamburger.
+     The in-nav instance hides at that width. `hidden` removed by JS. -->
+<button class="theme-toggle theme-toggle--bar" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN2:END -->
+<button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-menu" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="start-here">Start Here</a>
+        <a href="legal-guides">Guides</a>
+        <a href="browse-lawsuits" aria-current="page">Browse Lawsuits</a>
+        <a href="news-and-analysis">News &amp; Analysis</a>
+        <a href="illnesses-linked-to-lawsuits">Illnesses</a>
+        <a href="symptoms-linked-to-lawsuits">Symptoms</a>
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+      <!-- LI-DARK-BTN:BEGIN -->
+<!-- Sits inside #site-menu after Contact. On mobile it lives in the expanded menu.
+     `hidden` is removed by the toggle script — no JS, no dead button. -->
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN:END -->
+</nav>
+    </div>
+  </header>
+<main id="main" class="content-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="breadcrumb-separator">›</span>
+    <a href="browse-lawsuits">Browse Lawsuits</a>
+    <span class="breadcrumb-separator">›</span>
+    <a href="nec-baby-formula-lawsuit">NEC Baby Formula Lawsuit</a>
+    <span class="breadcrumb-separator">›</span>
+    <span aria-current="page">NEC Explained for Parents</span>
+  </nav>
+  <h1>Necrotizing Enterocolitis (NEC) in Premature Babies: A Guide for Parents</h1>
+  <p class="article-byline">
+    By <a href="david-meldofsky">David Meldofsky</a>, California-licensed attorney · Founder, Lawsuit Informer
+  </p>
+  <p class="article-date">
+    Last updated: December 23, 2026
+  </p>
+  <p class="article-intro">
+    Your baby came early, and a doctor said the word NEC. You may be sitting in the NICU now, or looking back years later. This guide explains what NEC is, how it is treated and what can come after.
+  </p>
+  <div class="hero-action-strip">
+    <p class="hero-action-prompt"><strong>If your premature baby had NEC after formula or fortifier in the NICU, you can ask for a free case review.</strong> It starts with a form that takes about five minutes. Pick what fits:</p>
+    <div class="hero-action-buttons">
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_hero_surgery&amp;situation=NEC%20Surgery" rel="noopener">My baby needed surgery</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_hero_medical&amp;situation=NEC%20Treated%20Without%20Surgery" rel="noopener">My baby was treated without surgery</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_hero_lasting&amp;situation=NEC%20Long-Term%20Problems" rel="noopener">My child has lasting problems</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_hero_loss&amp;situation=NEC%20Wrongful%20Death" rel="noopener">We lost our baby</a>
+    </div>
+    <p class="hero-action-note">Free review. A California-licensed attorney may refer your request to a participating law firm, and that firm may contact you. Whether a claim fits depends on the facts and your state&rsquo;s deadline. Submitting does not create an attorney-client relationship.</p>
+  </div>
+  <p>
+    This page is about the illness. For the court cases, see
+    <a href="nec-baby-formula-lawsuit">NEC Baby Formula Lawsuit</a>.
+  </p>
+  <div class="info-box">
+    <strong>Your baby&rsquo;s health comes first:</strong>
+    <p>In the NICU, tell the nurse right away if your baby&rsquo;s belly looks swollen or your baby seems different to you. At home, a swollen belly, green vomit, blood in the stool or unusual sleepiness needs emergency care. Call 911 or go to the nearest emergency room. Talk with your baby&rsquo;s care team before anyone changes how your baby is fed. This page is general education. It is not medical or legal advice.</p>
+  </div>
+  <div class="content-box on-this-page">
+    <strong>On This Page</strong>
+    <ul class="toc-list">
+      <li><a href="#what-nec-is">What NEC is</a></li>
+      <li><a href="#who-gets-it">Which babies get NEC, and when</a></li>
+      <li><a href="#signs">Signs nurses and parents notice</a></li>
+      <li><a href="#tests">How doctors check for NEC</a></li>
+      <li><a href="#treatment">Treatment without surgery</a></li>
+      <li><a href="#surgery">When surgery is needed</a></li>
+      <li><a href="#recovery">Recovery</a></li>
+      <li><a href="#long-term">Long-term effects</a></li>
+      <li><a href="#follow-up">Follow-up care and help at home</a></li>
+      <li><a href="#milk-and-formula">What research says about milk and formula</a></li>
+      <li><a href="#grief">If your baby died</a></li>
+      <li><a href="#lawsuits">What the lawsuits say</a></li>
+      <li><a href="#records">Records to keep</a></li>
+      <li><a href="#common-questions">Common questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+
+  <h2 id="what-nec-is">What Is Necrotizing Enterocolitis?</h2>
+  <p>
+    Necrotizing enterocolitis, or NEC, is a serious illness of the intestine. The lining becomes inflamed, and some of the tissue can die. Bacteria can then get through the bowel wall and cause an infection. Doctors treat NEC as an emergency.
+  </p>
+  <p>
+    The exact cause is not known. A premature baby&rsquo;s gut and immune system are still developing. Doctors think that reduced blood flow to the bowel and bacteria may also play a part.
+  </p>
+
+  <h2 id="who-gets-it">Which Babies Get NEC, and When?</h2>
+  <p>
+    Being born early is the main risk factor. An NIH advisory panel reported in 2024 that more than 90 percent of cases are in babies who weighed under 3.3 pounds at birth. About 7 percent of babies that small get NEC, according to the NIH&rsquo;s child health institute.
+  </p>
+  <p>
+    Full-term babies with other health problems, such as a heart defect, can get it too.
+  </p>
+  <p>
+    NEC usually starts in the first two or three weeks after birth, while the baby is still in the hospital. It can come on slowly or suddenly.
+  </p>
+
+  <h2 id="signs">Signs of NEC That Nurses and Parents Notice</h2>
+  <p>
+    Children&rsquo;s hospitals list these signs:
+  </p>
+  <ul class="lawsuit-list">
+    <li>A swollen, firm or tender belly</li>
+    <li>Red, blue or gray color on the belly</li>
+    <li>Trouble feeding, or milk left in the stomach from the last feeding</li>
+    <li>Green vomit</li>
+    <li>Blood in the stool, or diarrhea</li>
+    <li>Low energy, or a baby who seems limp</li>
+    <li>Pauses in breathing, or a slow heart rate</li>
+    <li>A temperature that goes up and down</li>
+  </ul>
+  <p>
+    Many of these signs have other causes. UCSF Benioff Children&rsquo;s Hospitals says most babies with a swollen belly do not have NEC. Tell the nurse what you see, even if you are not sure.
+  </p>
+
+  <h2 id="tests">How Doctors Check for NEC</h2>
+  <p>
+    An X-ray of the belly is the main test. Doctors look for gas inside the bowel wall. They also look for air outside the bowel, which means there is a hole. Blood tests can show signs of infection. Both are often repeated.
+  </p>
+
+  <h2 id="treatment">How NEC Is Treated Without Surgery</h2>
+  <p>
+    The goal is to rest the bowel and fight infection.
+  </p>
+  <ul class="lawsuit-list">
+    <li><strong>Feedings stop.</strong> Children&rsquo;s Healthcare of Atlanta says this lasts 7 to 10 days or longer.</li>
+    <li><strong>A small tube goes into the stomach.</strong> It lets out air and fluid.</li>
+    <li><strong>Fluids and nutrition go through an IV.</strong></li>
+    <li><strong>Antibiotics go through the IV.</strong> Seattle Children&rsquo;s says most babies need them for 10 to 14 days.</li>
+    <li><strong>Some babies need oxygen or a breathing machine.</strong> A swollen belly can make it hard to breathe.</li>
+  </ul>
+  <p>
+    Feedings start again slowly, when the care team says the bowel is ready.
+  </p>
+
+  <h2 id="surgery">When Does a Baby With NEC Need Surgery?</h2>
+  <p>
+    A baby needs surgery when there is a hole in the bowel or when part of it has died. Doctors may also operate when a baby keeps getting sicker despite treatment. Studies put the share of babies with NEC who need surgery at about 27 to 52 percent.
+  </p>
+  <p>
+    The surgeon removes the part that cannot heal and saves as much bowel as possible. Sometimes the healthy ends can be joined right away. Some babies have a second operation a day or two later, so the surgeon can check the bowel again. In some cases, doctors place a small drain in the belly.
+  </p>
+  <h3>What an ostomy is</h3>
+  <p>
+    Many babies need time to heal before the bowel is rejoined. The surgeon brings the end of the bowel to a small opening on the belly, called an ostomy. Stool goes into a pouch. Hospitals often close it after about six weeks to two months, once the baby is healing and gaining weight.
+  </p>
+  <div class="inline-cta">
+    <p>
+      <strong>Did your baby have surgery for NEC?</strong>
+      A free case review can look at the diagnosis, the dates and what your baby was fed.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_inline_surgery&amp;situation=NEC%20Surgery" rel="noopener">
+      Ask About NEC Surgery
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="recovery">Do Babies Recover From NEC?</h2>
+  <p>
+    Many do. Children&rsquo;s Minnesota says most babies who get NEC recover fully and have no more feeding problems. A baby who responds to treatment can be back on regular feedings after a week or two.
+  </p>
+  <p>
+    NEC can also be life-threatening. A 2020 review of studies from high-income countries found that about three in four babies with confirmed NEC survived. The risk was higher for the smallest babies.
+  </p>
+
+  <h2 id="long-term">Long-Term Effects of Necrotizing Enterocolitis</h2>
+  <p>
+    Some children have no lasting effects. Others need care for months or years.
+  </p>
+  <h3>A narrow spot in the bowel</h3>
+  <p>
+    Scar tissue can make part of the bowel narrow. Doctors call this a stricture. A review of 58 studies found one in about 24 percent of babies who survived NEC. In a 2020 study, most showed up four to eight weeks after NEC. Signs include trouble feeding, vomiting and a belly that keeps swelling. It usually needs surgery.
+  </p>
+  <h3>Short bowel syndrome</h3>
+  <p>
+    A child who loses a large part of the small bowel may not absorb enough food and fluid. This is short bowel syndrome. In babies, it most often follows surgery for NEC. Signs include diarrhea, greasy stools, tiredness and poor weight gain.
+  </p>
+  <p>
+    Care can include IV nutrition, tube feeding, special diets and medicine. Long stretches of IV nutrition can harm the liver, so ask how your child&rsquo;s liver is being checked. The bowel that remains can grow and adapt, though this may take more than two years in a child. Cleveland Clinic says many children with short bowel syndrome do well and live a normal life span.
+  </p>
+  <p>
+    Dehydration is a danger for these children. A baby with no wet diaper for three hours or more needs care right away.
+  </p>
+  <h3>Growth</h3>
+  <p>
+    One U.S. study followed children born before 28 weeks. At age 15, those who had surgery for NEC were shorter and weighed less on average. Children whose NEC was treated without surgery had grown about the same as the others.
+  </p>
+  <h3>Learning and development</h3>
+  <p>
+    An April 2024 review of 33 studies found that preterm babies who had NEC were more likely to have developmental problems. The risk was higher after surgery.
+  </p>
+  <p>
+    The picture for older children is less clear. The U.S. study that followed children to ages 10 and 15 found no difference in development.
+  </p>
+
+  <h2 id="follow-up">Follow-Up Care and Help at Home</h2>
+  <p>
+    Before your baby goes home, you can ask:
+  </p>
+  <ul class="lawsuit-list">
+    <li>How much of the bowel was removed?</li>
+    <li>Which signs mean I should call you, and which mean 911?</li>
+    <li>When will you check for a narrow spot in the bowel?</li>
+    <li>Who will track feeding, growth and development?</li>
+  </ul>
+  <p>
+    If you are worried about development, you can ask for early intervention. It offers therapy and other support for children under 3, free or at a reduced cost. The CDC says you do not need a doctor&rsquo;s referral.
+  </p>
+  <div class="inline-cta">
+    <p>
+      <strong>Is your child still living with problems after NEC?</strong>
+      A free case review can look at your child&rsquo;s history, even if NEC was years ago.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_inline_lasting&amp;situation=NEC%20Long-Term%20Problems" rel="noopener">
+      Ask About Long-Term Problems
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="milk-and-formula">What Research Says About Human Milk and Formula</h2>
+  <p>
+    Researchers agree on some points and still dispute others. Parents and NICU teams make these choices with what is available at the time.
+  </p>
+  <h3>What is well supported</h3>
+  <p>
+    Human milk lowers the risk of NEC. It does not remove the risk. A September 2024 Cochrane review pooled 11 trials with 2,261 babies. Donor milk cut the risk of NEC by about half compared with formula. It probably made little or no difference to deaths before going home. One of the four authors reported research funding from companies that make formula or human milk products.
+  </p>
+  <p>
+    A U.S. trial published in 2024 found NEC in 4.2 percent of babies given donor milk and 9 percent of those given preterm formula. The formula group gained weight faster, and development at about age 2 was similar. Two of the study&rsquo;s authors reported fees from Abbott or Mead Johnson, which make preterm formula.
+  </p>
+  <h3>What the FDA, CDC and NIH said</h3>
+  <p>
+    The three agencies made these points in a joint statement in October 2024:
+  </p>
+  <ul class="lawsuit-list">
+    <li>There is strong evidence that human milk protects against NEC.</li>
+    <li>There is no conclusive evidence that preterm formula causes NEC.</li>
+    <li>A lack of human milk, rather than contact with formula, is what studies link to a higher risk.</li>
+    <li>Formula is part of standard care when there is not enough human milk.</li>
+    <li>Babies should be fed as soon as it is medically safe, with whatever suitable food is available.</li>
+  </ul>
+  <h3>What is still disputed</h3>
+  <p>
+    Trials show fewer NEC cases with donor milk than with cow&rsquo;s milk formula. The dispute is over why. The agencies point to the missing protection of human milk. Families in the lawsuits say the cow&rsquo;s milk products themselves raise the risk. The companies deny it.
+  </p>
+  <p>
+    Fortifiers are also debated. These add calories and protein to breast milk, and many are made from cow&rsquo;s milk. A 2019 Cochrane review found one small trial and no clear difference in NEC. A 2025 review found less NEC with fortifiers made from human milk. Prolacta, a company that sells them, paid for that review.
+  </p>
+  <h3>What pediatricians recommend</h3>
+  <p>
+    The American Academy of Pediatrics updated its advice for very small babies in January 2026. A mother&rsquo;s own milk comes first, then donor milk. It recommends preterm formula when donor milk is not available. The Academy has also said feeding decisions belong with doctors and families.
+  </p>
+  <p>
+    Our guide to <a href="nec-formula-products-and-brand-names">NEC formula products and brand names</a> covers which products the lawsuits name.
+  </p>
+
+  <h2 id="grief">If Your Baby Died</h2>
+  <p>
+    We are sorry. You may have questions about what happened, and you may not want answers yet. Both are fine. When you feel ready, you can ask the hospital to go over your baby&rsquo;s care with you.
+  </p>
+  <p>
+    The National Maternal Mental Health Hotline is free and open day and night. It supports mothers and their families. Call or text 1-833-852-6262. If you are thinking about suicide, call or text 988.
+  </p>
+
+  <h2 id="lawsuits">What the Lawsuits Say</h2>
+  <p>
+    Families have sued Abbott, which makes Similac, and Mead Johnson, which makes Enfamil. They say cow&rsquo;s milk products raised the risk of NEC and that the companies did not warn them. The companies deny it.
+  </p>
+  <p>
+    Juries and judges have come out both ways. The case page has <a href="nec-baby-formula-lawsuit#current-status">where the lawsuits stand</a>.
+  </p>
+
+  <h2 id="records">Records to Keep</h2>
+  <p>
+    The hospital&rsquo;s medical records office can give you copies.
+  </p>
+  <ul class="lawsuit-list">
+    <li>The discharge summary</li>
+    <li>NICU feeding orders and daily feeding charts</li>
+    <li>X-ray reports and notes on the NEC diagnosis</li>
+    <li>Surgery and pathology reports, if there was an operation</li>
+    <li>Growth charts and reports from specialists since then</li>
+  </ul>
+  <p>
+    Every state sets a time limit for injury claims. See <a href="nec-baby-formula-lawsuit#deadline">how the deadline works in NEC cases</a>.
+  </p>
+
+  <h2 id="common-questions">Common Questions About NEC</h2>
+  <h3>What is the main cause of necrotizing enterocolitis?</h3>
+  <p>
+    Doctors do not know the exact cause. Being born early is the main risk factor. An immature gut, reduced blood flow to the bowel and bacteria may all play a part.
+  </p>
+  <h3>Can a baby fully recover from NEC?</h3>
+  <p>
+    Yes. Children&rsquo;s hospitals say most babies who get NEC recover and have no more feeding problems. Babies who lose part of the bowel are more likely to need long-term care.
+  </p>
+  <h3>Can NEC come back?</h3>
+  <p>
+    It can. Children&rsquo;s Healthcare of Atlanta tells parents that NEC can happen more than once in the same baby. Ask the care team which signs to watch for after you go home.
+  </p>
+  <h3>Does formula cause NEC?</h3>
+  <p>
+    The FDA, the CDC and the NIH say there is no conclusive evidence that preterm formula causes it. They also say there is strong evidence that human milk helps protect against it. Families and formula makers are arguing over this question in court.
+  </p>
+  <h3>Do I have a case if my baby had NEC?</h3>
+  <p>
+    It depends on the facts. How early your baby was born, the products used, the medical records and your state&rsquo;s deadline all matter. A free case review can look at your situation.
+  </p>
+
+  <div class="cta-box">
+    <h2>Ask About Your Baby&rsquo;s NEC</h2>
+    <p>
+      Are you unsure whether it was NEC, or what your baby was fed? You can still request a free case review on Lawsuit Center.
+    </p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="https://lawsuit.center/baby-formula-nec-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=nec_cluster&amp;utm_content=necguide_cta_box&amp;situation=Not%20Sure" rel="noopener">Get a Free Case Review</a>
+      <a class="btn btn-secondary" href="nec-baby-formula-lawsuit">Read About the Lawsuits</a>
+    </div>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="lawsuit-list">
+    <li><a href="https://www.nichd.nih.gov/health/topics/nec/conditioninfo" target="_blank" rel="noopener">National Institute of Child Health and Human Development (NICHD), about NEC (December 2021)</a> &mdash; what NEC is and when it starts. See also <a href="https://www.nichd.nih.gov/health/topics/nec/conditioninfo/symptoms" target="_blank" rel="noopener">its page on symptoms</a> and <a href="https://www.nichd.nih.gov/health/topics/nec/conditioninfo/risk" target="_blank" rel="noopener">its page on risk</a>.</li>
+    <li><a href="https://medlineplus.gov/ency/article/001148.htm" target="_blank" rel="noopener">MedlinePlus, necrotizing enterocolitis (April 6, 2025)</a> &mdash; the cause, tests, treatment, surgery, complications and when to get emergency care.</li>
+    <li><a href="https://www.nichd.nih.gov/sites/default/files/inline-files/2024.09.16_NEC_WG_report_FINAL.pdf" target="_blank" rel="noopener">NIH advisory panel report on NEC (September 16, 2024, PDF)</a> &mdash; who gets NEC, when it starts and lifelong effects. The <a href="https://www.nichd.nih.gov/sites/default/files/inline-files/202410_NEC_WG_Final_508.pdf" target="_blank" rel="noopener">summary of its findings (PDF)</a> covers donor milk and fortifiers.</li>
+    <li><a href="https://www.fda.gov/news-events/press-announcements/fda-roundup-october-11-2024" target="_blank" rel="noopener">FDA roundup (October 11, 2024)</a> &mdash; the joint statement with the CDC and the NIH.</li>
+    <li><a href="https://hpnonline.com/regulatory/news/55233318/statement-on-premature-infants-and-necrotizing-enterocolitis" target="_blank" rel="noopener">Healthcare Purchasing News, the joint statement (October 4, 2024)</a> &mdash; what the agencies said about human milk and about formula. <a href="https://contemporarypediatrics.com/view/mother-s-milk-preferred-premature-infants-infant-formulas-critically-important-federal-agency" target="_blank" rel="noopener">Contemporary Pediatrics (October 9, 2024)</a> quotes more of it.</li>
+    <li><a href="https://www.aap.org/en/news-room/news-releases/aap/2026/american-academy-of-pediatrics-updates-clinical-recommendations-promoting-use-of-human-milk-for-preterm-infants/" target="_blank" rel="noopener">American Academy of Pediatrics, human milk for very small babies (January 12, 2026)</a> &mdash; the order of feeding choices.</li>
+    <li><a href="https://aap.org/en/news-room/news-releases/aap/2024/aap-statement-in-response-to-nec-lawsuit-verdicts" target="_blank" rel="noopener">American Academy of Pediatrics, statement on the NEC verdicts (July 27, 2024)</a> &mdash; the limits of human milk and who should make feeding decisions.</li>
+    <li><a href="https://www.cochrane.org/evidence/CD002971_does-donor-human-milk-prevent-severe-bowel-disorders-very-preterm-or-very-low-birthweight-infants" target="_blank" rel="noopener">Cochrane review of donor milk and formula (September 2024)</a> &mdash; NEC and deaths in the trials. The review lists <a href="https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD002971.pub6/information" target="_blank" rel="noopener">its authors&rsquo; funding</a>.</li>
+    <li><a href="https://jamanetwork.com/journals/jama/fullarticle/2814657" target="_blank" rel="noopener">JAMA, trial of donor milk and preterm formula (February 2024)</a> &mdash; the rates of NEC, growth and development at about age 2.</li>
+    <li><a href="https://cochranelibrary.com/cdsr/doi/10.1002/14651858.CD013145.pub2/information" target="_blank" rel="noopener">Cochrane review of fortifiers (November 2019)</a> &mdash; the one trial it found.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12609769/" target="_blank" rel="noopener">Nutrients, review of fortifiers and NEC (October 2025)</a> &mdash; the later studies, and the funding from Prolacta.</li>
+    <li><a href="https://eprints.soton.ac.uk/435893/1/Contemporary_Outcomes_of_NEC_A_Systematic_Review_Complete_Paper_.pdf" target="_blank" rel="noopener">Journal of Pediatrics, outcomes after NEC (2020, PDF)</a> &mdash; survival.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777619" target="_blank" rel="noopener">Seminars in Perinatology, surgical NEC</a> &mdash; how many babies need surgery. A <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12119346/" target="_blank" rel="noopener">Korean study</a> gives the same range.</li>
+    <li><a href="https://fn.bmj.com/node/158817" target="_blank" rel="noopener">BMJ, review of bowel narrowing after NEC</a> &mdash; the 58 studies and the rate.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7220416/" target="_blank" rel="noopener">Medicine, 158 babies with narrowing after NEC (May 2020)</a> &mdash; when the signs appeared.</li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4942428/" target="_blank" rel="noopener">Study of bowel narrowing after treatment without surgery (July 2016)</a> &mdash; the signs of narrowing.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11263237" target="_blank" rel="noopener">European Journal of Pediatrics, development after NEC (April 2024)</a> &mdash; the review of 33 studies.</li>
+    <li><a href="https://elgan.fpg.unc.edu/?p=1531" target="_blank" rel="noopener">Pediatrics, children followed to ages 10 and 15 (November 2022)</a> &mdash; growth and development years later.</li>
+    <li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/short-bowel-syndrome/all-content" target="_blank" rel="noopener">National Institute of Diabetes and Digestive and Kidney Diseases, short bowel syndrome (April 2023)</a> &mdash; symptoms, treatment and signs of dehydration.</li>
+    <li><a href="https://my.clevelandclinic.org/health/diseases/14725-short-bowel-syndrome-in-children" target="_blank" rel="noopener">Cleveland Clinic, short bowel syndrome in children (June 1, 2023)</a> &mdash; treatment and outlook.</li>
+    <li><a href="https://www.seattlechildrens.org/conditions/necrotizing-enterocolitis/" target="_blank" rel="noopener">Seattle Children&rsquo;s, NEC</a> &mdash; signs, tests, days of antibiotics and surgery.</li>
+    <li><a href="https://choa.org/-/media/Files/Childrens/teaching-sheets/necrotizing-enterocolitis-nec.pdf" target="_blank" rel="noopener">Children&rsquo;s Healthcare of Atlanta, NEC teaching sheet (February 2026, PDF)</a> &mdash; signs, days without feeding, ostomy care and whether NEC can return.</li>
+    <li><a href="https://www.childrensmn.org/educationmaterials/parents/article/7752/necrotizing-enterocolitis/" target="_blank" rel="noopener">Children&rsquo;s Minnesota, NEC (May 2023)</a> &mdash; signs, recovery and closing an ostomy.</li>
+    <li><a href="https://www.ucsfhealth.org/childrens/care/conditions/necrotizing-enterocolitis" target="_blank" rel="noopener">UCSF Benioff Children&rsquo;s Hospitals, NEC</a> &mdash; swollen bellies, breathing help and drains.</li>
+    <li><a href="https://www.nationwidechildrens.org/conditions/necrotizing-enterocolitis-nec" target="_blank" rel="noopener">Nationwide Children&rsquo;s Hospital, NEC (October 2021)</a> &mdash; signs and life after an ostomy is closed.</li>
+    <li><a href="https://www.cdc.gov/act-early/early-intervention/" target="_blank" rel="noopener">CDC, early intervention</a> &mdash; help for children under 3, and how to ask for it.</li>
+    <li><a href="https://mchb.hrsa.gov/national-maternal-mental-health-hotline/faq" target="_blank" rel="noopener">National Maternal Mental Health Hotline, questions and answers (November 2023)</a> &mdash; the number, hours and cost.</li>
+  </ul>
+
+  <h2>Related Guides</h2>
+  <div class="content-box">
+    <ul class="toc-list">
+      <li><a href="nec-baby-formula-lawsuit">NEC Baby Formula Lawsuit</a></li>
+      <li><a href="nec-formula-products-and-brand-names">NEC Formula Products and Brand Names</a></li>
+      <li><a href="statute-of-limitations-basics">Filing Deadlines</a></li>
+      <li><a href="what-evidence-helps-a-lawsuit">What Evidence Helps a Lawsuit?</a></li>
+      <li><a href="browse-lawsuits">Browse All Lawsuits</a></li>
+    </ul>
+  </div>
+  <section class="article-meta">
+    <div class="author-box">
+
+      <div class="author-photo">
+        <img src="david-meldofsky.webp" alt="David Meldofsky" loading="lazy">
+      </div>
+
+      <div class="author-details">
+        <h3>About the Author</h3>
+
+        <p>
+          <strong><a href="david-meldofsky">David Meldofsky</a></strong> is a California-licensed attorney and the founder of Lawsuit Informer. The site helps people understand lawsuits, consumer safety issues, and legal rights related to defective products and toxic exposures.
+        </p>
+
+        <p>
+          Learn more about our
+          <a href="editorial-policy">Editorial Policy</a>
+          or
+          <a href="contact">Contact us</a>.
+        </p>
+
+        <p>
+          <strong>Last Updated:</strong> <time datetime="2026-12-23">December 23, 2026</time>
+        </p>
+
+        <p>
+          Educational information only. Not legal advice. No attorney-client relationship is formed.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content footer-content--split">
+      <div class="footer-brand">
+        <h3>Lawsuit Informer</h3>
+        <p>Lawsuit Informer is a legal education site edited by David Meldofsky, a California attorney. It explains lawsuits, consumer safety issues, toxic exposure and legal rights in plain language.</p>
+        <p class="footer-contact">Questions about the site or its educational content?<br><a href="mailto:hello@lawsuitinformer.com">hello@lawsuitinformer.com</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="start-here">Start Here</a></li>
+          <li><a href="how-lawsuits-work">How Lawsuits Work</a></li>
+          <li><a href="legal-guides">Legal Guides</a></li>
+          <li><a href="browse-lawsuits">Browse Lawsuits</a></li>
+          <li><a href="illnesses-linked-to-lawsuits">Illnesses</a></li>
+          <li><a href="symptoms-linked-to-lawsuits">Symptoms</a></li>
+          <li><a href="news-and-analysis">News &amp; Analysis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul class="footer-links">
+          <li><a href="about">About</a></li>
+          <li><a href="dr-thomas-hatzilabrou">Medical Reviewer</a></li>
+          <li><a href="professor-perspective">Professor Perspective</a></li>
+          <li><a href="editorial-policy">Editorial Policy</a></li>
+          <li><a href="contributor-guidelines">Write for Us</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--network">
+        <h3>Network</h3>
+        <ul class="footer-links">
+          <li><a href="https://lawsuit.center" target="_blank" rel="noopener">Lawsuit Center</a><span class="footer-label">Case review and referral</span></li>
+          <li><a href="https://lawsuitintelligencer.com" target="_blank" rel="noopener">Lawsuit Intelligencer</a><span class="footer-label">Industry analysis</span></li>
+          <li><a href="https://davidmeldofsky.com" target="_blank" rel="noopener">David Meldofsky</a><span class="footer-label">Editor &amp; founder</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <h3>Follow Lawsuit Informer</h3>
+        <div class="social-links">
+          <a href="https://linkedin.com/company/lawsuitinformer" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <p>Attorney-led legal education. Information provided for educational purposes only and not legal advice. No attorney-client relationship is formed.</p>
+      <p class="footer-attorney">Attorney advertising. Responsible attorney: David Meldofsky, 6210 Wilshire Blvd. Ste 200, Los Angeles, CA 90048.</p>
+      <p class="footer-legal">&copy; 2026 Lawsuit Informer. All rights reserved. <a href="privacy-policy">Privacy Policy</a> <a href="disclaimer">Legal Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const navToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.getElementById("site-menu");
+    if (navToggle && siteNav) {
+      navToggle.addEventListener("click", function () {
+        const isOpen = siteNav.classList.toggle("open");
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    }
+  });
+</script>
+<!-- LI-DARK-JS:BEGIN -->
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+  if (!btns.length) return;
+
+  var root = document.documentElement;
+  var LIGHT_BAR = '#fbf6e8';   /* existing theme-color meta value */
+  var DARK_BAR  = '#161411';   /* keep in sync with dark --bg */
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function paint(t) {
+    root.setAttribute('data-theme', t);
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(t === 'dark'));
+      btns[i].setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? DARK_BAR : LIGHT_BAR);
+  }
+
+  function onToggle() {
+    root.classList.add('theme-anim');
+    var next = current() === 'dark' ? 'light' : 'dark';
+    paint(next);
+    try { localStorage.setItem('li-theme', next); } catch (e) {}
+    decorate();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].hidden = false;
+    btns[i].addEventListener('click', onToggle);
+  }
+  paint(current());
+
+  /* Carry the live theme onto lawsuit.center links (decorate + just-in-time) */
+  var PARTNER = /(^|\.)lawsuit\.center$/i;
+  function stamp(a) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (!PARTNER.test(u.hostname)) return;
+      u.searchParams.set('theme', current());
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  function decorate() {
+    var links = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < links.length; i++) stamp(links[i]);
+  }
+  function freshen(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (a) stamp(a);
+  }
+  document.addEventListener('click', freshen, true);
+  document.addEventListener('auxclick', freshen, true);
+  decorate();
+
+  /* Outbound CTA click -> GA4. cta_click listener v5. The form lives on
+     lawsuit.center, so this is the only conversion signal Informer can record
+     on its own side. cta_href is the destination path with no query string,
+     so BigQuery can tell an intake form from a case guide or a PDF. A plain
+     same-tab click is held until GA4 confirms the send or 300 ms pass, so the
+     event is not lost to the navigation. v5 also copies the slot name into a
+     plain slot= parameter on every tagged Center link, because link-cleaning
+     browser tools remove utm_* before the Center page loads. Center reads
+     slot when utm_content is missing. It runs with or without gtag. */
+  function slotStamp(a) {
+    try {
+      if (a.closest && a.closest('footer, nav, header')) return;
+      var u = new URL(a.href, location.href);
+      var c = u.searchParams.get('utm_content');
+      if (!c || u.searchParams.get('slot') === c) return;
+      u.searchParams.set('slot', c);
+      a.href = u.toString();
+    } catch (err) {}
+  }
+  (function () {
+    var all = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < all.length; i++) slotStamp(all[i]);
+  })();
+  function ctaClick(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (!a) return;
+    slotStamp(a);
+    if (typeof window.gtag !== 'function') return;
+    /* Chrome is not a CTA. The sitewide footer link to lawsuit.center appears on
+       every page untagged, so counting it would bury every real referral under
+       one enormous 'unknown' slot. */
+    if (a.closest && a.closest('footer, nav, header')) return;
+    var slot = 'unknown';
+    var href = 'unknown';
+    try {
+      var u = new URL(a.href, location.href);
+      slot = u.searchParams.get('utm_content') || 'unknown';
+      href = (u.pathname || '/').slice(0, 100);
+    } catch (err) {}
+    var params = {
+      cta_slot: slot,
+      cta_page: location.pathname,
+      cta_label: (a.textContent || '').trim().slice(0, 60),
+      cta_href: href,
+      transport_type: 'beacon'
+    };
+    /* Only a plain left click that will navigate this tab needs holding. */
+    var hold = e.type === 'click' && e.button === 0 && !e.defaultPrevented &&
+      !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+      (a.target || '_self') === '_self' && !a.hasAttribute('download');
+    if (!hold) { window.gtag('event', 'cta_click', params); return; }
+    e.preventDefault();
+    var done = false;
+    var go = function () { if (done) return; done = true; location.href = a.href; };
+    params.event_callback = go;
+    params.event_timeout = 300;
+    window.gtag('event', 'cta_click', params);
+    setTimeout(go, 300);
+  }
+  document.addEventListener('click', ctaClick, true);
+  document.addEventListener('auxclick', ctaClick, true);
+
+  /* Time-of-day theme: with no saved choice, switch at 7 pm and 7 am on the
+     visitor's clock while the page is open, and recheck when the tab comes
+     back. Keep DARK_FROM / DARK_UNTIL in step with LI-DARK-INIT. */
+  var DARK_FROM = 19, DARK_UNTIL = 7, clockTimer = null;
+  function saved() {
+    var s = null;
+    try { s = localStorage.getItem('li-theme'); } catch (err) {}
+    return (s === 'dark' || s === 'light') ? s : null;
+  }
+  function byClock() {
+    var h = new Date().getHours();
+    return (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  function followClock() {
+    clearTimeout(clockTimer);
+    if (saved()) return;
+    if (current() !== byClock()) paint(byClock());
+    var now = new Date(), next = new Date(now);
+    next.setHours(byClock() === 'dark' ? DARK_UNTIL : DARK_FROM, 0, 5, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    clockTimer = setTimeout(followClock, Math.min(next - now, 3600000));
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) followClock();
+  });
+  followClock();
+})();
+</script>
+<!-- LI-DARK-JS:END -->
+<!-- LI-READ:BEGIN -->
+<script>
+/* Read depth (add_read_depth.py). read-depth v1. Tells GA4 how far down the article a
+   reader got (read_depth, section_reached), what they opened (fold_open), and which
+   same-site links they used (jump_click, page_link). Nothing on the page changes and no
+   click is held. Events wait for gtag in a short queue and are dropped if it never loads. */
+(function () {
+  if (window.__liRead) return; window.__liRead = true;
+  var main = document.querySelector('main');
+  if (!main) return;
+
+  var queue = [], timer = null, tries = 0;
+  function flush() {
+    timer = null;
+    if (typeof window.gtag !== 'function') {
+      if (queue.length && tries++ < 40) timer = setTimeout(flush, 500);
+      return;
+    }
+    while (queue.length) { var ev = queue.shift(); window.gtag('event', ev[0], ev[1]); }
+  }
+  function send(name, p) {
+    if (queue.length >= 40) return;
+    p.transport_type = 'beacon';
+    queue.push([name, p]);
+    if (!timer) flush();
+  }
+
+  /* Seconds the page has been in front of the reader. */
+  var shown = 0, since = document.hidden ? 0 : Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (since) shown += Date.now() - since; since = 0; }
+    else if (!since) since = Date.now();
+  });
+  function secs() { return Math.round((shown + (since ? Date.now() - since : 0)) / 1000); }
+
+  var jumped = location.hash.length > 1 ? 1 : 0;
+  window.addEventListener('hashchange', function () { jumped = 1; });
+
+  /* How far the bottom of the screen has got through <main>. */
+  var MARKS = [25, 50, 75, 90], hit = {}, left = MARKS.length, waiting = false;
+  function depth() {
+    waiting = false;
+    if (!left || document.hidden) return;
+    var r = main.getBoundingClientRect();
+    if (!(r.height > 0)) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var pct = (vh - r.top) / r.height * 100;
+    for (var i = 0; i < MARKS.length; i++) {
+      if (pct >= MARKS[i] && !hit[MARKS[i]]) {
+        hit[MARKS[i]] = 1; left--;
+        send('read_depth', {depth: MARKS[i], secs: secs(), jumped: jumped});
+      }
+    }
+  }
+  function onScroll() { if (waiting) return; waiting = true; setTimeout(depth, 200); }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  setTimeout(depth, 3000);
+
+  /* Each h2 with an id, the first time it is on screen. */
+  var heads = Array.prototype.slice.call(main.querySelectorAll('h2[id]'), 0, 24);
+  if (heads.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en.isIntersecting) continue;
+        io.unobserve(en.target);
+        send('section_reached', {section: en.target.id.slice(0, 60),
+          section_n: heads.indexOf(en.target) + 1, section_of: heads.length,
+          secs: secs(), jumped: jumped});
+      }
+    });
+    for (var h = 0; h < heads.length; h++) io.observe(heads[h]);
+  }
+
+  function text(el) { return (el.textContent || '').replace(/\s+/g, ' ').replace(/^ | $/g, '').slice(0, 60); }
+  function sectionOf(el) {
+    var id = '';
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].compareDocumentPosition(el) & 4) id = heads[i].id; else break;
+    }
+    return id.slice(0, 60);
+  }
+  function areaOf(el) {
+    if (el.closest('.li-rail')) return 'rail';
+    if (el.closest('.on-this-page, .toc-list')) return 'toc';
+    var d = el.closest('details.page-disclosure');
+    return d ? (d.getAttribute('data-fold') || 'fold') : 'body';
+  }
+  function pathOf(p) { return p.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+
+  /* Capture phase, so the fold's state is read before the click changes it. */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !main.contains(t)) return;
+    var sum = t.closest('summary');
+    if (sum && sum.parentNode && sum.parentNode.tagName === 'DETAILS') {
+      /* The Ask a question box sends its own question_open. */
+      var box = sum.parentNode;
+      if (!box.open && !box.closest('.li-ask')) {
+        var kind = box.getAttribute('data-fold') || (box.className || '').split(' ')[0] ||
+          (box.closest('.li-signup') ? 'signup' : 'details');
+        send('fold_open', {fold: kind.slice(0, 40), fold_label: text(sum), section: sectionOf(sum)});
+      }
+      return;
+    }
+    var more = t.closest('button.li-more');
+    if (more) {
+      send('fold_open', {fold: 'more', fold_label: text(more), section: sectionOf(more)});
+      return;
+    }
+    var a = t.closest('a[href]');
+    if (!a || a.closest('nav, header, footer')) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.hostname !== location.hostname) return;
+    if (/\.[a-z0-9]{2,5}$/i.test(u.pathname) && !/\.html$/i.test(u.pathname)) return;
+    if (pathOf(u.pathname) === pathOf(location.pathname)) {
+      if (u.hash.length > 1) send('jump_click', {jump_to: u.hash.slice(1, 81), link_area: areaOf(a)});
+      return;
+    }
+    send('page_link', {link_path: pathOf(u.pathname).slice(0, 100), link_area: areaOf(a),
+      section: sectionOf(a)});
+  }, true);
+})();
+</script>
+<!-- LI-READ:END -->
+</body>
+</html>
