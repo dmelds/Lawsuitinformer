@@ -53,10 +53,11 @@ the feed and the Last updated stamp move only when a reader would see
 something new. When the rows change, dateModified and both visible stamps move
 to today.
 
-The homepage carries a short strip of the same rows, the five most recently
+The homepage carries a short strip of the same rows, the three most recently
 changed open cases, between <!-- LI-BOARD:BEGIN --> and <!-- LI-BOARD:END --> in
-index.html. On the first run the block is inserted after the credibility strip;
-after that it is replaced in place. index.html is written only when the strip
+index.html. The markers sit in the hero's right-hand column (under the search box
+on a phone) and the block is replaced in place, so the page decides where it goes.
+With no markers, the block is inserted after the credibility strip. index.html is written only when the strip
 changed, on the same rule as the board.
 
 The homepage's "Find Your Case" list is written by the same run, between
@@ -114,7 +115,7 @@ import case_links  # noqa: E402
 SITE = "https://lawsuitinformer.com"
 OUT = "current-mass-tort-cases.html"
 HOME = "index.html"
-HOME_ROWS = 5
+HOME_ROWS = 3
 HOME_BEGIN = "<!-- LI-BOARD:BEGIN -->"
 HOME_END = "<!-- LI-BOARD:END -->"
 HOME_ANCHOR = "<!-- ===================== END CREDIBILITY STRIP ===================== -->"
@@ -230,7 +231,7 @@ DIRECTORY = {
     "talcum-powder-lawsuit-updates": ("talcum-powder-ovarian-cancer-lawsuit", "Talcum Powder and Cancer", ""),
     "transvaginal-mesh-litigation-update": ("transvaginal-mesh-lawsuits", "Transvaginal Mesh", ""),
     "tylenol-lawsuit-updates": ("tylenol-autism-lawsuits", "Tylenol and Autism", ""),
-    "video-game-addiction-lawsuit-update": ("video-game-addiction-lawsuit", "Video Games and Roblox", ""),
+    "video-game-addiction-lawsuit-update": ("video-game-addiction-lawsuit", "Video Game Addiction", ""),
 }
 CASES_BEGIN = "<!-- LI-CASES:BEGIN -->"
 CASES_END = "<!-- LI-CASES:END -->"
@@ -397,6 +398,21 @@ def tone(row: dict) -> str:
     if row["closed"]:
         return "quiet"
     return "watch"
+
+
+# On the homepage strip green means money is settled: a deal approved or claims already paid
+# out. "Settlement pending" and "Settlement stalled" stay amber, and so does a trial date.
+SETTLED_WORDS = re.compile(r"\bsettled\b|\bsettlement approved\b", re.I)
+NOT_SETTLED = re.compile(r"\b(no|not|never)\b", re.I)
+
+
+def home_tone(row: dict) -> str:
+    """The strip's tag color. A reader deadline is still red and a closed case still grey."""
+    t = tone(row)
+    if t in ("urgent", "quiet"):
+        return t
+    s = row["status"]
+    return "live" if SETTLED_WORDS.search(s) and not NOT_SETTLED.search(s) else "watch"
 
 
 def render_row(row: dict, today: _dt.date) -> str:
@@ -725,13 +741,13 @@ def render_home(rows: list, today: _dt.date, stamp: str) -> str:
                 meta_bits.append(f'<span class="hb-next">NEXT {short(r["next_date"])}</span>')
         items.append(
             f'<li><span><a class="hb-name" href="{r["slug"]}">{esc(r["name"])}</a>'
-            f'<span class="hb-pill hb-{tone(r)}">{esc(r["status"].upper())}</span></span>'
+            f'<span class="hb-pill hb-{home_tone(r)}">{esc(r["status"].upper())}</span></span>'
             f'<span class="hb-meta">{" &middot; ".join(meta_bits)}</span>'
             f'<p class="hb-lead">{esc(lead)}</p></li>')
     return (f"{HOME_BEGIN}\n{HOME_CSS}\n"
             '<section class="section hb"><div class="container narrow">'
-            f'<div class="hb-head"><h2>Latest in Court</h2><span class="hb-when">AS OF {short(stamp)}, {_dt.date.fromisoformat(stamp).year}</span>'
-            f'<a class="hb-all" href="current-mass-tort-cases">All {len(rows)} cases we track &rarr;</a></div>'
+            f'<div class="hb-head"><h2>Latest in Court</h2>'
+            f'<a class="hb-all" href="current-mass-tort-cases">All {len(rows)} cases &rarr;</a></div>'
             "<ul>" + "".join(items) + "</ul></div></section>\n" + HOME_END)
 
 
@@ -739,7 +755,7 @@ def render_home(rows: list, today: _dt.date, stamp: str) -> str:
 # Each row is two lines: the name, then the status with "Updates" at the right. Two tap targets
 # cover the row with no dead space: the right-hand strip (the Updates link, stretched to the
 # row's height) opens the update page, and everything else opens the guide. On wide screens the
-# list runs in two columns. Night values: --ink-muted and --link come from the theme; the
+# list runs in two columns, then three. Night values: --ink-muted and --link come from the theme; the
 # deadline red is the board's (#e07a5f on #161411).
 CASES_CSS = """<style id="li-cases">
 .hp-cases{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
@@ -754,6 +770,7 @@ CASES_CSS = """<style id="li-cases">
 .hp-cases .hp-upd{font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;}
 .hp-cases .hp-upd::after{content:"";position:absolute;z-index:1;top:0;right:0;bottom:0;width:80px;}
 @media (min-width:701px){.hp-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;}}
+@media (min-width:960px){.hp-cases{grid-template-columns:repeat(3,minmax(0,1fr));}}
 :root[data-theme="dark"] .hp-cases .hp-case:hover{color:#eea985;}
 :root[data-theme="dark"] .hp-cases .hp-st-dl{color:#e07a5f;}
 </style>"""

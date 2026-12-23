@@ -52,7 +52,7 @@ in ASK in generate_status_board.py, each one going to that case's own form. The 
 part of the digest, so a line added to or cut from ASK rewrites this page on its next run.
 
 The same run keeps the board's links in step: a "Latest in the States" strip on
-index.html, under the Congress strip (five rows, newest move first, at most two per case so
+index.html, beside the Congress strip (three rows, newest move first, at most two per case so
 a case with many laws cannot fill it), and one small link, "N state laws", on every case
 page a law or bill names, between <!-- LI-STATE-LINK:BEGIN --> and END. It shares one small
 line with the status board and Congress board links, below the page's case-review strip
@@ -497,11 +497,8 @@ HOME = "index.html"
 HOME_ROWS = 3
 HOME_PER_CASE = 2                                    # most rows one case may take on the homepage strip
 HOME_BEGIN, HOME_END = "<!-- LI-STATES:BEGIN -->", "<!-- LI-STATES:END -->"
-HOME_AFTER = [cb.HOME_END, cb.HOME_AFTER]            # after the Congress strip, else after the status board strip
+HOME_AFTER = ["<!-- LI-STATES-SLOT -->"]             # beside the Congress strip, when the markers are missing
 LINK_BEGIN, LINK_END = case_links.MARKS["state"]
-HOME_CSS = """<style id="li-states-strip">
-.hb.hb-states{margin-top:32px;padding:30px 0 22px;}
-</style>"""
 
 
 def render_home(rows: list, stamp: str) -> str:
@@ -534,10 +531,10 @@ def render_home(rows: list, stamp: str) -> str:
             f'<span class="hb-pill hb-{r["tone"]}">{esc(r["stage"].upper())}</span></span>'
             f'<span class="hb-meta">{when}</span>'
             f'<p class="hb-lead">{esc(r["case"])}: {esc(cb.first_sentence(r["line"]))}</p></li>')
-    return (f"{HOME_BEGIN}\n{HOME_CSS}\n"
-            '<section class="section alt hb hb-states"><div class="container narrow">'
-            f'<div class="hb-head"><h2>Latest in the States</h2><span class="hb-when">AS OF {short(stamp)}</span>'
-            f'<a class="hb-all" href="{SLUG}">All {len(live)} state laws and bills we follow &rarr;</a></div>'
+    return (f"{HOME_BEGIN}\n"
+            '<section class="section hb hb-states"><div class="container narrow">'
+            f'<div class="hb-head"><h2>Latest in the States</h2>'
+            f'<a class="hb-all" href="{SLUG}">All {len(live)} laws and bills &rarr;</a></div>'
             "<ul>" + "".join(items) + "</ul></div></section>\n" + HOME_END)
 
 
@@ -558,7 +555,7 @@ def write_home(rows: list, stamp: str, dry_run: bool) -> bool:
     else:
         after = next((a for a in HOME_AFTER if a in home), "")
         if not after:
-            warn(f"{HOME} has neither the Congress strip nor the status board strip, state strip skipped")
+            warn(f"{HOME} has neither the LI-STATES markers nor the LI-STATES-SLOT anchor, state strip skipped")
             return False
         new = home.replace(after, after + "\n" + block, 1)
     if new == home:
