@@ -1524,6 +1524,12 @@ window.SEARCH_INDEX = [
     text: "spinal cord stimulator spinal cord stimulators scs neurostimulator nerve stimulator back pain implant pulse generator lead boston scientific wavewriter abbott proclaim eterna st jude nevro senza hfx medtronic intellis vanta explant removal mdl 3181 mdl 3194 mdl 3195"
   },
   {
+    title: "Spinal Cord Stimulator Side Effects and Removal",
+    url: "spinal-cord-stimulator-side-effects",
+    category: "Legal Guide",
+    text: "spinal cord stimulator side effects complications problems removal remove removed explant explantation revision surgery scs neurostimulator lead migration moved wire broken lead paddle percutaneous battery pain infection shocks burning mri recovery"
+  },
+  {
     title: "Olympus Scope Lawsuit: Infections After ERCP or Colonoscopy",
     url: "olympus-scope-infection-lawsuit",
     category: "Lawsuit Topic",
