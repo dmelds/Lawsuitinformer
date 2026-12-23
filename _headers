@@ -31,6 +31,8 @@
   Link: <https://lawsuitinformer.com/antonetti-v-activision-blizzard>; rel="canonical"
 /case-filings/baggaley-v-roblox-complaint.pdf
   Link: <https://lawsuitinformer.com/baggaley-v-roblox>; rel="canonical"
+/case-filings/ftc-v-roblox-complaint.pdf
+  Link: <https://lawsuitinformer.com/roblox-lawsuit>; rel="canonical"
 
 # Court filings (AI litigation cluster)
 /case-filings/parish-v-openai-complaint.pdf
@@ -135,6 +137,16 @@
 # Court filings (Roundup cluster)
 /case-filings/hoge-v-monsanto-summary-judgment-order.pdf
   Link: <https://lawsuitinformer.com/roundup-lawsuit-updates>; rel="canonical"
+
+# Court filings (Olympus scope cluster)
+/case-filings/ingram-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
+/case-filings/passero-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
+/case-filings/robinson-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
+/case-filings/thompson-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
 
 # perf:cache-policy
 /fonts/*

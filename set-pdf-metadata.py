@@ -56,6 +56,8 @@ TITLES = {
         "Doe v. OpenAI Foundation Class Action Complaint",
     "emma-doe-v-google-complaint.pdf":
         "Emma Doe v. Google Complaint",
+    "ftc-v-roblox-complaint.pdf":
+        "FTC v. Roblox Complaint",
     "florida-ag-v-openai-complaint.pdf":
         "Florida v. OpenAI Complaint",
     "four-states-v-ai-companies-complaint.pdf":
@@ -100,6 +102,14 @@ TITLES = {
         "Prairie Island Indian Community v. 3M PFAS Complaint",
     "utah-v-3m-pfas-complaint.pdf":
         "Utah v. 3M PFAS Complaint",
+    "ingram-v-olympus-complaint.pdf":
+        "Ingram v. Olympus Complaint",
+    "passero-v-olympus-complaint.pdf":
+        "Passero v. Olympus Complaint",
+    "robinson-v-olympus-complaint.pdf":
+        "Robinson v. Olympus Complaint",
+    "thompson-v-olympus-complaint.pdf":
+        "Thompson v. Olympus Complaint",
     "raine-v-openai-complaint.pdf":
         "Raine v. OpenAI Complaint",
     "raine-v-openai-first-amended-complaint.pdf":
