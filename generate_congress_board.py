@@ -69,11 +69,12 @@ its date, as it does on the status board.
 
 The same run keeps two links to the board in step, the way generate_status_board.py
 does for the status board:
-  index.html     a "Latest in Congress" strip, the five bills that moved most
-                 recently, between <!-- LI-CONGRESS:BEGIN --> and END. It goes right
-                 after the status board's strip (<!-- LI-BOARD:END -->), or after the
-                 credibility strip when that strip is missing. It reuses that strip's
-                 styles inside a tinted panel (HOME_CSS) so the two read as separate.
+  index.html     a "Latest in Congress" strip, the three bills that moved most
+                 recently, between <!-- LI-CONGRESS:BEGIN --> and END. It sits beside
+                 the state strip, below the case list, and is replaced in place. With
+                 no markers it goes after <!-- LI-CONGRESS-SLOT -->, or after the
+                 credibility strip when that is missing. It reuses the status board
+                 strip's classes; the homepage's own styles lay the pair out.
   case pages     every lawsuitinformer.com page a bill on the board names gets one small
                  link, "N bills in Congress", to that case on the board, between
                  <!-- LI-CONGRESS-LINK:BEGIN --> and END. It shares one small line with
@@ -697,7 +698,7 @@ def case_anchor(case: str) -> str:
 HOME = "index.html"
 HOME_ROWS = 3
 HOME_BEGIN, HOME_END = "<!-- LI-CONGRESS:BEGIN -->", "<!-- LI-CONGRESS:END -->"
-HOME_AFTER = "<!-- LI-BOARD:END -->"
+HOME_AFTER = "<!-- LI-CONGRESS-SLOT -->"
 HOME_ANCHOR = "<!-- ===================== END CREDIBILITY STRIP ===================== -->"
 LINK_BEGIN, LINK_END = case_links.MARKS["congress"]
 
@@ -713,13 +714,6 @@ def first_sentence(text: str) -> str:
         lead = (lead + " " + parts[1].strip()).strip()
     return lead
 
-
-# The Congress strip sits right under the status board's "Latest in Court" strip and reuses its
-# classes. A tinted panel with rules above and below (the site's .section.alt) and a gap before it
-# keeps the two strips from reading as one list.
-HOME_CSS = """<style id="li-congress-strip">
-.hb.hb-congress{margin-top:32px;padding:30px 0 22px;}
-</style>"""
 
 
 def render_home(rows: list, stamp: str) -> str:
@@ -738,11 +732,10 @@ def render_home(rows: list, stamp: str) -> str:
             f'<span class="hb-pill hb-{r["tone"]}">{esc(r["stage"].upper())}</span></span>'
             f'<span class="hb-meta">{when}</span>'
             f'<p class="hb-lead">{esc(r["case"])}: {esc(first_sentence(r["line"]))}</p></li>')
-    d = _dt.date.fromisoformat(stamp)
-    return (f"{HOME_BEGIN}\n{HOME_CSS}\n"
-            '<section class="section alt hb hb-congress"><div class="container narrow">'
-            f'<div class="hb-head"><h2>Latest in Congress</h2><span class="hb-when">AS OF {short(stamp)}</span>'
-            f'<a class="hb-all" href="{SLUG}">All {len(live)} bills we follow &rarr;</a></div>'
+    return (f"{HOME_BEGIN}\n"
+            '<section class="section hb hb-congress"><div class="container narrow">'
+            f'<div class="hb-head"><h2>Latest in Congress</h2>'
+            f'<a class="hb-all" href="{SLUG}">All {len(live)} bills &rarr;</a></div>'
             "<ul>" + "".join(items) + "</ul></div></section>\n" + HOME_END)
 
 
@@ -765,7 +758,7 @@ def write_home(rows: list, stamp: str, dry_run: bool) -> bool:
     elif HOME_ANCHOR in home:
         new = home.replace(HOME_ANCHOR, HOME_ANCHOR + "\n\n" + block + "\n", 1)
     else:
-        warn(f"{HOME} has neither the status board strip nor the credibility-strip anchor, strip skipped")
+        warn(f"{HOME} has neither the LI-CONGRESS-SLOT anchor nor the credibility-strip anchor, strip skipped")
         return False
     if new == home:
         print("homepage Congress strip unchanged")

@@ -332,30 +332,51 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 #main{--hp-h2:1.5rem;}
 @media (min-width:701px){#main{--hp-h2:1.75rem;}}
 
-/* Hero: one phone screen, with the first board row in view. */
-.hp-hero{padding:clamp(34px,6vw,84px) 0 clamp(26px,4vw,56px);}
-.hp-hero h1{font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.05;max-width:19ch;margin:0 0 14px;}
-.hp-hero .hero-subtext{font-size:clamp(1.05rem,1.4vw,1.25rem);margin:0 0 18px;max-width:52ch;}
-.hp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;max-width:580px;}
+/* Hero: headline and search on the left, the latest court moves on the right. On a phone the
+   court moves follow the search box. */
+.hp-hero{padding:clamp(28px,4.3vw,52px) 0 clamp(26px,3.3vw,40px);}
+.hp-hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px;align-items:start;}
+.hp-hero-side{border-left:1px solid var(--rule);padding-left:40px;scroll-margin-top:84px;}
+.hp-hero h1{font-size:clamp(2rem,3.7vw,2.85rem);line-height:1.08;max-width:none;margin:0 0 16px;}
+.hp-hero .hero-subtext{font-size:clamp(1.05rem,1.4vw,1.25rem);margin:0 0 20px;max-width:46ch;}
+.hp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;max-width:580px;}
 .hp-chips a{font-family:var(--sans);display:inline-flex;align-items:center;min-height:40px;padding:8px 15px;
   border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);
   font-size:14px;font-weight:500;line-height:1.2;}
 .hp-chips a:hover{background:var(--ink-strong);border-color:var(--ink-strong);color:var(--bg);}
-.hp-hero .hp-search{position:relative;display:block;max-width:580px;margin:0 0 14px;}
+.hp-hero .hp-search{position:relative;display:block;max-width:580px;margin:0 0 16px;}
 .hp-hero .hp-search input[type="search"]{display:block;width:100%;min-height:50px;padding:13px 104px 13px 18px;font-size:16px;}
 .hp-hero .hp-search .btn{position:absolute;top:5px;right:5px;bottom:5px;width:auto;min-height:0;padding:0 20px;}
 .hp-hero .hp-search .btn:hover{transform:none;}
 .hp-hero .hp-notes{font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-muted);margin:0;max-width:580px;}
 .hp-hero .hp-notes span{display:block;}
 
-/* The three boards: one heading size, and type a phone can read. */
+/* The three boards take the width of the column they sit in. Each row is the name, then the
+   tag and date, then the sentence. */
+#main .hb{padding:0;margin:0;background:none;border:0;}
+#main .hb > .container{max-width:none;padding:0;}
+#main .hb .hb-head{flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:12px;}
 #main .hb .hb-head h2{font-size:var(--hp-h2);}
-#main .hb .hb-pill{font-size:10.5px;display:inline-block;max-width:100%;white-space:normal;line-height:1.35;}
-#main .hb .hb-meta,#main .hb .hb-when{font-size:11.5px;color:var(--ink-muted);}
+#main .hb .hb-all{margin-left:0;}
+#main .hb li{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:13px 0;}
+#main .hb li > span:first-child{display:contents;}
+#main .hb .hb-name{flex:0 0 100%;line-height:1.25;overflow-wrap:break-word;}
+#main .hb .hb-pill{font-size:10.5px;max-width:100%;margin:0;white-space:normal;line-height:1.35;}
+#main .hb .hb-meta{font-size:11.5px;color:var(--ink-muted);}
+#main .hb .hb-lead{flex:0 0 100%;}
+
+/* Paired and three-up sections. */
+.hp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;align-items:start;}
+.hp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;}
+.hp-two .hp-h3{margin-top:4px;}
+/* The signup box arrives in its own section; inside a column that section adds nothing. */
+#main .hp-two .hp-sec{padding:0;}
+#main .hp-two .hp-sec > .container{max-width:none;padding:0;}
+#main .hp-two .li-signup{background:var(--surface);}
 
 /* Sections under the boards: one width, one heading size, one rhythm. */
 #main .li-signup{margin:0;}
-.hp-sec{padding:clamp(40px,6vw,64px) 0;}
+.hp-sec{padding:clamp(36px,4.6vw,56px) 0;}
 #main .hp-sec h2{font-size:var(--hp-h2);line-height:1.15;margin:0 0 12px;}
 .hp-sec .eyebrow{margin:0 0 10px;}
 .hp-sec p:not([class]){font-family:var(--serif);font-size:1.05rem;line-height:1.6;color:var(--ink);margin:0 0 14px;max-width:60ch;}
@@ -372,7 +393,7 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
   font-size:14px;font-weight:500;line-height:1.2;}
 .hp-links a:hover{background:var(--ink-strong);border-color:var(--ink-strong);color:var(--bg);}
 
-.hp-pubs{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule);max-width:60ch;}
+.hp-pubs{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule);}
 .hp-pubs li{border-bottom:1px solid var(--rule);}
 .hp-pubs a{border-bottom:0;}
 .hp-pubs .hp-pub-main{display:block;padding:12px 0;}
@@ -383,28 +404,34 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 .hp-pubs .hp-pub-alt{display:inline-flex;align-items:center;min-height:40px;margin:-6px 0 6px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--link-hover);}
 .hp-pubs .hp-pub-alt:hover{color:var(--ink-strong);}
 .hp-sec .hp-pubs + .hp-more{margin-top:16px;}
-.hp-commit{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule);max-width:60ch;}
+.hp-commit{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule);}
+.hp-commit--wide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;}
 .hp-commit li{padding:11px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--ink);}
 .hp-sec .hp-fine{font-family:var(--sans);font-size:13.5px;line-height:1.7;color:var(--ink-muted);margin:16px 0 0;}
+
+@media (max-width:900px){
+  .hp-hero-grid,.hp-two,.hp-three,.hp-commit--wide{grid-template-columns:minmax(0,1fr);}
+  .hp-hero-grid{gap:26px;}
+  .hp-hero-side{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:22px;}
+}
+@media (max-width:600px){
+  /* One row of chips that scrolls sideways; a chip cut at the edge shows there are more. */
+  .hp-chips{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--gutter) * -1);padding:3px var(--gutter) 3px 3px;margin-left:-3px;scrollbar-width:none;}
+  .hp-chips::-webkit-scrollbar{display:none;}
+  .hp-chips a{flex:none;}
+  #main .hp-cases li{padding:8px 0 9px;gap:1px 12px;}
+}
 
 /* Night values. Chips and list links sit on --surface, which the theme already darkens. */
 :root[data-theme="dark"] .hp-chips a:hover,:root[data-theme="dark"] .hp-links a:hover{background:#f6f2e9;border-color:#f6f2e9;color:#161411;}
 </style>
     <section class="hero hp-hero">
-      <div class="container hero-inner narrow">
+      <div class="container hp-hero-grid">
+        <div class="hp-hero-main">
         <h1>Where Each Lawsuit Stands, in Plain Language</h1>
         <p class="hero-subtext">
           Court, Congress and the states, tracked case by case, with guides written for the people affected.
         </p>
-
-        <nav class="hp-chips" aria-label="Go to a case">
-          <a href="openai-lawsuits">ChatGPT lawsuits</a>
-          <a href="depo-provera-lawsuit-updates">Depo-Provera</a>
-          <a href="roundup-lawsuit-updates">Roundup</a>
-          <a href="pfas-water-contamination-lawsuit-update">PFAS</a>
-          <a href="asbestos-lawsuit-updates">Mesothelioma</a>
-          <a href="#find-your-case">All topics &rarr;</a>
-        </nav>
 
         <form class="hero-search hp-search" action="browse-lawsuits" method="get" role="search" id="homepage-search-form">
           <label class="sr-only" for="homepage-search">Search lawsuits and illnesses</label>
@@ -417,14 +444,49 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
           <button type="submit" class="btn btn-primary">Search</button>
         </form>
 
+        <nav class="hp-chips" aria-label="Go to a case">
+          <a href="openai-lawsuits">ChatGPT lawsuits</a>
+          <a href="depo-provera-lawsuit-updates">Depo-Provera</a>
+          <a href="roundup-lawsuit-updates">Roundup</a>
+          <a href="pfas-water-contamination-lawsuit-update">PFAS</a>
+          <a href="asbestos-lawsuit-updates">Mesothelioma</a>
+          <a href="#find-your-case">All topics &rarr;</a>
+        </nav>
+
         <p class="hp-notes">
           <span>New to lawsuits? <a href="start-here">Begin with the basics</a>.</span>
         </p>
+        </div>
+
+        <!-- Written by generate_status_board.py. Keep the markers. -->
+        <div class="hp-hero-side" id="latest">
+<!-- LI-BOARD:BEGIN -->
+<style id="li-board-strip">
+.hb{padding:28px 0 8px;}
+.hb .hb-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px;}
+.hb .hb-head h2{margin:0;font-size:1.35rem;}
+.hb .hb-when{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);}
+.hb .hb-all{margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:600;}
+.hb ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.hb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline;}
+.hb .hb-name{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink-strong);border-bottom:0;}
+.hb .hb-name:hover{color:var(--link);}
+.hb .hb-pill{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.1em;padding:1px 6px;border:1px solid currentColor;margin-left:8px;white-space:nowrap;vertical-align:2px;}
+.hb .hb-urgent{color:#a2412a;}.hb .hb-live{color:#3e6b4f;}.hb .hb-watch{color:#9a6d1f;}.hb .hb-quiet{color:#6e6a5e;}
+:root[data-theme="dark"] .hb .hb-urgent{color:#e07a5f;}:root[data-theme="dark"] .hb .hb-live{color:#7db38e;}:root[data-theme="dark"] .hb .hb-watch{color:#d4a04a;}:root[data-theme="dark"] .hb .hb-quiet{color:#9a968a;}
+.hb .hb-lead{grid-column:1 / -1;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink);margin:0;}
+.hb .hb-meta{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-soft);white-space:nowrap;}
+.hb .hb-meta .hb-dl{color:#a2412a;font-weight:700;}:root[data-theme="dark"] .hb .hb-meta .hb-dl{color:#e07a5f;}
+@media (max-width:600px){.hb li{grid-template-columns:minmax(0,1fr);}.hb li>span:first-child{min-width:0;overflow-wrap:anywhere;}.hb .hb-meta{white-space:normal;}.hb .hb-all{margin-left:0;}}
+</style>
+<section class="section hb"><div class="container narrow"><div class="hb-head"><h2>Latest in Court</h2><a class="hb-all" href="current-mass-tort-cases">All 24 cases &rarr;</a></div><ul><li><span><a class="hb-name" href="nec-baby-formula-lawsuit">NEC Baby Formula</a><span class="hb-pill hb-live">SOME ABBOTT CLAIMS SETTLED</span></span><span class="hb-meta">UPDATED DEC 22</span><p class="hb-lead">The U.S. Supreme Court turned down Mead Johnson’s appeal over where families can sue.</p></li><li><span><a class="hb-name" href="pfas-water-contamination-lawsuit-update">PFAS Water Contamination</a><span class="hb-pill hb-watch">3M INJURY DEAL; DUPONT TRIALS SET</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT DEC 22</span></span><p class="hb-lead">A second Senate vote to start debate on the 2027 defense bill, S. 4784, failed 56 to 42.</p></li><li><span><a class="hb-name" href="roundup-lawsuit-updates">Roundup</a><span class="hb-pill hb-live">CLASS SETTLEMENT APPROVED</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT FEB 12</span></span><p class="hb-lead">The federal count reached 917.</p></li></ul></div></section>
+<!-- LI-BOARD:END -->
+        </div>
       </div>
     </section>
 
       <!-- ============================================================
-         CREDIBILITY STRIP — below the hero, above the court, Congress and state strips.
+         CREDIBILITY STRIP — below the hero, above the case list.
          Understated authority signal: three publications, one
          named attorney. Not "network" branded; factual framing.
          ============================================================ -->
@@ -447,7 +509,8 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
   .cred-line a:hover { color: var(--cl-amber); }
   .cred-line__label { color: var(--cl-amber); font-weight: 600; }
   .cred-line__role { color: rgba(28,42,58,.55); font-weight: 400; }
-  @media (max-width: 600px) { .cred-line { font-size: 13px; padding: 13px 16px; } }
+  /* On a phone the strip is one line. The three publications are in the footer. */
+  @media (max-width: 600px) { .cred-line { font-size: 13px; padding: 13px 16px; } .cred-line__rest { display: none; } }
 
   /* Dark mode for the credibility strip. Night tokens; text pairs >= 5:1. */
   :root[data-theme="dark"] .cred-line{background:#1d1a15;border-top-color:#37332b;border-bottom-color:#37332b;color:#aaa294;}
@@ -459,53 +522,115 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 
 <div class="cred-line">
   <span class="cred-line__label">Attorney-led by David Meldofsky.</span>
-  Three publications:
+  <span class="cred-line__rest">Three publications:
   <span class="cred-line__self">Lawsuit Informer</span> <span class="cred-line__role">(legal education)</span>
   &middot;
   <a href="https://lawsuit.center?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=cross_property&amp;utm_content=index" target="_blank" rel="noopener">Lawsuit Center</a> <span class="cred-line__role">(case review)</span>
   &middot;
-  <a href="https://lawsuitintelligencer.com" target="_blank" rel="noopener">Lawsuit Intelligencer</a> <span class="cred-line__role">(industry analysis)</span>
+  <a href="https://lawsuitintelligencer.com" target="_blank" rel="noopener">Lawsuit Intelligencer</a> <span class="cred-line__role">(industry analysis)</span></span>
 </div>
 
     <!-- ===================== END CREDIBILITY STRIP ===================== -->
 
-<!-- The court, Congress and state strips below are written by generate_status_board.py,
-     generate_congress_board.py and generate_state_board.py. Keep the markers. -->
-<div id="latest" style="scroll-margin-top:84px"></div>
 
-<!-- LI-BOARD:BEGIN -->
-<style id="li-board-strip">
-.hb{padding:28px 0 8px;}
-.hb .hb-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:10px;}
-.hb .hb-head h2{margin:0;font-size:1.35rem;}
-.hb .hb-when{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink-soft);}
-.hb .hb-all{margin-left:auto;font-family:var(--sans);font-size:14px;font-weight:600;}
-.hb ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
-.hb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline;}
-.hb .hb-name{font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink-strong);border-bottom:0;}
-.hb .hb-name:hover{color:var(--link);}
-.hb .hb-pill{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.1em;padding:1px 6px;border:1px solid currentColor;margin-left:8px;white-space:nowrap;vertical-align:2px;}
-.hb .hb-urgent{color:#a2412a;}.hb .hb-live{color:#3e6b4f;}.hb .hb-watch{color:#9a6d1f;}.hb .hb-quiet{color:#6e6a5e;}
-:root[data-theme="dark"] .hb .hb-urgent{color:#e07a5f;}:root[data-theme="dark"] .hb .hb-live{color:#7db38e;}:root[data-theme="dark"] .hb .hb-watch{color:#d4a04a;}:root[data-theme="dark"] .hb .hb-quiet{color:#9a968a;}
-.hb .hb-lead{grid-column:1 / -1;font-family:var(--serif);font-size:15.5px;line-height:1.5;color:var(--ink);margin:0;}
-.hb .hb-meta{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.05em;color:var(--ink-soft);white-space:nowrap;}
-.hb .hb-meta .hb-dl{color:#a2412a;font-weight:700;}:root[data-theme="dark"] .hb .hb-meta .hb-dl{color:#e07a5f;}
-@media (max-width:600px){.hb li{grid-template-columns:minmax(0,1fr);}.hb li>span:first-child{min-width:0;overflow-wrap:anywhere;}.hb .hb-meta{white-space:normal;}.hb .hb-all{margin-left:0;}}
+    <section class="section hp-sec" id="find-your-case">
+      <div class="container">
+        <h2>Find Your Case</h2>
+        <p>Each case has a plain-language guide and a page of dated updates. The line under each name says where the case stands today.</p>
+        <!-- LI-CASES:BEGIN -->
+<style id="li-cases">
+.hp-cases{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
+.hp-cases li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:start;gap:3px 12px;padding:10px 0 11px;border-bottom:1px solid var(--rule);}
+.hp-cases a{border-bottom:0;}
+.hp-cases .hp-case{grid-column:1 / -1;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25;color:var(--ink-strong);}
+.hp-cases .hp-case::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;}
+.hp-cases .hp-case:hover{color:var(--link);}
+.hp-cases .hp-st{font-family:var(--sans);font-size:13px;line-height:1.35;color:var(--ink-muted);}
+.hp-cases .hp-st-dl{color:#a2412a;font-weight:600;}
+.hp-cases .hp-st-what{display:inline-block;}
+.hp-cases .hp-upd{font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;}
+.hp-cases .hp-upd::after{content:"";position:absolute;z-index:1;top:0;right:0;bottom:0;width:80px;}
+@media (min-width:701px){.hp-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;}}
+@media (min-width:960px){.hp-cases{grid-template-columns:repeat(3,minmax(0,1fr));}}
+:root[data-theme="dark"] .hp-cases .hp-case:hover{color:#eea985;}
+:root[data-theme="dark"] .hp-cases .hp-st-dl{color:#e07a5f;}
 </style>
-<section class="section hb"><div class="container narrow"><div class="hb-head"><h2>Latest in Court</h2><span class="hb-when">AS OF DEC 22, 2026</span><a class="hb-all" href="current-mass-tort-cases">All 24 cases we track &rarr;</a></div><ul><li><span><a class="hb-name" href="nec-baby-formula-lawsuit">NEC Baby Formula</a><span class="hb-pill hb-watch">SOME ABBOTT CLAIMS SETTLED</span></span><span class="hb-meta">UPDATED DEC 22</span><p class="hb-lead">The U.S. Supreme Court turned down Mead Johnson’s appeal over where families can sue.</p></li><li><span><a class="hb-name" href="pfas-water-contamination-lawsuit-update">PFAS Water Contamination</a><span class="hb-pill hb-watch">3M INJURY DEAL; DUPONT TRIALS SET</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT DEC 22</span></span><p class="hb-lead">A second Senate vote to start debate on the 2027 defense bill, S. 4784, failed 56 to 42.</p></li><li><span><a class="hb-name" href="roundup-lawsuit-updates">Roundup</a><span class="hb-pill hb-watch">CLASS SETTLEMENT APPROVED</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT FEB 12</span></span><p class="hb-lead">The federal count reached 917.</p></li><li><span><a class="hb-name" href="paraquat-lawsuit-updates">Paraquat</a><span class="hb-pill hb-watch">SETTLEMENT STALLED</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT JAN 4</span></span><p class="hb-lead">The Philadelphia judge pushed the next paraquat trials back.</p></li><li><span><a class="hb-name" href="tylenol-lawsuit-updates">Tylenol and Autism</a><span class="hb-pill hb-watch">CASES REVIVED</span></span><span class="hb-meta">UPDATED DEC 21 &middot; <span class="hb-next">NEXT JAN 14</span></span><p class="hb-lead">Judge Cote told both sides to propose a schedule for the revived cases by January 29, 2027.</p></li></ul></div></section>
-<!-- LI-BOARD:END -->
-<!-- LI-CONGRESS:BEGIN -->
-<style id="li-congress-strip">
-.hb.hb-congress{margin-top:32px;padding:30px 0 22px;}
-</style>
-<section class="section alt hb hb-congress"><div class="container narrow"><div class="hb-head"><h2>Latest in Congress</h2><span class="hb-when">AS OF DEC 20, 2026</span><a class="hb-all" href="mass-tort-bills-in-congress">All 35 bills we follow &rarr;</a></div><ul><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s4784">Defense Bill for 2027 (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 20, 2026</span><p class="hb-lead">PFAS Water Contamination: The yearly defense bill. A proposed change filed against it would shield water utilities from PFAS cleanup costs.</p></li><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s4407">CHATBOT Act (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 3, 2026</span><p class="hb-lead">AI Chatbots and Kids: Chatbot apps would have to offer family accounts and parental controls for kids.</p></li><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s1748">Kids Online Safety Act (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 3, 2026</span><p class="hb-lead">Social Media Addiction: Platforms would have a duty to take reasonable care to prevent harm to kids.</p></li></ul></div></section>
-<!-- LI-CONGRESS:END -->
-<!-- LI-STATES:BEGIN -->
-<style id="li-states-strip">
-.hb.hb-states{margin-top:32px;padding:30px 0 22px;}
-</style>
-<section class="section alt hb hb-states"><div class="container narrow"><div class="hb-head"><h2>Latest in the States</h2><span class="hb-when">AS OF DEC 18, 2026</span><a class="hb-all" href="state-laws-on-mass-tort-cases">All 15 state laws and bills we follow &rarr;</a></div><ul><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#nj-a-5607">New Jersey Chatbot Liability Bill</a><span class="hb-pill hb-watch">PASSED ONE CHAMBER</span></span><span class="hb-meta">LAST MOVE DEC 17, 2026</span><p class="hb-lead">AI Chatbots and Kids: This bill would treat a chatbot as a product.</p></li><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#ny-s-9051">New York AI Companion Law for Minors</a><span class="hb-pill hb-live">LAW</span></span><span class="hb-meta">LAST MOVE OCT 28, 2026</span><p class="hb-lead">AI Chatbots and Kids: Companies may not offer anyone under 18 an AI companion with any of 12 unsafe features.</p></li><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#pa-hb-507">Pennsylvania Baby Food Protection Act</a><span class="hb-pill hb-watch">PASSED ONE CHAMBER</span></span><span class="hb-meta">LAST MOVE OCT 7, 2026</span><p class="hb-lead">Baby Food Heavy Metals: The state would test each batch of baby food made in Pennsylvania for arsenic, lead, cadmium and mercury.</p></li></ul></div></section>
-<!-- LI-STATES:END -->
+<ul class="hp-cases">
+<li><a class="hp-case" href="afff-firefighting-foam-lawsuits">AFFF Foam and Cancer</a><span class="hp-st">3M injury deal; DuPont trials set</span><a class="hp-upd" href="afff-lawsuit-updates" aria-label="AFFF Foam and Cancer updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="character-ai-lawsuit">AI Chatbots and Kids</a><span class="hp-st">Character.AI in bankruptcy</span><a class="hp-upd" href="character-ai-lawsuit#recent-developments" aria-label="AI Chatbots and Kids updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="apple-airtag-lawsuit">Apple AirTag Stalking</a><span class="hp-st">No settlement program</span><a class="hp-upd" href="apple-airtag-lawsuit#recent-developments" aria-label="Apple AirTag Stalking updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="heavy-metals-baby-food-lawsuit">Baby Food Heavy Metals</a><span class="hp-st">Autism claims ended, on appeal</span><a class="hp-upd" href="baby-food-lawsuit-settlement" aria-label="Baby Food Heavy Metals updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="camp-lejeune-water-contamination-lawsuit">Camp Lejeune Water</a><span class="hp-st">Two trials await rulings</span><a class="hp-upd" href="camp-lejeune-water-contamination-lawsuit#recent-developments" aria-label="Camp Lejeune Water updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="openai-lawsuits">ChatGPT and OpenAI</a><span class="hp-st">Motions to dismiss</span><a class="hp-upd" href="openai-lawsuits#recent-developments" aria-label="ChatGPT and OpenAI updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="depo-provera-lawsuits">Depo-Provera and Brain Tumors</a><span class="hp-st">Settlement pending</span><a class="hp-upd" href="depo-provera-lawsuit-updates" aria-label="Depo-Provera and Brain Tumors updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="hair-relaxer-cancer-lawsuit">Hair Relaxer and Cancer</a><span class="hp-st">Trial set</span><a class="hp-upd" href="hair-relaxer-lawsuit-updates" aria-label="Hair Relaxer and Cancer updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="hernia-mesh-lawsuit">Hernia Mesh</a><span class="hp-st">Covidien trials set</span><a class="hp-upd" href="recent-developments-hernia-mesh-litigation" aria-label="Hernia Mesh updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="house-ncaa-settlement-explained">House v. NCAA Settlement</a><span class="hp-st">Back pay on hold</span><a class="hp-upd" href="house-ncaa-settlement-update" aria-label="House v. NCAA Settlement updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="asbestos-exposure-lawsuits">Mesothelioma and Asbestos</a><span class="hp-st">Claims open</span><a class="hp-upd" href="asbestos-lawsuit-updates" aria-label="Mesothelioma and Asbestos updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="nec-baby-formula-lawsuit">NEC Baby Formula</a><span class="hp-st">Some Abbott claims settled</span><a class="hp-upd" href="nec-baby-formula-lawsuit#recent-developments" aria-label="NEC Baby Formula updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="ozempic-lawsuits">Ozempic and GLP-1 Drugs</a><span class="hp-st">Ruling expected</span><a class="hp-upd" href="ozempic-lawsuit-updates" aria-label="Ozempic and GLP-1 Drugs updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="paraquat-parkinsons-lawsuits">Paraquat and Parkinson’s</a><span class="hp-st">Settlement stalled</span><a class="hp-upd" href="paraquat-lawsuit-updates" aria-label="Paraquat and Parkinson’s updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="pfas-water-contamination-lawsuits">PFAS Water Contamination</a><span class="hp-st">3M injury deal; DuPont trials set</span><a class="hp-upd" href="pfas-water-contamination-lawsuit-update" aria-label="PFAS Water Contamination updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="roblox-lawsuit">Roblox</a><span class="hp-st">No family settlement yet</span><a class="hp-upd" href="roblox-lawsuit#recent-developments" aria-label="Roblox updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="roundup-cancer-lawsuits">Roundup and Lymphoma</a><span class="hp-st">Class settlement approved</span><a class="hp-upd" href="roundup-lawsuit-updates" aria-label="Roundup and Lymphoma updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="social-media-addiction-lawsuit">Social Media Addiction</a><span class="hp-st">Trial set</span><a class="hp-upd" href="social-media-addiction-lawsuit-update" aria-label="Social Media Addiction updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="spinal-cord-stimulator-lawsuit">Spinal Cord Stimulators</a><span class="hp-st">No settlement, no trial date</span><a class="hp-upd" href="spinal-cord-stimulator-lawsuit#recent-developments" aria-label="Spinal Cord Stimulators updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="suboxone-lawsuit">Suboxone Tooth Decay</a><span class="hp-st">No settlement yet</span><a class="hp-upd" href="suboxone-lawsuit-updates" aria-label="Suboxone Tooth Decay updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="talcum-powder-ovarian-cancer-lawsuit">Talcum Powder and Cancer</a><span class="hp-st">Settlement pending</span><a class="hp-upd" href="talcum-powder-lawsuit-updates" aria-label="Talcum Powder and Cancer updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="transvaginal-mesh-lawsuits">Transvaginal Mesh</a><span class="hp-st">Cases active in New Jersey</span><a class="hp-upd" href="transvaginal-mesh-litigation-update" aria-label="Transvaginal Mesh updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="tylenol-autism-lawsuits">Tylenol and Autism</a><span class="hp-st">Cases revived</span><a class="hp-upd" href="tylenol-lawsuit-updates" aria-label="Tylenol and Autism updates">Updates &rarr;</a></li>
+<li><a class="hp-case" href="video-game-addiction-lawsuit">Video Game Addiction</a><span class="hp-st">No settlement yet</span><a class="hp-upd" href="video-game-addiction-lawsuit-update" aria-label="Video Game Addiction updates">Updates &rarr;</a></li>
+</ul>
+<!-- LI-CASES:END -->
+
+        <div class="hp-three">
+          <div>
+        <h3 class="hp-h3">More topics</h3>
+        <ul class="hp-links">
+          <li><a href="processed-food-addiction-lawsuit">Processed food addiction</a></li>
+          <li><a href="chemical-exposure-lawsuits">Chemical exposure</a></li>
+          <li><a href="environmental-contamination-lawsuits">Environmental contamination</a></li>
+          <li><a href="browse-lawsuits">Browse all topics &rarr;</a></li>
+        </ul>
+          </div>
+          <div>
+        <h3 class="hp-h3">Start from a diagnosis or symptom</h3>
+        <ul class="hp-links">
+          <li><a href="illnesses-linked-to-lawsuits">Illnesses</a></li>
+          <li><a href="symptoms-linked-to-lawsuits">Symptoms</a></li>
+          <li><a href="cancers-linked-to-lawsuits">Cancers</a></li>
+          <li><a href="neurological-conditions-linked-to-lawsuits">Neurological conditions</a></li>
+        </ul>
+          </div>
+          <div>
+        <h3 class="hp-h3">How lawsuits work</h3>
+        <ul class="hp-links">
+          <li><a href="how-lawsuits-work">How lawsuits work</a></li>
+          <li><a href="what-happens-after-you-contact-a-lawyer">After you contact a lawyer</a></li>
+          <li><a href="what-evidence-helps-a-lawsuit">What evidence helps</a></li>
+          <li><a href="how-long-do-lawsuits-take">How long lawsuits take</a></li>
+          <li><a href="legal-guides">All legal guides &rarr;</a></li>
+        </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt hp-sec">
+      <div class="container hp-two">
+        <div>
+        <p class="eyebrow">ChatGPT and OpenAI</p>
+        <h2>The ChatGPT Lawsuits, Case by Case</h2>
+        <p>Families have sued OpenAI over deaths and injuries they say followed conversations with ChatGPT. OpenAI disputes these claims, and no court has decided them.</p>
+        <p>Our tracker groups the filed cases by what each family says happened. It shows where each case stands today.</p>
+        <a class="btn btn-primary" href="openai-lawsuits">See where each case stands &rarr;</a>
+        <p class="hp-more">
+          <span><a href="openai-lawsuits#what-to-do">What to do if ChatGPT may have harmed someone in your family</a></span>
+          <span><a href="family-ai-safety-guide">A family guide to AI chatbots</a></span>
+        </p>
+        </div>
+        <div>
+<!-- Written by add_signup_boxes.py. Keep the markers. -->
 <!-- LI-SIGNUP-HOME:BEGIN -->
 <style id="li-signup-css">
 .li-signup{margin:40px 0;padding:24px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius);font-family:var(--sans);text-align:left}
@@ -675,104 +800,40 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 })();
 </script>
 <!-- LI-SIGNUP-HOME:END -->
-    <section class="section alt hp-sec">
-      <div class="container narrow">
-        <p class="eyebrow">ChatGPT and OpenAI</p>
-        <h2>The ChatGPT Lawsuits, Case by Case</h2>
-        <p>Families have sued OpenAI over deaths and injuries they say followed conversations with ChatGPT. OpenAI disputes these claims, and no court has decided them.</p>
-        <p>Our tracker groups the filed cases by what each family says happened. It shows where each case stands today.</p>
-        <a class="btn btn-primary" href="openai-lawsuits">See where each case stands &rarr;</a>
-        <p class="hp-more">
-          <span><a href="openai-lawsuits#what-to-do">What to do if ChatGPT may have harmed someone in your family</a></span>
-          <span><a href="family-ai-safety-guide">A family guide to AI chatbots</a></span>
-        </p>
+        </div>
       </div>
     </section>
 
-    <section class="section hp-sec" id="find-your-case">
-      <div class="container narrow">
-        <h2>Find Your Case</h2>
-        <p>Each case has a plain-language guide and a page of dated updates. The line under each name says where the case stands today.</p>
-        <!-- LI-CASES:BEGIN -->
-<style id="li-cases">
-.hp-cases{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule);}
-.hp-cases li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:start;gap:3px 12px;padding:10px 0 11px;border-bottom:1px solid var(--rule);}
-.hp-cases a{border-bottom:0;}
-.hp-cases .hp-case{grid-column:1 / -1;font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25;color:var(--ink-strong);}
-.hp-cases .hp-case::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;}
-.hp-cases .hp-case:hover{color:var(--link);}
-.hp-cases .hp-st{font-family:var(--sans);font-size:13px;line-height:1.35;color:var(--ink-muted);}
-.hp-cases .hp-st-dl{color:#a2412a;font-weight:600;}
-.hp-cases .hp-st-what{display:inline-block;}
-.hp-cases .hp-upd{font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;}
-.hp-cases .hp-upd::after{content:"";position:absolute;z-index:1;top:0;right:0;bottom:0;width:80px;}
-@media (min-width:701px){.hp-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;}}
-:root[data-theme="dark"] .hp-cases .hp-case:hover{color:#eea985;}
-:root[data-theme="dark"] .hp-cases .hp-st-dl{color:#e07a5f;}
-</style>
-<ul class="hp-cases">
-<li><a class="hp-case" href="afff-firefighting-foam-lawsuits">AFFF Foam and Cancer</a><span class="hp-st">3M injury deal; DuPont trials set</span><a class="hp-upd" href="afff-lawsuit-updates" aria-label="AFFF Foam and Cancer updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="character-ai-lawsuit">AI Chatbots and Kids</a><span class="hp-st">Character.AI in bankruptcy</span><a class="hp-upd" href="character-ai-lawsuit#recent-developments" aria-label="AI Chatbots and Kids updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="apple-airtag-lawsuit">Apple AirTag Stalking</a><span class="hp-st">No settlement program</span><a class="hp-upd" href="apple-airtag-lawsuit#recent-developments" aria-label="Apple AirTag Stalking updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="heavy-metals-baby-food-lawsuit">Baby Food Heavy Metals</a><span class="hp-st">Autism claims ended, on appeal</span><a class="hp-upd" href="baby-food-lawsuit-settlement" aria-label="Baby Food Heavy Metals updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="camp-lejeune-water-contamination-lawsuit">Camp Lejeune Water</a><span class="hp-st">Two trials await rulings</span><a class="hp-upd" href="camp-lejeune-water-contamination-lawsuit#recent-developments" aria-label="Camp Lejeune Water updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="openai-lawsuits">ChatGPT and OpenAI</a><span class="hp-st">Motions to dismiss</span><a class="hp-upd" href="openai-lawsuits#recent-developments" aria-label="ChatGPT and OpenAI updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="depo-provera-lawsuits">Depo-Provera and Brain Tumors</a><span class="hp-st">Settlement pending</span><a class="hp-upd" href="depo-provera-lawsuit-updates" aria-label="Depo-Provera and Brain Tumors updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="hair-relaxer-cancer-lawsuit">Hair Relaxer and Cancer</a><span class="hp-st">Trial set</span><a class="hp-upd" href="hair-relaxer-lawsuit-updates" aria-label="Hair Relaxer and Cancer updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="hernia-mesh-lawsuit">Hernia Mesh</a><span class="hp-st">Covidien trials set</span><a class="hp-upd" href="recent-developments-hernia-mesh-litigation" aria-label="Hernia Mesh updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="house-ncaa-settlement-explained">House v. NCAA Settlement</a><span class="hp-st">Back pay on hold</span><a class="hp-upd" href="house-ncaa-settlement-update" aria-label="House v. NCAA Settlement updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="asbestos-exposure-lawsuits">Mesothelioma and Asbestos</a><span class="hp-st">Claims open</span><a class="hp-upd" href="asbestos-lawsuit-updates" aria-label="Mesothelioma and Asbestos updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="nec-baby-formula-lawsuit">NEC Baby Formula</a><span class="hp-st">Some Abbott claims settled</span><a class="hp-upd" href="nec-baby-formula-lawsuit#recent-developments" aria-label="NEC Baby Formula updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="ozempic-lawsuits">Ozempic and GLP-1 Drugs</a><span class="hp-st">Ruling expected</span><a class="hp-upd" href="ozempic-lawsuit-updates" aria-label="Ozempic and GLP-1 Drugs updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="paraquat-parkinsons-lawsuits">Paraquat and Parkinson’s</a><span class="hp-st">Settlement stalled</span><a class="hp-upd" href="paraquat-lawsuit-updates" aria-label="Paraquat and Parkinson’s updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="pfas-water-contamination-lawsuits">PFAS Water Contamination</a><span class="hp-st">3M injury deal; DuPont trials set</span><a class="hp-upd" href="pfas-water-contamination-lawsuit-update" aria-label="PFAS Water Contamination updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="roblox-lawsuit">Roblox</a><span class="hp-st">No family settlement yet</span><a class="hp-upd" href="roblox-lawsuit#recent-developments" aria-label="Roblox updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="roundup-cancer-lawsuits">Roundup and Lymphoma</a><span class="hp-st">Class settlement approved</span><a class="hp-upd" href="roundup-lawsuit-updates" aria-label="Roundup and Lymphoma updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="social-media-addiction-lawsuit">Social Media Addiction</a><span class="hp-st">Trial set</span><a class="hp-upd" href="social-media-addiction-lawsuit-update" aria-label="Social Media Addiction updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="spinal-cord-stimulator-lawsuit">Spinal Cord Stimulators</a><span class="hp-st">No settlement, no trial date</span><a class="hp-upd" href="spinal-cord-stimulator-lawsuit#recent-developments" aria-label="Spinal Cord Stimulators updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="suboxone-lawsuit">Suboxone Tooth Decay</a><span class="hp-st">No settlement yet</span><a class="hp-upd" href="suboxone-lawsuit-updates" aria-label="Suboxone Tooth Decay updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="talcum-powder-ovarian-cancer-lawsuit">Talcum Powder and Cancer</a><span class="hp-st">Settlement pending</span><a class="hp-upd" href="talcum-powder-lawsuit-updates" aria-label="Talcum Powder and Cancer updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="transvaginal-mesh-lawsuits">Transvaginal Mesh</a><span class="hp-st">Cases active in New Jersey</span><a class="hp-upd" href="transvaginal-mesh-litigation-update" aria-label="Transvaginal Mesh updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="tylenol-autism-lawsuits">Tylenol and Autism</a><span class="hp-st">Cases revived</span><a class="hp-upd" href="tylenol-lawsuit-updates" aria-label="Tylenol and Autism updates">Updates &rarr;</a></li>
-<li><a class="hp-case" href="video-game-addiction-lawsuit">Video Games and Roblox</a><span class="hp-st">No settlement yet</span><a class="hp-upd" href="video-game-addiction-lawsuit-update" aria-label="Video Games and Roblox updates">Updates &rarr;</a></li>
-</ul>
-<!-- LI-CASES:END -->
-
-        <h3 class="hp-h3">More topics</h3>
-        <ul class="hp-links">
-          <li><a href="heavy-metals-baby-food-lawsuit">Heavy metals in baby food</a></li>
-          <li><a href="processed-food-addiction-lawsuit">Processed food addiction</a></li>
-          <li><a href="chemical-exposure-lawsuits">Chemical exposure</a></li>
-          <li><a href="environmental-contamination-lawsuits">Environmental contamination</a></li>
-          <li><a href="browse-lawsuits">Browse all topics &rarr;</a></li>
-        </ul>
-
-        <h3 class="hp-h3">Start from a diagnosis or symptom</h3>
-        <ul class="hp-links">
-          <li><a href="illnesses-linked-to-lawsuits">Illnesses</a></li>
-          <li><a href="symptoms-linked-to-lawsuits">Symptoms</a></li>
-          <li><a href="cancers-linked-to-lawsuits">Cancers</a></li>
-          <li><a href="neurological-conditions-linked-to-lawsuits">Neurological conditions</a></li>
-        </ul>
-
-        <h3 class="hp-h3">How lawsuits work</h3>
-        <ul class="hp-links">
-          <li><a href="how-lawsuits-work">How lawsuits work</a></li>
-          <li><a href="what-happens-after-you-contact-a-lawyer">After you contact a lawyer</a></li>
-          <li><a href="what-evidence-helps-a-lawsuit">What evidence helps</a></li>
-          <li><a href="how-long-do-lawsuits-take">How long lawsuits take</a></li>
-          <li><a href="legal-guides">All legal guides &rarr;</a></li>
-        </ul>
+    <!-- Written by generate_congress_board.py and generate_state_board.py. Keep the markers and the two SLOT lines. -->
+    <section class="section hp-sec">
+      <div class="container hp-two">
+        <div>
+<!-- LI-CONGRESS-SLOT -->
+<!-- LI-CONGRESS:BEGIN -->
+<section class="section hb hb-congress"><div class="container narrow"><div class="hb-head"><h2>Latest in Congress</h2><a class="hb-all" href="mass-tort-bills-in-congress">All 35 bills &rarr;</a></div><ul><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s4784">Defense Bill for 2027 (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 20, 2026</span><p class="hb-lead">PFAS Water Contamination: The yearly defense bill. A proposed change filed against it would shield water utilities from PFAS cleanup costs.</p></li><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s4407">CHATBOT Act (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 3, 2026</span><p class="hb-lead">AI Chatbots and Kids: Chatbot apps would have to offer family accounts and parental controls for kids.</p></li><li><span><a class="hb-name" href="mass-tort-bills-in-congress#119-s1748">Kids Online Safety Act (Senate)</a><span class="hb-pill hb-watch">CLEARED COMMITTEE</span></span><span class="hb-meta">LAST MOVE DEC 3, 2026</span><p class="hb-lead">Social Media Addiction: Platforms would have a duty to take reasonable care to prevent harm to kids.</p></li></ul></div></section>
+<!-- LI-CONGRESS:END -->
+        </div>
+        <div>
+<!-- LI-STATES-SLOT -->
+<!-- LI-STATES:BEGIN -->
+<section class="section hb hb-states"><div class="container narrow"><div class="hb-head"><h2>Latest in the States</h2><a class="hb-all" href="state-laws-on-mass-tort-cases">All 15 laws and bills &rarr;</a></div><ul><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#nj-a-5607">New Jersey Chatbot Liability Bill</a><span class="hb-pill hb-watch">PASSED ONE CHAMBER</span></span><span class="hb-meta">LAST MOVE DEC 17, 2026</span><p class="hb-lead">AI Chatbots and Kids: This bill would treat a chatbot as a product.</p></li><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#ny-s-9051">New York AI Companion Law for Minors</a><span class="hb-pill hb-live">LAW</span></span><span class="hb-meta">LAST MOVE OCT 28, 2026</span><p class="hb-lead">AI Chatbots and Kids: Companies may not offer anyone under 18 an AI companion with any of 12 unsafe features.</p></li><li><span><a class="hb-name" href="state-laws-on-mass-tort-cases#pa-hb-507">Pennsylvania Baby Food Protection Act</a><span class="hb-pill hb-watch">PASSED ONE CHAMBER</span></span><span class="hb-meta">LAST MOVE OCT 7, 2026</span><p class="hb-lead">Baby Food Heavy Metals: The state would test each batch of baby food made in Pennsylvania for arsenic, lead, cadmium and mercury.</p></li></ul></div></section>
+<!-- LI-STATES:END -->
+        </div>
       </div>
     </section>
 
     <section class="section alt hp-sec" id="who-writes-this">
-      <div class="container narrow">
+      <div class="container">
+        <div class="hp-two">
+          <div>
         <p class="eyebrow">Who writes this</p>
         <h2>Written and Edited by a California Attorney</h2>
         <p>Lawsuit Informer is written and edited by <strong>David Meldofsky</strong>, a California-licensed attorney. He started the site because lawsuit pages often mix education, advertising and case intake without telling the reader which is which.</p>
         <p>His work has been published in <strong>Law360</strong>, the <strong>Daily Journal</strong> and <strong>Attorney at Law Magazine</strong>.</p>
-
+        <p class="hp-more"><a href="david-meldofsky">Read David&rsquo;s profile and published work &rarr;</a></p>
+        <p class="hp-fine">Lawsuit Informer also gives plain-language talks for schools, libraries and community groups. <a href="community-education">See the community education program</a>.</p>
+          </div>
+          <div>
         <h3 class="hp-h3" id="published-work">Published work</h3>
         <ul class="hp-pubs">
           <li>
@@ -808,10 +869,11 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
             </a>
           </li>
         </ul>
-        <p class="hp-more"><a href="david-meldofsky">Read David&rsquo;s profile and published work &rarr;</a></p>
+          </div>
+        </div>
 
         <h3 class="hp-h3">What every page is held to</h3>
-        <ul class="hp-commit">
+        <ul class="hp-commit hp-commit--wide">
           <li>A licensed attorney writes or reviews every guide and case page before it is published.</li>
           <li>Guides and case pages show the date they were last updated.</li>
           <li><a href="dr-thomas-hatzilabrou">Dr. Thomas A. Hatzilabrou, M.D.</a> reviews the medical sections of pages about symptoms, illness or toxic exposure for general accuracy.</li>
@@ -819,8 +881,6 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
           <li>Case intake happens on a separate site, and every link to it is labeled.</li>
           <li>The <a href="contact">corrections form</a> sends a reported error straight to editorial review.</li>
         </ul>
-
-        <p class="hp-fine">Lawsuit Informer also gives plain-language talks for schools, libraries and community groups. <a href="community-education">See the community education program</a>.</p>
       </div>
     </section>
   </main>
