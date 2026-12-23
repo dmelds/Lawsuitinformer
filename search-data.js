@@ -1536,6 +1536,12 @@ window.SEARCH_INDEX = [
     text: "olympus scope olympus scopes olympus endoscope olympus endoscopes duodenoscope duodenoscopes colonoscope bronchoscope gastroscope endoscopy ercp colonoscopy bronchoscopy scope infection sepsis superbug cre mrsa vre c diff klebsiella e coli contaminated scope tjf-q190v tjf-q180v cf-hq190l fujifilm pentax import alert recall"
   },
   {
+    title: "Infection After a Colonoscopy or ERCP: Signs and Timing",
+    url: "infection-after-ercp-or-colonoscopy",
+    category: "Legal Guide",
+    text: "infection after colonoscopy infection after ercp infection after endoscopy ercp complications side effects fever after colonoscopy chills after colonoscopy sepsis after colonoscopy cholangitis cre superbug drug resistant bacteria klebsiella e coli pseudomonas c diff duodenoscope gastroscope colonoscope scope serial number hospital exposure letter"
+  },
+  {
     title: "NEC Baby Formula Lawsuit: Similac Settlement and Verdicts",
     url: "nec-baby-formula-lawsuit",
     category: "Lawsuit Topic",
