@@ -138,6 +138,12 @@
 /case-filings/hoge-v-monsanto-summary-judgment-order.pdf
   Link: <https://lawsuitinformer.com/roundup-lawsuit-updates>; rel="canonical"
 
+# Court filings (Olympus scope cluster)
+/case-filings/ingram-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
+/case-filings/robinson-v-olympus-complaint.pdf
+  Link: <https://lawsuitinformer.com/olympus-scope-infection-lawsuit>; rel="canonical"
+
 # perf:cache-policy
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

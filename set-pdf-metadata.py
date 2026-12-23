@@ -102,6 +102,10 @@ TITLES = {
         "Prairie Island Indian Community v. 3M PFAS Complaint",
     "utah-v-3m-pfas-complaint.pdf":
         "Utah v. 3M PFAS Complaint",
+    "ingram-v-olympus-complaint.pdf":
+        "Ingram v. Olympus Complaint",
+    "robinson-v-olympus-complaint.pdf":
+        "Robinson v. Olympus Complaint",
     "raine-v-openai-complaint.pdf":
         "Raine v. OpenAI Complaint",
     "raine-v-openai-first-amended-complaint.pdf":
