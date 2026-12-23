@@ -122,7 +122,7 @@
         {
           "date": "November 25 to December 22",
           "title": "Everyone gets a chance to decide",
-          "say": "In November the court ordered a list of every open federal talc case. The court wants each person, with or without a lawyer, to get the settlement terms and a chance to decide. The company running the settlement must report who has chosen to [[opt in]].",
+          "say": "In November the court ordered a list of every open federal talc case. The court wants each person, with or without a lawyer, to get the settlement terms and a chance to decide. The company running the settlement was due to tell the judge by December 22 who has chosen to [[opt in]].",
           "entries": [
             "dev-2026-11-25-case-inventory"
           ],
@@ -131,7 +131,7 @@
             "items": [
               [
                 "December 22",
-                "Report due on who has opted in"
+                "Report to the judge on who opted in"
               ]
             ]
           }
@@ -143,7 +143,7 @@
           "visual": {
             "kind": "list",
             "items": [
-              "How many people opted in. A report on that count is due to the court on December 22.",
+              "How many people opted in. A report on that count was due to the court on December 22, and the count is not public.",
               "Whether J&J would accept less than 95 percent. The company has not said.",
               "How much each person would receive. No per-person amount has been published.",
               "What happens to the paused proof deadline if too few people join."
@@ -232,7 +232,7 @@
         {
           "date": "Today",
           "title": "Reading a verdict in the list",
-          "say": "Each verdict in the list below is the result of one case. The settlement for the ovarian cancer cases runs separately. Its next date is December 22."
+          "say": "Each verdict in the list below is the result of one case. The settlement for the ovarian cancer cases runs separately. It still needs 95 percent of the claims to join."
         }
       ],
       "cta": {
