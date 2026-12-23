@@ -56,6 +56,8 @@ TITLES = {
         "Doe v. OpenAI Foundation Class Action Complaint",
     "emma-doe-v-google-complaint.pdf":
         "Emma Doe v. Google Complaint",
+    "ftc-v-roblox-complaint.pdf":
+        "FTC v. Roblox Complaint",
     "florida-ag-v-openai-complaint.pdf":
         "Florida v. OpenAI Complaint",
     "four-states-v-ai-companies-complaint.pdf":
