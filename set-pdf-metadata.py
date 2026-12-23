@@ -108,6 +108,8 @@ TITLES = {
         "Passero v. Olympus Complaint",
     "robinson-v-olympus-complaint.pdf":
         "Robinson v. Olympus Complaint",
+    "thompson-v-olympus-complaint.pdf":
+        "Thompson v. Olympus Complaint",
     "raine-v-openai-complaint.pdf":
         "Raine v. OpenAI Complaint",
     "raine-v-openai-first-amended-complaint.pdf":
