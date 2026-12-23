@@ -81,6 +81,12 @@
   --ease: cubic-bezier(.2,.8,.2,1);
 }
 
+/* Light mode stays light. Safari 27.3 (Adaptive Dark Mode) repaints light pages dark,
+   so a reader who tapped the light toggle got a dark page and an unreadable black logo.
+   "only light" is Apple's opt-out. Outranks the per-page theme block's plain
+   "color-scheme: light"; the site's own dark mode is untouched. */
+html:root:not([data-theme="dark"]) { color-scheme: only light; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
