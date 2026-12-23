@@ -104,6 +104,8 @@ TITLES = {
         "Utah v. 3M PFAS Complaint",
     "ingram-v-olympus-complaint.pdf":
         "Ingram v. Olympus Complaint",
+    "passero-v-olympus-complaint.pdf":
+        "Passero v. Olympus Complaint",
     "robinson-v-olympus-complaint.pdf":
         "Robinson v. Olympus Complaint",
     "raine-v-openai-complaint.pdf":
