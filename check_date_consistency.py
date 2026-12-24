@@ -73,6 +73,7 @@ ERROR  (pull requests only, with --base <ref>) The page's body text changed
        template change inside <main> that must not count as an edit goes in a
        PR titled with [skip lastmod], which the workflow honours by leaving
        --base off.
+       A link put around words already on the page is not a change of text.
 
        Same-day exception, added 2026-11-02 after a second PFAS edit on the
        day it was already stamped failed the gate: when the unchanged
@@ -298,6 +299,9 @@ def body_text(html):
     raw = DROP.sub(" ", raw)
     raw = ARTICLE_DATE.sub(" ", raw)
     raw = FOOTER.sub(" ", raw)
+    # A link around words already there is not new text. Every other tag becomes a space, so a
+    # link before a comma or period used to read as a change (12/23/26, the internal links batch).
+    raw = re.sub(r"</?a\b[^>]*>", "", raw, flags=re.I)
     return text(raw)
 
 
