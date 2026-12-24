@@ -172,6 +172,9 @@ PAGES = [
     # NEC baby formula (added 12/22/26): a case guide page with its own dated list. It is not in
     # ASK until a participating firm is confirmed taking baby-formula-nec-case-review on the desk.
     ("nec-baby-formula-lawsuit", "NEC Baby Formula", "MDL 3026 · N.D. Ill.", "3026", "baby-formula-nec-case-review"),
+    # Dupixent (added 12/24/26): a case guide page with its own dated list. It is not in ASK until
+    # a participating firm is confirmed taking dupixent-case-review leads on the desk.
+    ("dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma", "MDL 3180 · D.N.J.", "3180", "dupixent-case-review"),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -215,6 +218,7 @@ DIRECTORY = {
     "camp-lejeune-water-contamination-lawsuit": ("camp-lejeune-water-contamination-lawsuit", "Camp Lejeune Water", "camp-lejeune-water-contamination-lawsuit#recent-developments"),
     "openai-lawsuits": ("openai-lawsuits", "ChatGPT and OpenAI", "openai-lawsuits#recent-developments"),
     "depo-provera-lawsuit-updates": ("depo-provera-lawsuits", "Depo-Provera and Brain Tumors", ""),
+    "dupixent-lymphoma-lawsuit": ("dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma", "dupixent-lymphoma-lawsuit#recent-developments"),
     "hair-relaxer-lawsuit-updates": ("hair-relaxer-cancer-lawsuit", "Hair Relaxer and Cancer", ""),
     "recent-developments-hernia-mesh-litigation": ("hernia-mesh-lawsuit", "Hernia Mesh", ""),
     "house-ncaa-settlement-update": ("house-ncaa-settlement-explained", "House v. NCAA Settlement", ""),
