@@ -51,7 +51,9 @@ from pathlib import Path
 
 # Pages that report Panel counts but are not rows on the board. hernia-mesh-lawsuit owns
 # status and every count for the hernia cluster (11/6/26); its history page is the row.
-EXTRA_PAGES = ["hernia-mesh-lawsuit"]
+# dupixent-lymphoma-lawsuit (12/24/26) is here until its board row goes in after 12/29/26;
+# take it out of this list in the same edit.
+EXTRA_PAGES = ["hernia-mesh-lawsuit", "dupixent-lymphoma-lawsuit"]
 # Board rows whose MDL is there only for the board's count. The hernia history page links
 # to hernia-mesh-lawsuit for every count and must not carry one.
 NO_COUNT_PAGES = {"recent-developments-hernia-mesh-litigation"}

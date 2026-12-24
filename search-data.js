@@ -1565,4 +1565,10 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "airtag found moving with you airtag detected near you unknown airtag alert how to disable airtag turn off remove battery find airtag play sound serial number unknown tracker alert android iphone air tag air tags airtags tracking device tracker stalker stalking ex partner police unknown accessory detected"
   },
+  {
+    title: "Dupixent Lawsuit: Lymphoma (CTCL) Claims and MDL Status",
+    url: "dupixent-lymphoma-lawsuit",
+    category: "Lawsuit Topic",
+    text: "dupixent lawsuit dupilumab lawsuit dupixent lymphoma dupixent cancer dupixent ctcl cutaneous t-cell lymphoma t cell lymphoma mycosis fungoides sezary syndrome skin lymphoma eczema atopic dermatitis asthma injection shot regeneron sanofi genzyme skin biopsy mdl 3180 settlement class action"
+  },
 ];
