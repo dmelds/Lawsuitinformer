@@ -1107,6 +1107,27 @@ footer, .site-footer {
   .review-form-wrap, .resource-card-grid, .card-grid { grid-template-columns: 1fr; }
 }
 
+/* Tablets held sideways and narrow laptop windows: ten menu links need about 1,115px, so between
+   901 and 1140 the last ones ran off the right edge. The menu button and the theme button beside
+   it take over there, as they do at 900 and below. Header only; page layouts keep their 900 break. */
+@media (min-width: 901px) and (max-width: 1140px) {
+  .site-header .container.nav, header .container.nav, .site-header .header-inner { flex-wrap: wrap; }
+  .nav-toggle, .menu-toggle { display: flex; margin-left: auto; }
+  html .theme-toggle--bar ~ .menu-toggle { margin-left: 0; }
+  html .theme-toggle--bar:not([hidden]) { display: inline-flex; margin-left: auto; width: 40px; height: 40px; }
+  html #site-menu .theme-toggle { display: none; }
+  .site-nav, header nav, #site-nav, #site-menu, .main-nav {
+    display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 0 4px;
+  }
+  .site-nav.open, .site-nav.nav-open, header nav.open, header nav.nav-open,
+  #site-nav.open, #site-nav.nav-open, #site-menu.open, #site-menu.nav-open,
+  .main-nav.open, .main-nav.nav-open { display: flex; }
+  .site-nav a, header nav a, #site-nav a, #site-menu a, .main-nav a {
+    display: block; width: 100%; padding: 14px 0;
+    border-top: 1px solid var(--rule); color: var(--ink); font-size: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   .author-hero { grid-template-columns: 1fr; gap: 24px; }
   .author-hero-photo img { max-width: 220px; margin: 0 auto; }
