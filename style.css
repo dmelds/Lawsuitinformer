@@ -615,6 +615,7 @@ a.card { border-bottom: 0; }
   color: #1a1306; border-bottom-color: transparent;
 }
 .content-page p > a.btn-primary[href="browse-lawsuits"] { color: var(--bg); }
+.content-page p > a.btn-primary[href="browse-lawsuits"]:hover { color: var(--bg); background: var(--link-hover); }
 .content-page .cta-box .related-guides h3 { color: #fafaf7; }
 .content-page .cta-box .related-guides li a { color: var(--amber); border-bottom-color: rgba(212,162,78,.5); }
 .content-page .cta-box .related-guides li a:hover { color: var(--amber-bright); }
@@ -988,6 +989,10 @@ footer, .site-footer {
   line-height: 1.65;
 }
 .inline-cta p:last-child { margin-bottom: 0; }
+/* The case review button that took the place of the old on-page form. */
+.cta-box .cta-buttons + .form-bridge { margin-top: 28px; }
+.cta-box .form-bridge + .cta-buttons + .form-note { margin-top: 16px; font-family: var(--sans); font-size: 13px; line-height: 1.5; }
+.inline-cta .inline-cta-note { font-family: var(--sans); margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
 .inline-cta strong { color: var(--ink-strong); font-weight: 600; }
 .inline-cta .btn-primary {
   display: inline-flex;
@@ -1143,6 +1148,29 @@ footer, .site-footer {
   }
 }
 
+/* Pages with the EN/ES button have a longer row. English fits once the window passes 1,200px. The
+   Spanish words are longer than the row at its full width, so Spanish keeps the menu button. */
+@media (min-width: 1141px) and (max-width: 1200px) {
+  .site-header:has(.lang-toggle) .container.nav { flex-wrap: wrap; }
+  .site-header:has(.lang-toggle) .menu-toggle { display: flex; margin-left: 0; }
+  html .site-header:has(.lang-toggle) .lang-toggle--bar { display: inline-flex; margin-left: auto; }
+  html .site-header:has(.lang-toggle) .theme-toggle--bar:not([hidden]) { display: inline-flex; margin-left: 0; width: 40px; height: 40px; }
+  html .site-header:has(.lang-toggle) #site-menu .theme-toggle, html .site-header:has(.lang-toggle) #site-menu .lang-toggle { display: none; }
+  html .site-header:has(.lang-toggle) #site-menu { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 0 4px; }
+  html .site-header:has(.lang-toggle) #site-menu.open { display: flex; }
+  html .site-header:has(.lang-toggle) #site-menu a { display: block; width: 100%; padding: 14px 0; border-top: 1px solid var(--rule); color: var(--ink); font-size: 16px; }
+}
+@media (min-width: 1201px) {
+  [lang="es"] .site-header:has(.lang-toggle) .container.nav { flex-wrap: wrap; }
+  [lang="es"] .site-header:has(.lang-toggle) .menu-toggle { display: flex; margin-left: 0; }
+  html[lang="es"] .site-header:has(.lang-toggle) .lang-toggle--bar { display: inline-flex; margin-left: auto; }
+  html[lang="es"] .site-header:has(.lang-toggle) .theme-toggle--bar:not([hidden]) { display: inline-flex; margin-left: 0; width: 40px; height: 40px; }
+  html[lang="es"] .site-header:has(.lang-toggle) #site-menu .theme-toggle, html[lang="es"] .site-header:has(.lang-toggle) #site-menu .lang-toggle { display: none; }
+  html[lang="es"] .site-header:has(.lang-toggle) #site-menu { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 0 4px; }
+  html[lang="es"] .site-header:has(.lang-toggle) #site-menu.open { display: flex; }
+  html[lang="es"] .site-header:has(.lang-toggle) #site-menu a { display: block; width: 100%; padding: 14px 0; border-top: 1px solid var(--rule); color: var(--ink); font-size: 16px; }
+}
+
 @media (max-width: 768px) {
   .author-hero { grid-template-columns: 1fr; gap: 24px; }
   .author-hero-photo img { max-width: 220px; margin: 0 auto; }
@@ -1258,6 +1286,14 @@ footer, .site-footer {
 }
 
 :focus-visible { outline: 2px solid var(--ink-strong); outline-offset: 2px; }
+/* The outline above is near-black, so inside the black boxes and the footer it cannot be seen. */
+.site-footer :focus-visible, .cta-box :focus-visible, .case-review-box :focus-visible { outline-color: var(--amber-bright); }
+.cta-box .crisis-resource-box :focus-visible, .case-review-box .crisis-resource-box :focus-visible { outline-color: var(--ink-strong); }
+
+/* Evening mode: notes that carry a fixed dark gray in the page need the night text color. The ones
+   inside .cta-box have their own rule above. */
+:root[data-theme="dark"] .content-page p[style*="color:#555"], :root[data-theme="dark"] .content-page p[style*="color: #555"],
+:root[data-theme="dark"] .content-page p[style*="color:#666"], :root[data-theme="dark"] .content-page p[style*="color: #666"] { color: var(--ink-muted) !important; }
 
 /* ===== PRESS / FEATURED IN ===== */
 .press-section {
