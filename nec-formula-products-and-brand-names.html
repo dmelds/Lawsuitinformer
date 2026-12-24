@@ -248,6 +248,16 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 }
 </style>
 <!-- LI-DARK-CSS:END -->
+<style id="nec-product-tables">
+/* The two product tables fit the text column on desktop. On phones they scroll sideways inside their own box. */
+.table-wrap .product-table { min-width: 0; }
+@media (max-width: 640px) {
+  .table-wrap .product-table { min-width: 540px; }
+  .table-wrap .product-table th, .table-wrap .product-table td { padding: 12px 10px; }
+  .table-wrap .product-table th:nth-child(1) { width: 28%; }
+  .table-wrap .product-table th:nth-child(2) { width: 18%; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -404,6 +414,7 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
 
         <h2>Mead Johnson (Enfamil) Products</h2>
 
+        <div class="table-wrap">
         <table class="product-table">
           <thead>
             <tr>
@@ -440,9 +451,11 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
             </tr>
           </tbody>
         </table>
+        </div>
 
         <h2>Abbott (Similac) Products</h2>
 
+        <div class="table-wrap">
         <table class="product-table">
           <thead>
             <tr>
@@ -484,6 +497,7 @@ html.theme-anim body { transition: background-color .15s ease, color .15s ease; 
             </tr>
           </tbody>
         </table>
+        </div>
 
         <h2>Human Milk Fortifiers Are the Part Families Miss</h2>
 
