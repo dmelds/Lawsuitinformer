@@ -1553,4 +1553,10 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "necrotizing enterocolitis nec in premature babies nec in preemies necrotizing enterocolitis long term effects nec symptoms signs nec treatment nec surgery ostomy stoma stricture short bowel syndrome growth development delay preterm infant nicu human milk donor milk formula fortifier swollen belly"
   },
+  {
+    title: "AirTag Detected Near You or Moving With You: What to Do",
+    url: "airtag-found-moving-with-you",
+    category: "Legal Guide",
+    text: "airtag found moving with you airtag detected near you unknown airtag alert how to disable airtag turn off remove battery find airtag play sound serial number unknown tracker alert android iphone air tag air tags airtags tracking device tracker stalker stalking ex partner police unknown accessory detected"
+  },
 ];
