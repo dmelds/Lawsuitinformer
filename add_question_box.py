@@ -77,6 +77,8 @@ PAGES = [
     ("olympus-scope-infection-lawsuit", "recent-developments", "oly"),
     # Added 12/22/26 with the page itself, so no test window is open on it.
     ("nec-baby-formula-lawsuit", "recent-developments", "necf"),
+    # Added 12/24/26 with the page itself, so no test window is open on it.
+    ("dupixent-lymphoma-lawsuit", "recent-developments", "dupx"),
 ]
 # Held. Move a line up into PAGES to add the page (see the dates in the header).
 #   ("roundup-lawsuit-updates", "recent-developments", "rupd"),
