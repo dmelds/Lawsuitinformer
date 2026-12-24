@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- LI-DARK-INIT:BEGIN -->
+<script>
+(function () {
+  var t = null, qp = null;
+  /* Cross-property handoff: ?theme= from lawsuit.center wins, then vanishes */
+  try { qp = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  if (qp === 'dark' || qp === 'light') {
+    t = qp;
+    try { localStorage.setItem('li-theme', t); } catch (e) {}
+    try {
+      var sp = new URLSearchParams(location.search); sp.delete('theme');
+      var q = sp.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    try { t = localStorage.getItem('li-theme'); } catch (e) {}
+  }
+  if (t !== 'dark' && t !== 'light') {
+    /* No saved choice: follow the visitor's own clock. Dark from DARK_FROM to
+       DARK_UNTIL (24-hour, device local time). LI-DARK-JS keeps it in step. */
+    var DARK_FROM = 19, DARK_UNTIL = 7, h = new Date().getHours();
+    t = (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<!-- LI-DARK-INIT:END -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- perf:critical-css:start -->
+<style id="critical-css">@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/fraunces-v38-latin-regular.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/fraunces-v38-latin-500.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/fraunces-v38-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/fraunces-v38-latin-700.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-regular.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-500.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-600.woff2') format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/source-serif-4-v14-latin-700.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-regular.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-500.woff2') format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/ibm-plex-sans-v23-latin-600.woff2') format('woff2')}@font-face{font-family:'Fraunces Fallback';src:local('Times New Roman');size-adjust:119.26%;ascent-override:82.00%;descent-override:21.38%;line-gap-override:0.00%}@font-face{font-family:'Source Serif Fallback';src:local('Georgia');size-adjust:107.45%;ascent-override:96.42%;descent-override:31.18%;line-gap-override:0.00%}@font-face{font-family:'IBM Plex Sans Fallback';src:local('Arial');size-adjust:101.17%;ascent-override:101.32%;descent-override:27.18%;line-gap-override:0.00%}:root{--bg:#fafaf7;--bg-alt:#f4f3ee;--surface:#ffffff;--border:#e5e3dc;--border-strong:#cfccc1;--rule:#d8d5cc;--ink:#1a1a1a;--ink-strong:#0a0a0a;--ink-muted:#5a5750;--ink-soft:#8a877e;--link:#b04a2f;--link-hover:#8a3621;--amber:#d4a24e;--amber-bright:#e7b961;--amber-deep:#b88a3d;--display:"Fraunces","Fraunces Fallback","Times New Roman",serif;--serif:"Source Serif 4","Source Serif Fallback",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans","IBM Plex Sans Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;--container:1180px;--reading:680px;--gutter:clamp(20px,4vw,64px);--radius:4px;--radius-lg:12px;--ease:cubic-bezier(.2,.8,.2,1)}*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}img{display:block;max-width:100%;height:auto}a{color:var(--link);text-decoration:none;border-bottom:1px solid rgba(176,74,47,.3);transition:color .2s var(--ease),border-color .2s var(--ease)}a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}ul,ol{padding-left:22px}button,input,textarea,select{font:inherit}::selection{background:var(--amber);color:#1a1306}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}.narrow{max-width:var(--reading);margin:0 auto}.site-header,header.site-header{position:sticky;top:0;z-index:50;background:#fafaf7;border-bottom:1px solid var(--rule)}html:root[data-theme="dark"] .site-header,html:root[data-theme="dark"] header.site-header{background:#161411}.site-header .container.nav,header .container.nav,.site-header .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding-top:8px;padding-bottom:8px}.logo,.logo-link{display:inline-flex;align-items:center;flex-shrink:0;border-bottom:0;background:transparent !important;padding:0 !important}.logo a,.logo-link a{border-bottom:0}.logo img,.site-logo{width:auto !important;height:44px !important;max-width:220px;max-height:none !important;object-fit:contain}.brand{display:flex;flex-direction:column;flex-shrink:0;line-height:1.05;border-bottom:0;color:var(--ink-strong)}.brand:hover{border-bottom:0;color:var(--ink-strong)}.brand__name{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.015em;color:var(--ink-strong);white-space:nowrap}.brand__tag{font-family:var(--sans);font-size:10.5px;color:var(--ink-soft);letter-spacing:.12em;text-transform:uppercase;margin-top:3px;font-weight:500}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:flex;align-items:center;gap:26px}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{font-family:var(--sans);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:.005em;white-space:nowrap;border-bottom:0;transition:color .2s var(--ease)}.site-nav a:hover,.site-nav a[aria-current="page"],header nav a:hover,header nav a[aria-current="page"],#site-nav a:hover,#site-nav a[aria-current="page"],#site-menu a:hover,#site-menu a[aria-current="page"],.main-nav a:hover,.main-nav a[aria-current="page"]{color:var(--link)}.nav-toggle,.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--border-strong);border-radius:8px;cursor:pointer;flex-shrink:0}.nav-toggle span,.menu-toggle span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .25s ease}.nav-toggle.active span:nth-child(1),.menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav-toggle.active span:nth-child(2),.menu-toggle.active span:nth-child(2){opacity:0}.nav-toggle.active span:nth-child(3),.menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.btn,.btn-primary,.btn-secondary{display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);padding:12px 22px;border:1px solid var(--ink-strong);border-radius:999px;background:var(--ink-strong);color:var(--bg);font-weight:600;font-size:14.5px;letter-spacing:.005em;cursor:pointer;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.btn:hover,.btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg);transform:translateY(-1px);text-decoration:none}.btn-secondary{background:transparent;border:1px solid var(--border-strong);color:var(--ink-strong)}.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong);transform:translateY(-1px);text-decoration:none}.btn--amber,.case-review-cta-btn,.case-review-box .btn-primary,.btn-primary[href*="lawsuit.center"],.btn-primary[href*="case-review"]{background:var(--amber);color:#1a1306;border-color:var(--amber)}.btn--amber:hover,.case-review-cta-btn:hover,.case-review-box .btn-primary:hover,.btn-primary[href*="lawsuit.center"]:hover,.btn-primary[href*="case-review"]:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306}.cta-buttons,.next-buttons,.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.eyebrow,.resource-label,.card-label,.stat-block-title,.professor-label,.popular-label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link);margin:0 0 14px}.hero{padding:clamp(72px,9vw,120px) 0 clamp(56px,7vw,88px);text-align:left;background:var(--bg);border-bottom:1px solid var(--rule);position:relative}.hero-inner{text-align:left;max-width:var(--reading);margin:0 auto}.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,5.8vw,4.4rem);line-height:1.02;letter-spacing:-.025em;color:var(--ink-strong);margin:0 0 22px;max-width:16ch}.hero p,.hero-subtext{font-family:var(--serif);font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.5;color:var(--ink-muted);max-width:60ch;margin:0 auto 24px;margin-inline:0}.hero-buttons{justify-content:flex-start}.hero-search{max-width:580px;margin:0 0 14px;display:flex;gap:10px;align-items:center}.hero-search input[type="search"]{flex:1;min-width:0;font-family:var(--sans);padding:14px 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);outline:none;font-size:15px;transition:border-color .2s var(--ease)}.hero-search input[type="search"]::placeholder{color:var(--ink-soft)}.hero-search input[type="search"]:focus{border-color:var(--ink-strong)}.hero-search .btn{white-space:nowrap}.search-helper{font-family:var(--sans);margin:4px 0 18px;max-width:580px;color:var(--ink-muted);font-size:13px}.search-examples{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;max-width:580px;align-items:center}.search-examples-label{font-family:var(--sans);color:var(--ink-muted);font-weight:500;font-size:13px;margin-right:4px;align-self:center}.search-examples a{font-family:var(--sans);display:inline-flex;align-items:center;padding:6px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-size:13px;font-weight:500;line-height:1.3}.search-examples a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.hero-paths{margin:18px 0 0;max-width:580px;font-family:var(--sans);font-size:14px;line-height:1.8;color:var(--ink-muted)}.hero-paths a{display:inline-block;margin:4px 6px 4px 0;padding:5px 12px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500}.hero-paths a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.start-here-bridge{margin:18px 0 0;max-width:580px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink);font-size:15px;line-height:1.65}.start-here-bridge a{color:var(--link);font-weight:500;border-bottom:1px solid rgba(176,74,47,.3)}.start-here-bridge a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}.popular-topics-bar{padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg-alt)}.popular-topics-bar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px}.popular-topics-bar a{font-family:var(--sans);display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--ink-strong);font-weight:500;font-size:13.5px;line-height:1.2}.popular-topics-bar a:hover{color:var(--bg);background:var(--ink-strong);border-color:var(--ink-strong);transform:none}.page-hero{padding:56px 0 36px;border-bottom:1px solid var(--rule);background:var(--bg)}.page-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.022em;color:var(--ink-strong)}.page-hero .hero-subtext{margin:0 0 14px;color:var(--ink-muted);font-size:1.1rem;line-height:1.7;max-width:60ch}.page-intro{font-family:var(--serif);max-width:60ch;margin:0;font-size:1.1rem;color:var(--ink-muted);line-height:1.7}.start-here{padding:clamp(72px,8vw,110px) 0;background:var(--bg-alt);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:left}.start-here .container,.start-here .narrow{text-align:left}.start-here h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,2.8rem);margin:0 0 16px;letter-spacing:-.022em;color:var(--ink-strong)}.content-page,.legal-page,.editorial-policy{max-width:var(--reading);margin:0 auto 80px;padding:40px 20px 0;position:relative;z-index:1}.content-page h1,.legal-page h1,.editorial-policy h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink-strong)}.content-page h2,.legal-page h2,.editorial-policy h2{font-family:var(--display);font-weight:600;margin-top:56px;margin-bottom:16px;padding-top:28px;border-top:1px solid var(--rule);font-size:1.65rem;line-height:1.2;letter-spacing:-.012em;color:var(--ink-strong)}.content-page h3,.legal-page h3,.editorial-policy h3{font-family:var(--display);font-weight:600;margin-top:36px;margin-bottom:12px;font-size:1.3rem;line-height:1.25;color:var(--ink-strong)}.content-page p,.legal-page p,.editorial-policy p{font-family:var(--serif);font-size:1.13rem;line-height:1.75;color:var(--ink);margin:0 0 20px}.content-page li,.legal-page li,.editorial-policy li{font-family:var(--serif);color:var(--ink);line-height:1.7;margin-bottom:10px;font-size:1.08rem}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol,.legal-page ul,.legal-page ol,.editorial-policy ul,.editorial-policy ol{margin:14px 0 24px;padding-left:22px}.content-page ul:not(.toc-list):not(.footer-links) li::marker,.content-page ol li::marker,.legal-page ul li::marker,.legal-page ol li::marker,.editorial-policy ul li::marker,.editorial-policy ol li::marker{color:var(--ink-muted)}.article-intro{font-family:var(--serif);font-size:1.25rem;line-height:1.6;color:var(--ink-strong);font-weight:400}.content-page p a,.content-page li a,.content-page td a,.legal-page p a,.legal-page li a,.editorial-policy p a,.editorial-policy li a,.article-intro a{color:var(--link);border-bottom:1px solid rgba(176,74,47,.3)}.content-page p a:hover,.content-page li a:hover,.content-page td a:hover,.legal-page p a:hover,.legal-page li a:hover,.editorial-policy p a:hover,.editorial-policy li a:hover,.article-intro a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover);background:transparent}.article-reviewer{font-family:var(--sans);margin:0 0 8px;font-size:14px;color:var(--ink-muted)}.article-reviewer a{font-weight:600}.article-date{font-family:var(--sans);margin:0 0 24px;color:var(--ink-soft);font-size:13px;letter-spacing:.02em}.breadcrumb,.breadcrumbs{font-family:var(--sans);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;margin-bottom:20px;color:var(--ink-muted)}.breadcrumb a,.breadcrumbs a{color:var(--ink-muted);border-bottom:1px solid var(--border)}.breadcrumb a:hover,.breadcrumbs a:hover{color:var(--link);border-bottom-color:var(--link)}.breadcrumb .breadcrumb-separator,.breadcrumbs .breadcrumb-separator{color:var(--ink-soft)}.breadcrumb [aria-current="page"],.breadcrumbs [aria-current="page"]{color:var(--ink-strong);font-weight:500}.start-here-inline{background:var(--bg-alt);border-left:3px solid var(--amber);padding:18px 22px;margin:28px 0;color:var(--ink);font-family:var(--serif)}.article-disclaimer{font-family:var(--sans);font-size:12.5px;color:var(--ink-muted);border-left:2px solid var(--border);padding:4px 0 4px 14px;margin:4px 0 24px}.case-review-box .btn-primary,.cta-box .btn-primary{background:var(--amber);color:#1a1306;border-color:var(--amber)}.case-review-box .btn-primary:hover,.cta-box .btn-primary:hover{background:var(--amber-bright);color:#1a1306;border-color:var(--amber-bright)}.case-review-box .btn.btn-secondary,.cta-box .btn.btn-secondary{background:transparent;border-color:rgba(250,250,247,.45);color:#fafaf7}.case-review-box .btn.btn-secondary:hover,.cta-box .btn.btn-secondary:hover{background:rgba(250,250,247,.1);border-color:#fafaf7;color:#fafaf7}.case-review-box .cta-buttons,.cta-box .cta-buttons,.case-review-box .next-buttons,.cta-box .next-buttons,.case-review-box .hero-buttons,.cta-box .hero-buttons,.section.cta .cta-buttons{justify-content:center}.subscribe-box .container{max-width:620px;text-align:center}.author-hero{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:start;margin:32px 0 28px}.author-hero-photo{padding-top:6px}.author-hero-photo img{width:100%;max-width:280px;border-radius:var(--radius);border:1px solid var(--border)}.author-hero-text h2{font-family:var(--display);font-weight:600;margin-top:0;color:var(--ink-strong)}.browse-hero{padding:96px 0 48px;text-align:left}.browse-hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.4rem,4.6vw,3.6rem);margin-bottom:18px;letter-spacing:-.025em;color:var(--ink-strong)}.browse-hero p{font-family:var(--serif);color:var(--ink-muted);max-width:60ch;font-size:1.1rem;line-height:1.65}.review-hero{padding:80px 0 28px}.review-hero h1{font-family:var(--display);font-weight:600;margin:0 0 16px;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink-strong);letter-spacing:-.022em}.review-hero p{font-family:var(--serif);max-width:60ch;font-size:1.1rem;line-height:1.7;color:var(--ink)}.on-this-page{margin:32px 0 36px}.on-this-page strong{font-family:var(--sans);display:block;margin-bottom:14px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}.toc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}.toc-list li{margin:0;padding:0;border-bottom:1px solid var(--rule)}.toc-list li + li{margin-top:0}.toc-list a{font-family:var(--sans);display:block;padding:14px 0;background:transparent;border:0;color:var(--ink-strong);font-weight:500;font-size:15px;line-height:1.4}.toc-list a:hover{color:var(--link);transform:none;background:transparent;border:0}.info-box .hero-subtext{font-family:var(--serif);margin:0 0 6px;color:var(--ink);font-size:1rem;line-height:1.6}.info-box .hero-credibility{font-family:var(--sans);display:block;margin:0;padding:0;font-size:12px;line-height:1.4;color:var(--ink-muted)}.btn,.btn-primary{background:var(--link);border-color:var(--link);color:var(--bg)}.btn:hover,.btn-primary:hover{background:var(--link-hover);border-color:var(--link-hover);color:var(--bg)}.btn.btn-secondary{background:transparent;border-color:var(--border-strong);color:var(--ink-strong)}.btn.btn-secondary:hover{background:var(--bg-alt);border-color:var(--ink-strong);color:var(--ink-strong)}.hero-search input[type="search"]:focus,.case-review-form input:focus,.case-review-form textarea:focus,.case-review-form select:focus,.subscribe-box input[type="email"]:focus{border-color:var(--link)}.inline-cta .btn-primary{display:inline-flex;background:var(--amber);color:#1a1306;border-color:var(--amber)}.inline-cta .btn-primary:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px)}.hero-action-strip{margin:24px 0 28px;padding:22px 24px;background:var(--bg-alt);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius)}.hero-action-prompt{font-family:var(--serif);margin:0 0 16px;color:var(--ink);font-size:1.02rem;line-height:1.6}.hero-action-prompt strong{color:var(--ink-strong);font-weight:600}.hero-action-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-action-btn{font-family:var(--sans);display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;background:var(--amber);color:#1a1306;border:1px solid var(--amber);border-radius:999px;font-weight:600;font-size:14px;text-align:center;text-decoration:none;border-bottom:0;line-height:1.3;transition:background .2s var(--ease),border-color .2s var(--ease),transform .15s var(--ease)}.hero-action-btn:hover{background:var(--amber-bright);border-color:var(--amber-bright);color:#1a1306;transform:translateY(-1px);border-bottom:0}.hero-action-note{font-family:var(--sans);margin:14px 0 0;font-size:12.5px;color:var(--ink-muted);line-height:1.5}@media (max-width:600px){.hero-action-strip{padding:18px 18px}.hero-action-buttons{grid-template-columns:1fr}.hero-action-btn{width:100%;padding:14px 16px}}@media (max-width:900px){.site-header .container.nav,header .container.nav,.site-header .header-inner{flex-wrap:wrap;min-height:60px;padding-top:8px;padding-bottom:8px}.logo img,.site-logo{height:38px !important;max-width:180px}.nav-toggle,.menu-toggle{display:flex;margin-left:auto}.site-nav,header nav,#site-nav,#site-menu,.main-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0 4px}.site-nav.open,.site-nav.nav-open,header nav.open,header nav.nav-open,#site-nav.open,#site-nav.nav-open,#site-menu.open,#site-menu.nav-open,.main-nav.open,.main-nav.nav-open{display:flex}.site-nav a,header nav a,#site-nav a,#site-menu a,.main-nav a{display:block;width:100%;padding:14px 0;border-top:1px solid var(--rule);color:var(--ink);font-size:16px}}@media (max-width:768px){.author-hero{grid-template-columns:1fr;gap:24px}.author-hero-photo img{max-width:220px;margin:0 auto}.popular-topics-bar{padding:20px 0}.popular-topics-bar .container{gap:10px}.popular-topics-bar a{padding:10px 16px;min-height:42px;justify-content:center}.content-page,.legal-page,.editorial-policy{padding:24px 16px 0;margin:24px auto 64px}.content-page h1,.legal-page h1,.editorial-policy h1{font-size:2rem}.content-page h2,.legal-page h2,.editorial-policy h2{font-size:1.4rem;margin-top:40px;padding-top:22px}.content-page h3,.legal-page h3,.editorial-policy h3{font-size:1.18rem}.content-page p,.legal-page p,.editorial-policy p,.content-page li,.legal-page li,.editorial-policy li{font-size:1rem}.breadcrumb,.breadcrumbs{margin-bottom:12px;font-size:12.5px}.btn,.btn-primary,.btn-secondary{width:100%;text-align:center}.cta-buttons,.next-buttons,.hero-buttons{flex-direction:column}.hero-search{flex-direction:column;align-items:stretch}.hero-search .btn{width:100%}.search-helper{font-size:14px;line-height:1.6;margin-bottom:14px}.search-examples{gap:10px;margin-bottom:24px}.search-examples-label{width:100%;margin-bottom:4px}.search-examples a{justify-content:center;min-height:42px;padding:9px 14px}.info-box .hero-credibility{font-size:11.5px;line-height:1.4}.article-reviewer,.article-date{font-size:13px}.inline-cta .btn-primary{width:100%;text-align:center}}@media (max-width:700px){.hero{padding:56px 0 48px}.hero-paths{margin-top:18px}.hero-paths a{margin:4px 4px 8px 0;padding:6px 12px;font-size:14px}.start-here-bridge{padding:14px 16px;font-size:14.5px;line-height:1.65}}@media (min-width:1024px){.content-page{max-width:1080px}.content-page .author-hero{grid-template-columns:320px 1fr;gap:48px;max-width:100%}.content-page > *:not(.author-hero):not(ul):not(ol){max-width:680px;margin-left:auto;margin-right:auto}.content-page ul:not(.toc-list):not(.footer-links),.content-page ol{max-width:680px;margin-left:auto;margin-right:auto;padding-left:22px;list-style-position:outside;box-sizing:border-box}}@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}html{scroll-behavior:auto}}:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}.press-section .container{max-width:780px}.press-section .eyebrow{text-align:center;margin-bottom:32px}@media (min-width:1024px){.content-page > .info-box.crisis-resource-box,.content-page > .info-box.alert-box{max-width:680px;margin-left:auto;margin-right:auto}}.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:var(--ink-strong);color:#fff;padding:10px 18px;border-radius:0 0 10px 0;font-weight:600;font-size:14px;font-family:var(--sans);text-decoration:none;border-bottom:0}.skip-link:focus{left:0;color:#fff}</style>
+<link rel="preload" href="/fonts/fraunces-v38-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-serif-4-v14-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="/style.css"></noscript>
+<!-- perf:critical-css:end -->
+<title>Dupixent and Lymphoma: Is It Eczema or CTCL?</title>
+<meta name="description" content="Early CTCL, a rare skin lymphoma, can look like eczema. See how doctors tell them apart, when to ask about a biopsy and what studies found about Dupixent.">
+<meta name="search-keywords" content="dupixent lymphoma dupilumab lymphoma dupixent ctcl cutaneous t-cell lymphoma vs eczema ctcl or eczema ctcl rash mycosis fungoides eczema sezary syndrome skin lymphoma atopic dermatitis misdiagnosed eczema skin biopsy punch biopsy repeat biopsy patches plaques itching rash that will not go away dupixent cancer risk">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fbf6e8">
+<link rel="canonical" href="https://lawsuitinformer.com/dupixent-lymphoma-or-eczema">
+
+<link rel="author" href="david-meldofsky">
+<link rel="publisher" href="about">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://lawsuitinformer.com/dupixent-lymphoma-or-eczema">
+  <meta property="og:title" content="Dupixent and Lymphoma: How Doctors Tell Eczema From CTCL">
+  <meta property="og:description" content="Early CTCL, a rare skin lymphoma, can look like eczema. See how doctors tell them apart, when to ask about a biopsy and what studies found about Dupixent.">
+  <meta property="og:image" content="https://lawsuitinformer.com/og/dupixent-lymphoma-or-eczema.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dupixent and Lymphoma: How Doctors Tell Eczema From CTCL — Lawsuit Informer">
+  <meta property="og:site_name" content="Lawsuit Informer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dupixent and Lymphoma: How Doctors Tell Eczema From CTCL">
+  <meta name="twitter:description" content="Early CTCL, a rare skin lymphoma, can look like eczema. See how doctors tell them apart, when to ask about a biopsy and what studies found about Dupixent.">
+  <meta name="twitter:image" content="https://lawsuitinformer.com/og/dupixent-lymphoma-or-eczema.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Dupixent and Lymphoma: How Doctors Tell Eczema From CTCL",
+  "description": "Early CTCL, a rare skin lymphoma, can look like eczema. See how doctors tell them apart, when to ask about a biopsy and what studies found about Dupixent.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://davidmeldofsky.com/#person",
+    "name": "David Meldofsky",
+    "url": "https://lawsuitinformer.com/david-meldofsky"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lawsuit Informer",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lawsuitinformer.com/lawsuit-informer-1.png"
+    }
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://lawsuitinformer.com/og/dupixent-lymphoma-or-eczema.jpg",
+    "width": 1200,
+    "height": 630
+  },
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lawsuitinformer.com/dupixent-lymphoma-or-eczema"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://lawsuitinformer.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Browse Lawsuits",
+      "item": "https://lawsuitinformer.com/browse-lawsuits"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Dupixent Lymphoma Lawsuit",
+      "item": "https://lawsuitinformer.com/dupixent-lymphoma-lawsuit"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Eczema or CTCL",
+      "item": "https://lawsuitinformer.com/dupixent-lymphoma-or-eczema"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can CTCL be mistaken for eczema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mayo Clinic says the rash usually looks like eczema or psoriasis when it first starts. In a registry of 305 patients in China, about 65 percent were first told they had something else, most often eczema, another kind of dermatitis or psoriasis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do doctors tell CTCL from eczema?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They look at where the rash is, how long it has lasted and how it responds to treatment. A skin biopsy is the main test. Doctors may also run blood tests. Looking at the skin alone cannot settle it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a skin biopsy miss CTCL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Early cancer cells can look like cells from an ordinary rash. Some people need several biopsies over months before a doctor can be sure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Dupixent linked to lymphoma?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some studies found CTCL more often in people who used Dupixent, and one large study found no added risk. None of them proves the drug causes it. Some people may have had early CTCL before their first shot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I stop Dupixent if my rash gets worse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call the doctor who prescribed it before you change anything, and ask whether you need a skin biopsy. An allergic reaction is an emergency. For that, the label says to stop using the drug and get emergency help right away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the outlook for people with CTCL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Cutaneous Lymphoma Foundation says most people with mycosis fungoides, the most common type, are diagnosed at an early stage and have a normal life expectancy. The National Cancer Institute says it is hard to cure. Your own doctor can explain what your stage means."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have a case if my eczema turned out to be CTCL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the facts. The dates you used Dupixent matter, and so do your biopsy reports, the type of lymphoma and your state’s deadline. A free case review can look at your situation."
+      }
+    }
+  ]
+}
+</script>
+<!-- LI-DARK-CSS:BEGIN -->
+<style id="li-theme">
+/* Lawsuit Informer dark mode.
+   Night values for the site's own tokens, plus pins for components that
+   must stay dark bands (they carry hardcoded light text) and light-only
+   tints. All text pairs measured >= 5:1 on their backgrounds (WCAG AA;
+   body text passes AAA). */
+
+:root { color-scheme: light; }
+
+:root[data-theme="dark"] {
+  --bg: #161411;            /* warm near-black */
+  --bg-alt: #1d1a15;
+  --surface: #201d18;
+  --border: #37332b;
+  --border-strong: #4d473c;
+  --rule: #3b362e;
+
+  --ink: #e6e1d6;           /* 14.1:1 on --bg */
+  --ink-strong: #f6f2e9;    /* 16.5:1 */
+  --ink-muted: #aaa294;     /* 7.3:1 */
+  --ink-soft: #8b8577;      /* 5.0:1 */
+
+  --link: #e08d6a;          /* terracotta, lifted — 7.2:1 */
+  --link-hover: #eea985;    /* 9.3:1 */
+
+  --amber: #d4a24e;         /* unchanged: 8.0:1 on --bg, #1a1306 text on amber holds */
+  --amber-bright: #e7b961;
+  --amber-deep: #c9973f;    /* 7.0:1 */
+
+  color-scheme: dark;
+}
+
+/* Link underlines: the rgba(--link light) tint used across the site */
+:root[data-theme="dark"] a { border-bottom-color: rgba(224, 141, 106, .38); }
+
+/* Masthead: translucent dark instead of translucent paper */
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] header.site-header {
+  background: rgba(22, 20, 17, .92);
+}
+
+/* Dark bands stay dark: they carry hardcoded rgba(250,250,247,*) text.
+   Pinned a step below page bg so the band still reads as a band. */
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .case-review-box,
+:root[data-theme="dark"] .cta-box {
+  background: #0d0b09;
+  color: #e6e1d6;
+}
+:root[data-theme="dark"] .case-review-box h2,
+:root[data-theme="dark"] .cta-box h2,
+:root[data-theme="dark"] .footer-content > div:first-child h3 {
+  color: #f6f2e9;
+}
+:root[data-theme="dark"] .footer-content a:hover,
+:root[data-theme="dark"] .footer-grid a:hover,
+:root[data-theme="dark"] .footer-col a:hover,
+:root[data-theme="dark"] .footer-bottom a:hover,
+:root[data-theme="dark"] .social-links a:hover { color: #fff; }
+
+:root[data-theme="dark"] .skip-link { background: #0a0a0a; color: #fff; }
+:root[data-theme="dark"] .video-wrapper .play-button { color: #fafaf7; }
+
+/* Light-only notice tints -> night equivalents */
+:root[data-theme="dark"] .info-box.crisis-resource-box { background: #241b15; border-color: #4a3628; }
+:root[data-theme="dark"] .info-box.alert-box { background: #2a1a16; border-color: #55302a; }
+
+/* Logo: monochrome #111 mark on transparency -> light */
+:root[data-theme="dark"] .logo img { content: url("/lawsuit-informer-1-dark.png"); }
+
+/* ---------- Theme toggle (masthead) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; flex-shrink: 0;
+  background: transparent; border: 1px solid var(--border-strong); border-radius: 999px;
+  color: var(--ink); cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.theme-toggle:hover { background: var(--bg-alt); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+/* Dual placement: nav instance on desktop, bar instance beside the
+   hamburger on mobile. The bar instance's auto margin pulls the pair
+   right; the hamburger stays outermost (its own auto margin is zeroed). */
+.theme-toggle--bar { display: none; }
+@media (max-width: 900px) {
+  #site-menu .theme-toggle { display: none; }
+  .theme-toggle--bar { display: inline-flex; margin-left: auto; width: 40px; height: 40px; }
+  .container.nav .menu-toggle, .site-header .header-inner .menu-toggle { margin-left: 0; }
+}
+
+/* Switch transition: only after first user toggle; honors reduced motion */
+html.theme-anim body { transition: background-color .15s ease, color .15s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html.theme-anim body { transition: none; }
+}
+
+/* Print: ink-safe light regardless of theme; hide the control */
+@media print {
+  :root[data-theme="dark"] {
+    --bg: #fff; --bg-alt: #fff; --surface: #fff;
+    --border: #ccc; --border-strong: #999; --rule: #ccc;
+    --ink: #000; --ink-strong: #000; --ink-muted: #333; --ink-soft: #555;
+    --link: #000; --link-hover: #000;
+  }
+  .theme-toggle { display: none; }
+}
+</style>
+<!-- LI-DARK-CSS:END -->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+    <div class="container nav">
+      <div class="logo">
+        <a href="/" aria-label="Lawsuit Informer home">
+          <img src="lawsuit-informer-1.png" alt="Lawsuit Informer" width="703" height="160" />
+        </a>
+      </div>
+
+      <!-- LI-DARK-BTN2:BEGIN -->
+<!-- Bar instance: renders only <=900px, beside the hamburger.
+     The in-nav instance hides at that width. `hidden` removed by JS. -->
+<button class="theme-toggle theme-toggle--bar" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN2:END -->
+<button
+        class="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="site-menu" class="site-nav" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="start-here">Start Here</a>
+        <a href="legal-guides">Guides</a>
+        <a href="browse-lawsuits" aria-current="page">Browse Lawsuits</a>
+        <a href="news-and-analysis">News &amp; Analysis</a>
+        <a href="illnesses-linked-to-lawsuits">Illnesses</a>
+        <a href="symptoms-linked-to-lawsuits">Symptoms</a>
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+      <!-- LI-DARK-BTN:BEGIN -->
+<!-- Sits inside #site-menu after Contact. On mobile it lives in the expanded menu.
+     `hidden` is removed by the toggle script — no JS, no dead button. -->
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+<!-- LI-DARK-BTN:END -->
+</nav>
+    </div>
+  </header>
+<main id="main" class="content-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span class="breadcrumb-separator">›</span>
+    <a href="browse-lawsuits">Browse Lawsuits</a>
+    <span class="breadcrumb-separator">›</span>
+    <a href="dupixent-lymphoma-lawsuit">Dupixent Lymphoma Lawsuit</a>
+    <span class="breadcrumb-separator">›</span>
+    <span aria-current="page">Eczema or CTCL</span>
+  </nav>
+  <h1>Dupixent and Lymphoma: How Doctors Tell Eczema From CTCL</h1>
+  <p class="article-byline">
+    By <a href="david-meldofsky">David Meldofsky</a>, California-licensed attorney · Founder, Lawsuit Informer
+  </p>
+  <p class="article-date">
+    Last updated: December 24, 2026
+  </p>
+  <p class="article-intro">
+    You were told your itchy rash was eczema, and you started Dupixent. Then the rash got worse or began to look different. A few people in that spot have learned they have a rare skin lymphoma called CTCL.
+  </p>
+  <div class="hero-action-strip">
+    <p class="hero-action-prompt"><strong>If you were diagnosed with a skin lymphoma after using Dupixent, you can ask for a free case review.</strong> It starts with a form that takes about five minutes. Pick what fits:</p>
+    <div class="hero-action-buttons">
+      <a class="hero-action-btn" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_hero_ctcl&amp;situation=CTCL" rel="noopener">I was told I have CTCL</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_hero_mf&amp;situation=Mycosis%20Fungoides" rel="noopener">I have mycosis fungoides</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_hero_sezary&amp;situation=Sezary%20Syndrome" rel="noopener">I have S&eacute;zary syndrome</a>
+      <a class="hero-action-btn" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_hero_unsure&amp;situation=Not%20Sure" rel="noopener">I am not sure which type</a>
+    </div>
+    <p class="hero-action-note">Free review. A California-licensed attorney may refer your request to a participating law firm, and that firm may contact you. Whether a claim fits depends on the facts and your state&rsquo;s deadline. Submitting does not create an attorney-client relationship.</p>
+  </div>
+  <p>
+    This page covers what each condition looks like, the signs that call for another look, and what studies found about the drug. For the court cases, see
+    <a href="dupixent-lymphoma-lawsuit">Dupixent Lymphoma Lawsuit</a>.
+  </p>
+  <div class="info-box">
+    <strong>Your health comes first:</strong>
+    <p>Do not stop Dupixent without talking to the doctor who prescribed it. Get care right away for a rash that spreads fast, covers most of your body, blisters or comes with a fever. Call 911 if you have trouble breathing, or if your lips or eyes swell. This page is general education. It is not medical or legal advice.</p>
+  </div>
+  <div class="content-box on-this-page">
+    <strong>On This Page</strong>
+    <ul class="toc-list">
+      <li><a href="#how-common">How common each one is</a></li>
+      <li><a href="#what-each-looks-like">What each one looks like</a></li>
+      <li><a href="#why-confused">Why CTCL can be taken for eczema</a></li>
+      <li><a href="#signs">Signs that call for another look</a></li>
+      <li><a href="#biopsy">How a skin biopsy works</a></li>
+      <li><a href="#studies">What studies found about Dupixent</a></li>
+      <li><a href="#taking-dupixent">If you take Dupixent now</a></li>
+      <li><a href="#lawsuits">What the lawsuits say</a></li>
+      <li><a href="#records">Records to keep</a></li>
+      <li><a href="#common-questions">Common questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+
+  <h2 id="how-common">Eczema Is Common and CTCL Is Rare</h2>
+  <p>
+    Eczema is common. In a 2024 CDC survey, 7.7 percent of adults in the United States said they had it. That is about one adult in 13.
+  </p>
+  <p>
+    CTCL is short for cutaneous T-cell lymphoma. It is a group of cancers that start in white blood cells called T cells and show up in the skin. Only a few thousand new cases are reported in the United States each year. A long-lasting rash is far more likely to be eczema.
+  </p>
+  <p>
+    CTCL is found more often in people over 50, though younger people can get it. You cannot catch either one from another person.
+  </p>
+
+  <h2 id="what-each-looks-like">What Eczema and Early CTCL Look Like</h2>
+  <h3>Eczema</h3>
+  <ul class="lawsuit-list">
+    <li>It itches. Itch is the most common symptom.</li>
+    <li>It often shows up on the face, inside the elbows or behind the knees. It can appear anywhere.</li>
+    <li>It usually starts in childhood, though adults can get it too.</li>
+    <li>It is more likely if you or your family have asthma or hay fever.</li>
+    <li>It gets better and worse over time.</li>
+    <li>It can look red, purple, brown or gray, depending on your skin tone.</li>
+  </ul>
+  <h3>Early CTCL</h3>
+  <p>
+    The most common type is mycosis fungoides. It often starts as a rash or scaly patches:
+  </p>
+  <ul class="lawsuit-list">
+    <li>It tends to appear on skin that gets little sun, such as the upper thighs, buttocks, belly or groin.</li>
+    <li>On lighter skin it may look red or pink. On darker skin it may look brown or purple.</li>
+    <li>Some people get spots that are lighter than the skin around them. This is more common in people with darker skin and in children and teenagers.</li>
+    <li>It may not itch at first. More than half of people with CTCL develop itchy skin.</li>
+    <li>It can fade and come back over months or years.</li>
+    <li>Later, some people get thicker raised patches or tumors on the skin.</li>
+  </ul>
+  <p>
+    S&eacute;zary syndrome is a less common type. It can make skin all over the body red, itchy, peeling and painful.
+  </p>
+
+  <h2 id="why-confused">Why Early CTCL Can Be Taken for Eczema</h2>
+  <p>
+    The two can look the same at first. Both can be scaly and itchy, and both can fade and return. A Yale dermatologist says early CTCL can look like eczema even under a microscope.
+  </p>
+  <p>
+    That can mean a long wait for an answer. A registry in China covered 305 people with mycosis fungoides. Half of them waited 34 months or longer from their first symptoms to the diagnosis. About 65 percent were first told they had something else, most often eczema, another dermatitis or psoriasis. An international registry found a similar wait of about three years.
+  </p>
+
+  <h2 id="signs">Signs That Should Prompt Another Look</h2>
+  <p>
+    In 2026, a group of skin specialists published advice for doctors who treat eczema with Dupixent. They said to think about CTCL when an adult has signs like these:
+  </p>
+  <ul class="lawsuit-list">
+    <li>Being over 40</li>
+    <li>No history of eczema, asthma or hay fever</li>
+    <li>A rash outside the bends of the elbows and knees, the usual eczema spots</li>
+    <li>Hair loss</li>
+    <li>Very thick skin on the palms and soles</li>
+    <li>Redness over most of the body</li>
+    <li>Swollen lymph nodes</li>
+    <li>A rash that gets worse or looks different while on Dupixent</li>
+  </ul>
+  <p>
+    A rash that does not respond to the usual treatment is another reason to check. MD Anderson Cancer Center says a biopsy is the first step then. One of these signs does not mean you have lymphoma. It is a reason to ask.
+  </p>
+  <h3>Questions to ask your skin doctor</h3>
+  <ul class="lawsuit-list">
+    <li>Could this be something other than eczema?</li>
+    <li>Do I need a skin biopsy, or another one?</li>
+    <li>Will a specialist in skin or blood samples read it?</li>
+    <li>Should an older biopsy be looked at again?</li>
+  </ul>
+
+  <h2 id="biopsy">How a Skin Biopsy Works</h2>
+  <p>
+    A doctor numbs a small area and takes a sample of skin. For a punch biopsy, a round tool removes a small circle of deeper skin. You may need a stitch or two. It usually takes about 15 minutes, Cleveland Clinic says. There is a slight risk of bleeding, infection and scarring.
+  </p>
+  <p>
+    A specialist then studies the sample. They look for too many T cells and for the way those cells are arranged. Lab tests can check for markers on the cells and changes in their genes. Doctors may also order blood tests to look for cancer cells.
+  </p>
+  <p>
+    Ask before the visit whether to pause any steroid cream. The authors of one study said patients should ideally stop it for a few weeks first. Let your doctor make that call.
+  </p>
+  <h3>Why you may need more than one</h3>
+  <p>
+    A biopsy can miss CTCL. Mayo Clinic says early cancer cells might look like cells from a typical rash. Yale Medicine says several biopsies are sometimes taken over many months.
+  </p>
+  <p>
+    The 2026 expert group gave doctors a timeline for unclear results. For someone on Dupixent, it said to repeat the biopsy or blood tests if the rash lasts past three months, or sooner if it gets worse.
+  </p>
+  <div class="inline-cta">
+    <p>
+      <strong>Did a biopsy find CTCL after you started Dupixent?</strong>
+      A free case review can look at your diagnosis and the dates you used the drug. Rough dates are enough to start.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_inline_biopsy&amp;situation=CTCL" rel="noopener">
+      Ask About a CTCL Diagnosis
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="studies">What Studies Found About Dupixent and CTCL</h2>
+  <p>
+    Doctors have reported CTCL in people who used Dupixent. Studies disagree about why.
+  </p>
+  <ul class="lawsuit-list">
+    <li><strong>A 2024 study in <em>Dermatologic Therapy</em>.</strong> It compared eczema patients who used Dupixent with an equal number who never did. CTCL was found in 55 people who used it and 12 who did not. Of those 55, 34 were diagnosed within a year of starting. The study used billing codes, which can be wrong, and it could not show which came first.</li>
+    <li><strong>A February 2026 study at UC San Diego Health.</strong> Three people on Dupixent were diagnosed with CTCL, or about 0.2 percent. That was a higher rate than in other patients. The authors said the count was small and called for studies at more hospitals.</li>
+    <li><strong>A January 2026 study in <em>Frontiers in Medicine</em>.</strong> It compared eczema patients on Dupixent with an equal number on other treatments that work through the whole body. It found no added lymphoma risk. It also relied on diagnosis codes, with no biopsy results to confirm them. One author reported ties to the drug&rsquo;s makers, Sanofi and Regeneron.</li>
+    <li><strong>A March 2026 review of 51 studies.</strong> It covered 531 people with CTCL. New or worse skin problems appeared about nine months after the first dose, on average. Most of the case reports it used were rated poor quality. Several authors reported ties to drug companies, including Sanofi and Regeneron.</li>
+  </ul>
+  <h3>Did the drug cause it, or was it already there?</h3>
+  <p>
+    No one has proven the answer. One idea is that some people had early CTCL all along, and it was first treated as eczema. The March 2026 review looked at 33 people whose biopsies from before Dupixent were read again. Five of them turned out to have had CTCL already.
+  </p>
+  <p>
+    Another idea is that the drug changes the immune system in a way that helps a hidden lymphoma grow. Dupixent blocks two immune signals, IL-4 and IL-13. Some researchers think that could leave more IL-13 to act on the cancer cells. That is a theory.
+  </p>
+  <p>
+    The review concluded that the drug may have uncovered or sped up a lymphoma that was already there. The studies so far cannot rule out either idea. The case page has <a href="dupixent-lymphoma-lawsuit#studies">the size of each study and what the FDA has said</a>.
+  </p>
+
+  <h2 id="taking-dupixent">If You Take Dupixent Now</h2>
+  <p>
+    Talk to your doctor before you skip or stop a dose. The patient leaflet asks you to tell your doctor about any new skin symptoms. These steps can help at the visit:
+  </p>
+  <ul class="lawsuit-list">
+    <li>Take clear photos of the rash every few weeks, with the date.</li>
+    <li>Write down when it changed and which body parts it reached.</li>
+    <li>Bring a list of the creams, pills and shots you have tried.</li>
+  </ul>
+  <p>
+    The 2026 expert group told doctors to stop Dupixent once CTCL is confirmed. Your doctor would then plan the next treatment with you.
+  </p>
+
+  <h2 id="lawsuits">What the Lawsuits Say</h2>
+  <p>
+    People diagnosed with CTCL have sued Regeneron and Sanofi. They say Dupixent caused their lymphoma or made it worse, and that the companies should have warned them. The companies dispute the claims, and no court has decided whether they are true.
+  </p>
+  <p>
+    The case page has <a href="dupixent-lymphoma-lawsuit#current-status">where the lawsuits stand</a>.
+  </p>
+
+  <h2 id="records">Records to Keep</h2>
+  <ul class="lawsuit-list">
+    <li>Every skin biopsy report, including older ones that said eczema</li>
+    <li>Pharmacy records that show each Dupixent fill</li>
+    <li>Notes from your skin doctor, before and after you started the drug</li>
+    <li>Dated photos of the rash</li>
+    <li>The report or letter that first named CTCL</li>
+  </ul>
+  <p>
+    Ask the lab or hospital whether it still has your older biopsy samples. A specialist may be able to read them again.
+  </p>
+  <p>
+    Every state sets a time limit for injury claims, and the date of a diagnosis can matter to it. See <a href="dupixent-lymphoma-lawsuit#deadline">how the deadline works in Dupixent cases</a>.
+  </p>
+  <div class="inline-cta">
+    <p>
+      <strong>Not sure how much time you have?</strong>
+      A free case review can look at your diagnosis date and your state&rsquo;s deadline.
+    </p>
+    <a class="btn btn-primary" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_inline_deadline&amp;situation=Not%20Sure" rel="noopener">
+      Request a Free Case Review
+    </a>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="common-questions">Common Questions About Dupixent, Eczema and CTCL</h2>
+  <h3>Can CTCL be mistaken for eczema?</h3>
+  <p>
+    Yes. Mayo Clinic says the rash usually looks like eczema or psoriasis when it first starts. In a registry of 305 patients in China, about 65 percent were first told they had something else, most often eczema, another kind of dermatitis or psoriasis.
+  </p>
+  <h3>How do doctors tell CTCL from eczema?</h3>
+  <p>
+    They look at where the rash is, how long it has lasted and how it responds to treatment. A skin biopsy is the main test. Doctors may also run blood tests. Looking at the skin alone cannot settle it.
+  </p>
+  <h3>Can a skin biopsy miss CTCL?</h3>
+  <p>
+    Yes. Early cancer cells can look like cells from an ordinary rash. Some people need several biopsies over months before a doctor can be sure.
+  </p>
+  <h3>Is Dupixent linked to lymphoma?</h3>
+  <p>
+    Some studies found CTCL more often in people who used Dupixent, and one large study found no added risk. None of them proves the drug causes it. Some people may have had early CTCL before their first shot.
+  </p>
+  <h3>Should I stop Dupixent if my rash gets worse?</h3>
+  <p>
+    Call the doctor who prescribed it before you change anything, and ask whether you need a skin biopsy. An allergic reaction is an emergency. For that, the label says to stop using the drug and get emergency help right away.
+  </p>
+  <h3>What is the outlook for people with CTCL?</h3>
+  <p>
+    The Cutaneous Lymphoma Foundation says most people with mycosis fungoides, the most common type, are diagnosed at an early stage and have a normal life expectancy. The National Cancer Institute says it is hard to cure. Your own doctor can explain what your stage means.
+  </p>
+  <h3>Do I have a case if my eczema turned out to be CTCL?</h3>
+  <p>
+    It depends on the facts. The dates you used Dupixent matter, and so do your biopsy reports, the type of lymphoma and your state&rsquo;s deadline. A free case review can look at your situation.
+  </p>
+
+  <div class="cta-box">
+    <h2>Ask About Dupixent and CTCL</h2>
+    <p>
+      Were you or a family member diagnosed with CTCL after using Dupixent? You can request a free case review on Lawsuit Center.
+    </p>
+    <div class="cta-buttons">
+      <a class="btn btn-primary" href="https://lawsuit.center/dupixent-case-review?utm_source=lawsuitinformer&amp;utm_medium=referral&amp;utm_campaign=dupixent&amp;utm_content=dupxecz_cta_box" rel="noopener">Get a Free Case Review</a>
+      <a class="btn btn-secondary" href="dupixent-lymphoma-lawsuit">Read About the Lawsuits</a>
+    </div>
+    <p class="cta-note">
+      Educational purposes only. Submitting the form on Lawsuit Center does not create an attorney-client relationship.
+    </p>
+  </div>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="lawsuit-list">
+    <li><a href="https://www.cancer.gov/types/lymphoma/patient/mycosis-fungoides-treatment-pdq" target="_blank" rel="noopener">National Cancer Institute, mycosis fungoides and S&eacute;zary syndrome (October 2026)</a> &mdash; the stages of the rash, the tests, repeat biopsies and the outlook.</li>
+    <li><a href="https://www.aad.org/public/diseases/a-z/ctcl-symptoms" target="_blank" rel="noopener">American Academy of Dermatology, CTCL symptoms</a> &mdash; where the rash appears, how it looks on different skin tones, and itching.</li>
+    <li><a href="https://www.clfoundation.org/cutaneous-t-cell-lymphoma" target="_blank" rel="noopener">Cutaneous Lymphoma Foundation, CTCL overview</a> &mdash; the yearly count, the usual age, the outlook and who should read a biopsy.</li>
+    <li><a href="https://www.mayoclinic.org/diseases-conditions/cutaneous-t-cell-lymphoma/diagnosis-treatment/drc-20351057" target="_blank" rel="noopener">Mayo Clinic, CTCL diagnosis and treatment (April 2026)</a> &mdash; why a biopsy can miss CTCL and what the lab looks for.</li>
+    <li><a href="https://www.yalemedicine.org/conditions/cutaneous-t-cell-lymphoma" target="_blank" rel="noopener">Yale Medicine, cutaneous T-cell lymphoma</a> &mdash; the look under a microscope, repeat biopsies and younger patients.</li>
+    <li><a href="https://www.mdanderson.org/cancerwise/what-is-mycosis-fungoides--when-a-rash-is-actually-cutaneous-t-cell-lymphoma-cancer.h00-159542112.html" target="_blank" rel="noopener">MD Anderson Cancer Center, when a rash is CTCL (August 2022)</a> &mdash; when a biopsy is the first step.</li>
+    <li><a href="https://my.clevelandclinic.org/health/diagnostics/21857-skin-biopsy" target="_blank" rel="noopener">Cleveland Clinic, skin biopsy</a> &mdash; how it is done, how long it takes and the risks.</li>
+    <li><a href="https://www.cdc.gov/nchs/products/databriefs/db545.htm" target="_blank" rel="noopener">CDC, allergic conditions in adults (January 2026)</a> &mdash; how many adults say they have eczema.</li>
+    <li><a href="https://nationaleczema.org/types-of-eczema/atopic-dermatitis/" target="_blank" rel="noopener">National Eczema Association, atopic dermatitis</a> &mdash; what eczema looks like, where it appears and when it starts.</li>
+    <li><a href="https://www.aad.org/public/everyday-care/itchy-skin/rash/rash-101" target="_blank" rel="noopener">American Academy of Dermatology, when to get care for a rash</a> and <a href="https://my.clevelandclinic.org/health/diseases/17413-rashes-red-skin" target="_blank" rel="noopener">Cleveland Clinic, skin rash</a> &mdash; the emergency signs.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13505667/" target="_blank" rel="noopener"><em>Journal of the European Academy of Dermatology and Venereology</em>, registry of 305 patients in China (March 2026)</a> &mdash; the wait for a diagnosis and the first diagnoses given.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12435154/" target="_blank" rel="noopener"><em>Journal of the German Society of Dermatology</em>, survey on diagnosing early mycosis fungoides (June 2025)</a> &mdash; the three-year wait found by an international registry.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8074686/" target="_blank" rel="noopener"><em>Anais Brasileiros de Dermatologia</em>, study of early mycosis fungoides (March 2020)</a> &mdash; pausing steroid creams before a biopsy.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13425264/" target="_blank" rel="noopener"><em>Journal of the European Academy of Dermatology and Venereology</em>, review and expert consensus (March 2026)</a> &mdash; the warning signs, repeat biopsies, the older samples and the authors&rsquo; company ties.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11635927/" target="_blank" rel="noopener"><em>Dermatologic Therapy</em>, study of eczema patients with and without Dupixent (August 2024)</a> &mdash; the CTCL counts and when people were diagnosed.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13018994/" target="_blank" rel="noopener"><em>JAAD International</em>, study at UC San Diego Health (February 2026)</a> &mdash; the three CTCL cases.</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12864119/" target="_blank" rel="noopener"><em>Frontiers in Medicine</em>, study of lymphoma risk with eczema and dupilumab (January 2026)</a> &mdash; the finding of no added risk and the author&rsquo;s company ties.</li>
+    <li><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761055s082lbl.pdf" target="_blank" rel="noopener">Dupixent label and patient leaflet, revised April 2026 (PDF)</a> &mdash; how the drug works, reporting new skin symptoms and allergic reactions.</li>
+  </ul>
+
+  <h2>Related Guides</h2>
+  <div class="content-box">
+    <ul class="toc-list">
+      <li><a href="dupixent-lymphoma-lawsuit">Dupixent Lymphoma Lawsuit</a></li>
+      <li><a href="cancers-linked-to-lawsuits">Cancers Linked to Lawsuits</a></li>
+      <li><a href="roundup-non-hodgkins-lymphoma">Roundup and Non-Hodgkin Lymphoma</a></li>
+      <li><a href="does-ozempic-cause-gastroparesis">Does Ozempic Cause Gastroparesis?</a></li>
+      <li><a href="statute-of-limitations-basics">Filing Deadlines</a></li>
+      <li><a href="what-evidence-helps-a-lawsuit">What Evidence Helps a Lawsuit?</a></li>
+      <li><a href="browse-lawsuits">Browse All Lawsuits</a></li>
+    </ul>
+  </div>
+  <section class="article-meta">
+    <div class="author-box">
+
+      <div class="author-photo">
+        <img src="david-meldofsky.webp" alt="David Meldofsky" loading="lazy">
+      </div>
+
+      <div class="author-details">
+        <h3>About the Author</h3>
+
+        <p>
+          <strong><a href="david-meldofsky">David Meldofsky</a></strong> is a California-licensed attorney and the founder of Lawsuit Informer. The site helps people understand lawsuits, consumer safety issues, and legal rights related to defective products and toxic exposures.
+        </p>
+
+        <p>
+          Learn more about our
+          <a href="editorial-policy">Editorial Policy</a>
+          or
+          <a href="contact">Contact us</a>.
+        </p>
+
+        <p>
+          <strong>Last Updated:</strong> <time datetime="2026-12-24">December 24, 2026</time>
+        </p>
+
+        <p>
+          Educational information only. Not legal advice. No attorney-client relationship is formed.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-content footer-content--split">
+      <div class="footer-brand">
+        <h3>Lawsuit Informer</h3>
+        <p>Lawsuit Informer is a legal education site edited by David Meldofsky, a California attorney. It explains lawsuits, consumer safety issues, toxic exposure and legal rights in plain language.</p>
+        <p class="footer-contact">Questions about the site or its educational content?<br><a href="mailto:hello@lawsuitinformer.com">hello@lawsuitinformer.com</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="start-here">Start Here</a></li>
+          <li><a href="how-lawsuits-work">How Lawsuits Work</a></li>
+          <li><a href="legal-guides">Legal Guides</a></li>
+          <li><a href="browse-lawsuits">Browse Lawsuits</a></li>
+          <li><a href="illnesses-linked-to-lawsuits">Illnesses</a></li>
+          <li><a href="symptoms-linked-to-lawsuits">Symptoms</a></li>
+          <li><a href="news-and-analysis">News &amp; Analysis</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>About</h3>
+        <ul class="footer-links">
+          <li><a href="about">About</a></li>
+          <li><a href="dr-thomas-hatzilabrou">Medical Reviewer</a></li>
+          <li><a href="professor-perspective">Professor Perspective</a></li>
+          <li><a href="editorial-policy">Editorial Policy</a></li>
+          <li><a href="contributor-guidelines">Write for Us</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--network">
+        <h3>Network</h3>
+        <ul class="footer-links">
+          <li><a href="https://lawsuit.center" target="_blank" rel="noopener">Lawsuit Center</a><span class="footer-label">Case review and referral</span></li>
+          <li><a href="https://lawsuitintelligencer.com" target="_blank" rel="noopener">Lawsuit Intelligencer</a><span class="footer-label">Industry analysis</span></li>
+          <li><a href="https://davidmeldofsky.com" target="_blank" rel="noopener">David Meldofsky</a><span class="footer-label">Editor &amp; founder</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-social">
+        <h3>Follow Lawsuit Informer</h3>
+        <div class="social-links">
+          <a href="https://linkedin.com/company/lawsuitinformer" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <p>Attorney-led legal education. Information provided for educational purposes only and not legal advice. No attorney-client relationship is formed.</p>
+      <p class="footer-attorney">Attorney advertising. Responsible attorney: David Meldofsky, 6210 Wilshire Blvd. Ste 200, Los Angeles, CA 90048.</p>
+      <p class="footer-legal">&copy; 2026 Lawsuit Informer. All rights reserved. <a href="privacy-policy">Privacy Policy</a> <a href="disclaimer">Legal Disclaimer</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const navToggle = document.querySelector(".menu-toggle");
+    const siteNav = document.getElementById("site-menu");
+    if (navToggle && siteNav) {
+      navToggle.addEventListener("click", function () {
+        const isOpen = siteNav.classList.toggle("open");
+        navToggle.classList.toggle("active", isOpen);
+        navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    }
+  });
+</script>
+<!-- LI-DARK-JS:BEGIN -->
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
+  if (!btns.length) return;
+
+  var root = document.documentElement;
+  var LIGHT_BAR = '#fbf6e8';   /* existing theme-color meta value */
+  var DARK_BAR  = '#161411';   /* keep in sync with dark --bg */
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function paint(t) {
+    root.setAttribute('data-theme', t);
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(t === 'dark'));
+      btns[i].setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? DARK_BAR : LIGHT_BAR);
+  }
+
+  function onToggle() {
+    root.classList.add('theme-anim');
+    var next = current() === 'dark' ? 'light' : 'dark';
+    paint(next);
+    try { localStorage.setItem('li-theme', next); } catch (e) {}
+    decorate();
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].hidden = false;
+    btns[i].addEventListener('click', onToggle);
+  }
+  paint(current());
+
+  /* Carry the live theme onto lawsuit.center links (decorate + just-in-time) */
+  var PARTNER = /(^|\.)lawsuit\.center$/i;
+  function stamp(a) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (!PARTNER.test(u.hostname)) return;
+      u.searchParams.set('theme', current());
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  function decorate() {
+    var links = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < links.length; i++) stamp(links[i]);
+  }
+  function freshen(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (a) stamp(a);
+  }
+  document.addEventListener('click', freshen, true);
+  document.addEventListener('auxclick', freshen, true);
+  decorate();
+
+  /* Outbound CTA click -> GA4. cta_click listener v5. The form lives on
+     lawsuit.center, so this is the only conversion signal Informer can record
+     on its own side. cta_href is the destination path with no query string,
+     so BigQuery can tell an intake form from a case guide or a PDF. A plain
+     same-tab click is held until GA4 confirms the send or 300 ms pass, so the
+     event is not lost to the navigation. v5 also copies the slot name into a
+     plain slot= parameter on every tagged Center link, because link-cleaning
+     browser tools remove utm_* before the Center page loads. Center reads
+     slot when utm_content is missing. It runs with or without gtag. */
+  function slotStamp(a) {
+    try {
+      if (a.closest && a.closest('footer, nav, header')) return;
+      var u = new URL(a.href, location.href);
+      var c = u.searchParams.get('utm_content');
+      if (!c || u.searchParams.get('slot') === c) return;
+      u.searchParams.set('slot', c);
+      a.href = u.toString();
+    } catch (err) {}
+  }
+  (function () {
+    var all = document.querySelectorAll('a[href*="lawsuit.center"]');
+    for (var i = 0; i < all.length; i++) slotStamp(all[i]);
+  })();
+  function ctaClick(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="lawsuit.center"]') : null;
+    if (!a) return;
+    slotStamp(a);
+    if (typeof window.gtag !== 'function') return;
+    /* Chrome is not a CTA. The sitewide footer link to lawsuit.center appears on
+       every page untagged, so counting it would bury every real referral under
+       one enormous 'unknown' slot. */
+    if (a.closest && a.closest('footer, nav, header')) return;
+    var slot = 'unknown';
+    var href = 'unknown';
+    try {
+      var u = new URL(a.href, location.href);
+      slot = u.searchParams.get('utm_content') || 'unknown';
+      href = (u.pathname || '/').slice(0, 100);
+    } catch (err) {}
+    var params = {
+      cta_slot: slot,
+      cta_page: location.pathname,
+      cta_label: (a.textContent || '').trim().slice(0, 60),
+      cta_href: href,
+      transport_type: 'beacon'
+    };
+    /* Only a plain left click that will navigate this tab needs holding. */
+    var hold = e.type === 'click' && e.button === 0 && !e.defaultPrevented &&
+      !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+      (a.target || '_self') === '_self' && !a.hasAttribute('download');
+    if (!hold) { window.gtag('event', 'cta_click', params); return; }
+    e.preventDefault();
+    var done = false;
+    var go = function () { if (done) return; done = true; location.href = a.href; };
+    params.event_callback = go;
+    params.event_timeout = 300;
+    window.gtag('event', 'cta_click', params);
+    setTimeout(go, 300);
+  }
+  document.addEventListener('click', ctaClick, true);
+  document.addEventListener('auxclick', ctaClick, true);
+
+  /* Time-of-day theme: with no saved choice, switch at 7 pm and 7 am on the
+     visitor's clock while the page is open, and recheck when the tab comes
+     back. Keep DARK_FROM / DARK_UNTIL in step with LI-DARK-INIT. */
+  var DARK_FROM = 19, DARK_UNTIL = 7, clockTimer = null;
+  function saved() {
+    var s = null;
+    try { s = localStorage.getItem('li-theme'); } catch (err) {}
+    return (s === 'dark' || s === 'light') ? s : null;
+  }
+  function byClock() {
+    var h = new Date().getHours();
+    return (h >= DARK_FROM || h < DARK_UNTIL) ? 'dark' : 'light';
+  }
+  function followClock() {
+    clearTimeout(clockTimer);
+    if (saved()) return;
+    if (current() !== byClock()) paint(byClock());
+    var now = new Date(), next = new Date(now);
+    next.setHours(byClock() === 'dark' ? DARK_UNTIL : DARK_FROM, 0, 5, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    clockTimer = setTimeout(followClock, Math.min(next - now, 3600000));
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) followClock();
+  });
+  followClock();
+})();
+</script>
+<!-- LI-DARK-JS:END -->
+<!-- LI-READ:BEGIN -->
+<script>
+/* Read depth (add_read_depth.py). read-depth v1. Tells GA4 how far down the article a
+   reader got (read_depth, section_reached), what they opened (fold_open), and which
+   same-site links they used (jump_click, page_link). Nothing on the page changes and no
+   click is held. Events wait for gtag in a short queue and are dropped if it never loads. */
+(function () {
+  if (window.__liRead) return; window.__liRead = true;
+  var main = document.querySelector('main');
+  if (!main) return;
+
+  var queue = [], timer = null, tries = 0;
+  function flush() {
+    timer = null;
+    if (typeof window.gtag !== 'function') {
+      if (queue.length && tries++ < 40) timer = setTimeout(flush, 500);
+      return;
+    }
+    while (queue.length) { var ev = queue.shift(); window.gtag('event', ev[0], ev[1]); }
+  }
+  function send(name, p) {
+    if (queue.length >= 40) return;
+    p.transport_type = 'beacon';
+    queue.push([name, p]);
+    if (!timer) flush();
+  }
+
+  /* Seconds the page has been in front of the reader. */
+  var shown = 0, since = document.hidden ? 0 : Date.now();
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (since) shown += Date.now() - since; since = 0; }
+    else if (!since) since = Date.now();
+  });
+  function secs() { return Math.round((shown + (since ? Date.now() - since : 0)) / 1000); }
+
+  var jumped = location.hash.length > 1 ? 1 : 0;
+  window.addEventListener('hashchange', function () { jumped = 1; });
+
+  /* How far the bottom of the screen has got through <main>. */
+  var MARKS = [25, 50, 75, 90], hit = {}, left = MARKS.length, waiting = false;
+  function depth() {
+    waiting = false;
+    if (!left || document.hidden) return;
+    var r = main.getBoundingClientRect();
+    if (!(r.height > 0)) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var pct = (vh - r.top) / r.height * 100;
+    for (var i = 0; i < MARKS.length; i++) {
+      if (pct >= MARKS[i] && !hit[MARKS[i]]) {
+        hit[MARKS[i]] = 1; left--;
+        send('read_depth', {depth: MARKS[i], secs: secs(), jumped: jumped});
+      }
+    }
+  }
+  function onScroll() { if (waiting) return; waiting = true; setTimeout(depth, 200); }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  setTimeout(depth, 3000);
+
+  /* Each h2 with an id, the first time it is on screen. */
+  var heads = Array.prototype.slice.call(main.querySelectorAll('h2[id]'), 0, 24);
+  if (heads.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var en = entries[i];
+        if (!en.isIntersecting) continue;
+        io.unobserve(en.target);
+        send('section_reached', {section: en.target.id.slice(0, 60),
+          section_n: heads.indexOf(en.target) + 1, section_of: heads.length,
+          secs: secs(), jumped: jumped});
+      }
+    });
+    for (var h = 0; h < heads.length; h++) io.observe(heads[h]);
+  }
+
+  function text(el) { return (el.textContent || '').replace(/\s+/g, ' ').replace(/^ | $/g, '').slice(0, 60); }
+  function sectionOf(el) {
+    var id = '';
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].compareDocumentPosition(el) & 4) id = heads[i].id; else break;
+    }
+    return id.slice(0, 60);
+  }
+  function areaOf(el) {
+    if (el.closest('.li-rail')) return 'rail';
+    if (el.closest('.on-this-page, .toc-list')) return 'toc';
+    var d = el.closest('details.page-disclosure');
+    return d ? (d.getAttribute('data-fold') || 'fold') : 'body';
+  }
+  function pathOf(p) { return p.replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+
+  /* Capture phase, so the fold's state is read before the click changes it. */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !main.contains(t)) return;
+    var sum = t.closest('summary');
+    if (sum && sum.parentNode && sum.parentNode.tagName === 'DETAILS') {
+      /* The Ask a question box sends its own question_open. */
+      var box = sum.parentNode;
+      if (!box.open && !box.closest('.li-ask')) {
+        var kind = box.getAttribute('data-fold') || (box.className || '').split(' ')[0] ||
+          (box.closest('.li-signup') ? 'signup' : 'details');
+        send('fold_open', {fold: kind.slice(0, 40), fold_label: text(sum), section: sectionOf(sum)});
+      }
+      return;
+    }
+    var more = t.closest('button.li-more');
+    if (more) {
+      send('fold_open', {fold: 'more', fold_label: text(more), section: sectionOf(more)});
+      return;
+    }
+    var a = t.closest('a[href]');
+    if (!a || a.closest('nav, header, footer')) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.hostname !== location.hostname) return;
+    if (/\.[a-z0-9]{2,5}$/i.test(u.pathname) && !/\.html$/i.test(u.pathname)) return;
+    if (pathOf(u.pathname) === pathOf(location.pathname)) {
+      if (u.hash.length > 1) send('jump_click', {jump_to: u.hash.slice(1, 81), link_area: areaOf(a)});
+      return;
+    }
+    send('page_link', {link_path: pathOf(u.pathname).slice(0, 100), link_area: areaOf(a),
+      section: sectionOf(a)});
+  }, true);
+})();
+</script>
+<!-- LI-READ:END -->
+</body>
+</html>
