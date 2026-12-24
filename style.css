@@ -607,6 +607,21 @@ a.card { border-bottom: 0; }
   border-bottom-color: var(--amber-bright);
 }
 
+/* The link colors above are for text links. A button inside a paragraph, the related-guides list,
+   the crisis box and the gray advertising line each need their own color, or the words disappear. */
+.case-review-box p a.btn-primary, .cta-box p a.btn-primary,
+.content-page .case-review-box p a.btn-primary, .content-page .cta-box p a.btn-primary,
+.content-page .case-review-box p a.btn-primary:hover, .content-page .cta-box p a.btn-primary:hover {
+  color: #1a1306; border-bottom-color: transparent;
+}
+.content-page p > a.btn-primary[href="browse-lawsuits"] { color: var(--bg); }
+.content-page .cta-box .related-guides h3 { color: #fafaf7; }
+.content-page .cta-box .related-guides li a { color: var(--amber); border-bottom-color: rgba(212,162,78,.5); }
+.content-page .cta-box .related-guides li a:hover { color: var(--amber-bright); }
+.case-review-box .crisis-resource-box p a, .cta-box .crisis-resource-box p a,
+.content-page .case-review-box .crisis-resource-box p a, .content-page .cta-box .crisis-resource-box p a { color: var(--link); border-bottom-color: currentColor; }
+.content-page .cta-box p[style*="#666"], .content-page .cta-box p[style*="#666"] strong { color: rgba(250,250,247,.8) !important; }
+
 /* Center the button row inside centered CTA boxes */
 .case-review-box .cta-buttons, .cta-box .cta-buttons,
 .case-review-box .next-buttons, .cta-box .next-buttons,
