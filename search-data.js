@@ -1571,4 +1571,10 @@ window.SEARCH_INDEX = [
     category: "Lawsuit Topic",
     text: "dupixent lawsuit dupilumab lawsuit dupixent lymphoma dupixent cancer dupixent ctcl cutaneous t-cell lymphoma t cell lymphoma mycosis fungoides sezary syndrome skin lymphoma eczema atopic dermatitis asthma injection shot regeneron sanofi genzyme skin biopsy mdl 3180 settlement class action"
   },
+  {
+    title: "Dupixent and Lymphoma: Is It Eczema or CTCL?",
+    url: "dupixent-lymphoma-or-eczema",
+    category: "Legal Guide",
+    text: "dupixent lymphoma dupilumab lymphoma dupixent ctcl cutaneous t-cell lymphoma vs eczema ctcl or eczema ctcl rash mycosis fungoides sezary syndrome skin lymphoma atopic dermatitis misdiagnosed eczema skin biopsy punch biopsy repeat biopsy patches plaques itching rash that will not go away dupixent cancer risk"
+  },
 ];
