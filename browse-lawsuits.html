@@ -111,7 +111,7 @@
        so the theme link token was bleeding into the light pills in both
        modes. (0,3,1) restores the intended navy / white-on-navy hover. */
     :root[data-theme] .browse-toc a{color:#1a3a5c;}
-    :root[data-theme] .browse-toc a:hover,:root[data-theme] .browse-toc a:focus{color:#fff;}
+    :root[data-theme] .browse-toc a:hover,:root[data-theme] .browse-toc a:focus{background:#1a3a5c;color:#fff;}
     /* Dark mode: convert the TOC island to night surfaces (tracker treatment).
        Placed after the pins above so the (0,3,1) tie resolves to these. */
     :root[data-theme="dark"] .browse-toc{background:#1d1a15;border-color:#37332b;}
@@ -833,7 +833,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const introParagraphs = document.querySelectorAll(".content-page > p, .content-page > .link-cluster, .content-page > .info-box, .content-page > .browse-toc");
   const browseSections = document.querySelectorAll(".browse-category:not(#search-results), .guides-bridge, .browse-next, .case-review-box");
 
-  const terms = query.split(/\s+/).filter(Boolean);
+  /* "Johnson & Johnson" and "talc and cancer" should match on the words that carry meaning.
+     Joining words and bare punctuation are dropped unless they are all the reader typed. */
+  const allTerms = query.replace(/johnson\s*(?:&|and)\s*johnson/g, "j&j").split(/\s+/).filter(Boolean);
+  const keyTerms = allTerms.filter(function (term) {
+    return /[a-z0-9]/.test(term) && !/^(a|an|and|for|in|of|on|or|the|to|vs?\.?|with)$/.test(term);
+  });
+  const terms = keyTerms.length ? keyTerms : allTerms;
 
   // singular/plural tolerance: "games" matches "game", "lawsuit" matches "lawsuits", etc.
   function variantsOf(term) {

@@ -94,6 +94,77 @@ SYNONYMS = [
 ]
 
 
+# Company names readers type. A page can be about a company without naming it in the
+# paragraphs above, so the whole main text is counted and the names on the right are
+# added when the company comes up COMPANY_MIN times or more. "J&J" and "jnj" ride along
+# with Johnson & Johnson because the matcher only finds words that are in the blob.
+COMPANY_MIN = 3
+COMPANIES = [
+    (r"Johnson (?:&|and) Johnson|\bJ&J\b", "johnson j&j jnj"),
+    (r"\b3M\b", "3m"),
+    (r"\bDuPont\b", "dupont"),
+    (r"\bChemours\b", "chemours"),
+    (r"\bBayer\b", "bayer"),
+    (r"\bMonsanto\b", "monsanto"),
+    (r"\bSyngenta\b", "syngenta"),
+    (r"\bAbbott\b", "abbott"),
+    (r"\bPfizer\b", "pfizer"),
+    (r"\bKenvue\b", "kenvue"),
+    (r"\bIndivior\b", "indivior"),
+    (r"\bEthicon\b", "ethicon"),
+    (r"\bCovidien\b", "covidien"),
+    (r"\bNovo Nordisk\b", "novo nordisk"),
+    (r"\bEli Lilly\b", "eli lilly"),
+    (r"\bL.Or[\u00e9e]al\b", "loreal"),
+]
+
+
+def company_tokens(h):
+    """Search tokens for each company the page's main text names often enough."""
+    m = re.search(r"<main\b.*?>(.*?)</main>", h, re.I | re.S)
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", m.group(1) if m else h, flags=re.I | re.S)
+    plain = re.sub(r"\s+", " ", strip_tags(body))
+    out = []
+    for pattern, tokens in COMPANIES:
+        if len(re.findall(pattern, plain)) >= COMPANY_MIN:
+            out += tokens.split()
+    return out
+
+
+def with_companies(text, h):
+    """`text` plus any company token it does not already hold."""
+    have = set(text.split())
+    return " ".join([text] + [t for t in company_tokens(h) if t not in have]).strip()
+
+
+def add_companies():
+    """Add missing company names to existing entries. No other word changes."""
+    src = open(INDEX_FILE, encoding="utf-8").read()
+    changed = []
+
+    def sub(m):
+        path = m.group("url") + ".html"
+        if "#" in path or not os.path.exists(path):
+            return m.group(0)
+        new = with_companies(m.group("text"), open(path, encoding="utf-8").read())
+        if new == m.group("text"):
+            return m.group(0)
+        changed.append((m.group("url"), new[len(m.group("text")):].strip()))
+        return m.group(1) + new + '"'
+
+    out = re.sub(
+        r'(\{\s*title:\s*"(?:[^"\\]|\\.)*",\s*url:\s*"(?P<url>(?:[^"\\]|\\.)*)",\s*'
+        r'category:\s*"(?:[^"\\]|\\.)*",\s*text:\s*")(?P<text>(?:[^"\\]|\\.)*)"',
+        sub, src, flags=re.S)
+    print("Company names added to %d entr(y/ies)." % len(changed))
+    for slug, added in changed:
+        print("  + %-50s %s" % (slug, added))
+    if "--dry-run" in sys.argv:
+        print("(dry run - no changes written)")
+    elif changed:
+        open(INDEX_FILE, "w", encoding="utf-8").write(out)
+
+
 def expand(words):
     """Append synonym tokens for any trigger present, without duplicating."""
     have = set(words)
@@ -329,7 +400,7 @@ def rebuild_text():
             return m.group(0)
         h = open(path, encoding="utf-8").read()
         title = clean_title(m.group("title"))
-        new = meta_content(h, "search-keywords") or build_text(slug, title, h)
+        new = with_companies(meta_content(h, "search-keywords") or build_text(slug, title, h), h)
         if new != m.group("text"):
             changed.append((slug, len(m.group("text")), len(new)))
         return m.group(1) + esc(new) + '"'
@@ -345,6 +416,8 @@ def rebuild_text():
 
 
 def main():
+    if "--add-companies" in sys.argv:
+        return add_companies()
     if "--rebuild-text" in sys.argv:
         return rebuild_text()
     if "--fix-titles" in sys.argv:
@@ -374,7 +447,7 @@ def main():
         title_m = re.search(r"<title>(.*?)</title>", h, re.S)
         title = clean_title(title_m.group(1))
         category = meta_content(h, "search-category") or infer_category(slug)
-        text = meta_content(h, "search-keywords") or build_text(slug, title, h)
+        text = with_companies(meta_content(h, "search-keywords") or build_text(slug, title, h), h)
         key = norm_title(title)
         if key in existing_titles:
             collisions.append((slug, title))
