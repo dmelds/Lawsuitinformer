@@ -82,6 +82,8 @@ TITLES = {
         "LASST v. OpenAI Group PBC Complaint",
     "mdl-3109-order-denying-transfer.pdf":
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
+    "michigan-v-tiktok-complaint.pdf":
+        "Michigan v. TikTok Complaint",
     "missouri-v-tiktok-complaint.pdf":
         "Missouri v. TikTok Complaint",
     "montana-v-openai-complaint.pdf":
