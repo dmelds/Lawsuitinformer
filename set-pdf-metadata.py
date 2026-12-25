@@ -82,6 +82,8 @@ TITLES = {
         "LASST v. OpenAI Group PBC Complaint",
     "mdl-3109-order-denying-transfer.pdf":
         "In re Video Game Addiction MDL No. 3109 Order Denying Transfer",
+    "michigan-v-tiktok-complaint.pdf":
+        "Michigan v. TikTok Complaint",
     "missouri-v-tiktok-complaint.pdf":
         "Missouri v. TikTok Complaint",
     "montana-v-openai-complaint.pdf":
@@ -120,6 +122,8 @@ TITLES = {
         "Shamblin v. OpenAI Amended Complaint",
     "airtag-doe-11-v-apple-complaint.pdf":
         "Jane A.C. Doe-11 v. Apple AirTag Complaint (MDL 3199)",
+    "social-media-mdl-3047-school-trial-order-2026-12-21.pdf":
+        "Social Media MDL 3047 Order, December 21, 2026",
     "suboxone-mdl-3092-schedule-a-complaint.pdf":
         "In re Suboxone Film MDL 3092 Schedule A Complaint",
     "texas-v-openai-complaint.pdf":
@@ -138,6 +142,8 @@ TITLES = {
         "Crum v. xAI Complaint (Webb Grok Wrongful Death)",
     "west-virginia-v-snap-complaint.pdf":
         "West Virginia v. Snap Complaint",
+    "witkowski-v-openai-complaint.pdf":
+        "Witkowski v. OpenAI Complaint",
     "zoroya-v-988-lifeline-complaint.pdf":
         "Zoroya v. 988 Suicide and Crisis Lifeline Complaint",
 }
