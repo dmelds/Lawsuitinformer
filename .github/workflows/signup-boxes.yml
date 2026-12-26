@@ -70,7 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Every page add_signup_boxes.py may write. A page added to its ALSO list goes here too
           # (hernia-mesh-lawsuit.html, added 12/16/26), or the guard below stops the run.
-          git add -- index.html current-mass-tort-cases.html '*-update.html' '*-updates.html' openai-lawsuits.html transvaginal-mesh-litigation-update.html recent-developments-hernia-mesh-litigation.html character-ai-lawsuit.html roblox-lawsuit.html camp-lejeune-water-contamination-lawsuit.html baby-food-lawsuit-settlement.html apple-airtag-lawsuit.html spinal-cord-stimulator-lawsuit.html nec-baby-formula-lawsuit.html dupixent-lymphoma-lawsuit.html engineered-stone-silicosis-lawsuit.html cyclosporiasis-lawsuit.html hernia-mesh-lawsuit.html
+          git add -- index.html current-mass-tort-cases.html '*-update.html' '*-updates.html' openai-lawsuits.html transvaginal-mesh-litigation-update.html recent-developments-hernia-mesh-litigation.html character-ai-lawsuit.html roblox-lawsuit.html camp-lejeune-water-contamination-lawsuit.html baby-food-lawsuit-settlement.html apple-airtag-lawsuit.html spinal-cord-stimulator-lawsuit.html nec-baby-formula-lawsuit.html dupixent-lymphoma-lawsuit.html hernia-mesh-lawsuit.html
           if [ -n "$(git status --porcelain --untracked-files=no -- '*.html')" ] && ! git diff --quiet; then
             echo "::error::The script wrote pages this step does not add:"
             git diff --name-only

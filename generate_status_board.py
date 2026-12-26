@@ -175,12 +175,6 @@ PAGES = [
     # Dupixent (added 12/24/26): a case guide page with its own dated list. It is not in ASK until
     # a participating firm is confirmed taking dupixent-case-review leads on the desk.
     ("dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma", "MDL 3180 · D.N.J.", "3180", "dupixent-case-review"),
-    # Engineered stone silicosis (added 12/26/26): a case guide page with its own dated list. No
-    # federal group, so no pending count, and no Center intake of its own, so no row button.
-    ("engineered-stone-silicosis-lawsuit", "Engineered Stone Silicosis", "JCCP 5378 · Bankr. D. Del.", "", ""),
-    # Cyclosporiasis (added 12/26/26): a case guide page with its own dated list. The Panel refused to
-    # group the cases (MDL 3203, December 11, 2026), so no pending count, and no Center intake of its own.
-    ("cyclosporiasis-lawsuit", "Cyclosporiasis and Lettuce", "Federal courts in six districts", "", ""),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -223,10 +217,8 @@ DIRECTORY = {
     "baby-food-lawsuit-settlement": ("heavy-metals-baby-food-lawsuit", "Baby Food Heavy Metals", ""),
     "camp-lejeune-water-contamination-lawsuit": ("camp-lejeune-water-contamination-lawsuit", "Camp Lejeune Water", "camp-lejeune-water-contamination-lawsuit#recent-developments"),
     "openai-lawsuits": ("openai-lawsuits", "ChatGPT and OpenAI", "openai-lawsuits#recent-developments"),
-    "cyclosporiasis-lawsuit": ("cyclosporiasis-lawsuit", "Cyclosporiasis and Lettuce", "cyclosporiasis-lawsuit#recent-developments"),
     "depo-provera-lawsuit-updates": ("depo-provera-lawsuits", "Depo-Provera and Brain Tumors", ""),
     "dupixent-lymphoma-lawsuit": ("dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma", "dupixent-lymphoma-lawsuit#recent-developments"),
-    "engineered-stone-silicosis-lawsuit": ("engineered-stone-silicosis-lawsuit", "Engineered Stone Silicosis", "engineered-stone-silicosis-lawsuit#recent-developments"),
     "hair-relaxer-lawsuit-updates": ("hair-relaxer-cancer-lawsuit", "Hair Relaxer and Cancer", ""),
     "recent-developments-hernia-mesh-litigation": ("hernia-mesh-lawsuit", "Hernia Mesh", ""),
     "house-ncaa-settlement-update": ("house-ncaa-settlement-explained", "House v. NCAA Settlement", ""),
