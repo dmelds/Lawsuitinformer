@@ -102,6 +102,8 @@ PAGES = [
     ("nec-baby-formula-lawsuit", "h2:recent-developments", "necf_share", "update"),
     # Dupixent lymphoma case guide (added 12/24/26): same place.
     ("dupixent-lymphoma-lawsuit", "h2:recent-developments", "dupx_share", "update"),
+    # Engineered stone silicosis case guide (added 12/26/26): same place.
+    ("engineered-stone-silicosis-lawsuit", "h2:recent-developments", "slc_share", "update"),
     # Hernia mesh keeps status on hernia-mesh-lawsuit (set 11/6/26), so that page is the
     # cluster's update page here; the button goes right after its update section.
     ("hernia-mesh-lawsuit", "h2:what-is-hernia-mesh", "hml_share", "update"),

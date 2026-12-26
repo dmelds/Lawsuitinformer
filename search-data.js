@@ -1577,4 +1577,10 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "dupixent lymphoma dupilumab lymphoma dupixent ctcl cutaneous t-cell lymphoma vs eczema ctcl or eczema ctcl rash mycosis fungoides sezary syndrome skin lymphoma atopic dermatitis misdiagnosed eczema skin biopsy punch biopsy repeat biopsy patches plaques itching rash that will not go away dupixent cancer risk"
   },
+  {
+    title: "Silicosis Lawsuit: Countertop Workers and Caesarstone",
+    url: "engineered-stone-silicosis-lawsuit",
+    category: "Lawsuit Topic",
+    text: "silicosis lawsuit engineered stone silicosis lawsuit quartz countertop lawsuit countertop workers silica dust caesarstone lawsuit caesarstone bankruptcy chapter 11 cambria cosentino compac mosaic walker zanger artificial stone fabricator lung transplant cough short of breath jccp 5378 california ban settlement"
+  },
 ];

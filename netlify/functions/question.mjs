@@ -53,6 +53,7 @@ export const PAGES = [
   "olympus-scope-infection-lawsuit",
   "nec-baby-formula-lawsuit",
   "dupixent-lymphoma-lawsuit",
+  "engineered-stone-silicosis-lawsuit",
   "depo-provera-lawsuit-updates",
   "hair-relaxer-lawsuit-updates",
   "raine-v-openai-lawsuit",

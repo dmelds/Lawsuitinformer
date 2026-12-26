@@ -51,6 +51,7 @@ jdsupra.com             # republishes law firm client alerts
 
 # ---- Reads like a firm's site, cleared ----
 ok law360.com
+ok news.bloomberglaw.com   # Bloomberg Law, a news service
 ok law.com
 ok justia.com
 ok attorneyatlawmagazine.com
