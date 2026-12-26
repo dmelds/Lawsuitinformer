@@ -100,6 +100,7 @@ export const TOPICS = [
   ["baby-food-lawsuit-settlement", "Baby Food Heavy Metals"],
   ["camp-lejeune-water-contamination-lawsuit", "Camp Lejeune Water"],
   ["openai-lawsuits", "ChatGPT and OpenAI"],
+  ["cyclosporiasis-lawsuit", "Cyclosporiasis and Lettuce"],
   ["depo-provera-lawsuit-updates", "Depo-Provera"],
   ["dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma"],
   ["engineered-stone-silicosis-lawsuit", "Engineered Stone Silicosis"],

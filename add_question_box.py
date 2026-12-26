@@ -81,6 +81,7 @@ PAGES = [
     ("dupixent-lymphoma-lawsuit", "recent-developments", "dupx"),
     # Added 12/26/26 with the page itself, so no test window is open on it.
     ("engineered-stone-silicosis-lawsuit", "recent-developments", "slc"),
+    ("cyclosporiasis-lawsuit", "recent-developments", "cyc"),
 ]
 # Held. Move a line up into PAGES to add the page (see the dates in the header).
 #   ("roundup-lawsuit-updates", "recent-developments", "rupd"),

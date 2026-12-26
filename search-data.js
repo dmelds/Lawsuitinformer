@@ -1589,4 +1589,10 @@ window.SEARCH_INDEX = [
     category: "Court Filing",
     text: "ftc v roblox ftc v.roblox ftc roblox lawsuit ftc sues roblox complaint federal trade commission pennsylvania utah david baszucki coppa parental controls voice chat text chat filters delete account 2:26-cv-01275 restitution penalties child safety"
   },
+  {
+    title: "Cyclospora Lawsuit: Taco Bell and Taylor Farms Lettuce",
+    url: "cyclosporiasis-lawsuit",
+    category: "Lawsuit Topic",
+    text: "cyclospora lawsuit cyclosporiasis lawsuit taco bell lawsuit taco bell lettuce lawsuit taylor farms lawsuit lettuce recall iceberg lettuce outbreak 2026 parasite food poisoning diarrhea stool test marketside walmart mdl 3203 class action settlement"
+  },
 ];

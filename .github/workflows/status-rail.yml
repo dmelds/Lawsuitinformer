@@ -43,6 +43,7 @@ on:
       - 'nec-baby-formula-lawsuit.html'
       - 'dupixent-lymphoma-lawsuit.html'
       - 'engineered-stone-silicosis-lawsuit.html'
+      - 'cyclosporiasis-lawsuit.html'
       - 'generate_status_board.py'
       - 'add_status_rail.py'
       - 'add_update_tidy.py'
