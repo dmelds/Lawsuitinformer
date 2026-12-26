@@ -98,7 +98,7 @@
     "height": 630
   },
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://lawsuitinformer.com/olympus-scope-infection-lawsuit"
@@ -323,6 +323,27 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
 @media (prefers-reduced-motion:reduce){details.page-disclosure>summary::after{transition:none}}
 </style>
 <!-- LI-FOLD-CSS:END -->
+<style>
+/* The federal cases side by side: a wide table on a wide screen, one card per case below that */
+.scope-table tr { scroll-margin-top: 110px; }
+.scope-table tr:target td { background: var(--bg-alt); }
+.scope-table td:first-child { font-weight: 600; }
+@media (min-width: 1180px) {
+  html main.content-page .table-wrap.scope-wrap { position: relative; z-index: 2; box-sizing: border-box; width: 1120px; max-width: none; margin-left: calc(50% - 560px); margin-right: 0; overflow: visible; }
+  .table-wrap .scope-table { table-layout: fixed; }
+  .table-wrap .scope-table th, .table-wrap .scope-table td { padding: 12px 12px; font-size: 15px; line-height: 1.5; overflow-wrap: break-word; }
+  .table-wrap .scope-table th { font-size: 11px; letter-spacing: .08em; }
+}
+@media (max-width: 1179px) {
+  .table-wrap .scope-table { display: block; min-width: 0; border: 0; background: transparent; border-radius: 0; }
+  .scope-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .scope-table tbody, .scope-table tr, .scope-table td { display: block; }
+  .table-wrap .scope-table tr { margin: 0 0 16px; padding: 8px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .table-wrap .scope-table td, .table-wrap .scope-table tr:last-child td { padding: 7px 16px; border-bottom: 0; }
+  .table-wrap .scope-table td:first-child { font-size: 1.08rem; }
+  .scope-table td[data-label]::before { content: attr(data-label); display: block; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+}
+</style>
 </head>
 
 <body>
@@ -417,7 +438,7 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
   </p>
 
   <p class="article-date">
-    Last updated: <time datetime="2026-12-23">December 23, 2026</time>
+    Last updated: <time datetime="2026-12-26">December 26, 2026</time>
   </p>
 
   <p class="article-intro">
@@ -460,6 +481,7 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
       <li><a href="#which-scope">How to find out which scope was used</a></li>
       <li><a href="#records">Records to keep</a></li>
       <li><a href="#current-status">Where the lawsuits stand</a></li>
+      <li><a href="#side-by-side">The federal cases side by side</a></li>
       <li><a href="#settlement">Is there a settlement?</a></li>
       <li><a href="#recent-developments">What has happened recently</a></li>
       <li><a href="#deadline">Is there a deadline to file?</a></li>
@@ -480,7 +502,7 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
   <h2 id="what-happened">What Patients Say Happened</h2>
 
   <p>
-    We read four of the complaints filed in 2026. Each one tells what happened to one patient after a procedure with an Olympus scope.
+    Here are four of the cases filed in 2026. Each complaint tells what happened to one patient after a procedure with an Olympus scope.
   </p>
 
   <ul class="lawsuit-list">
@@ -643,7 +665,7 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
   <h2 id="current-status">Where the Olympus Scope Lawsuits Stand</h2>
 
   <p>
-    The federal cases are spread across courts in Washington, Illinois, Florida, Pennsylvania, Oklahoma and Massachusetts. They have not been grouped before one judge. The federal panel that groups cases listed no Olympus scope group in its December 1, 2026 report.
+    The federal cases are spread across courts in Washington, Illinois, Florida, Pennsylvania, Oklahoma and Massachusetts. They have not been grouped before one judge. The federal panel that groups cases listed no Olympus scope group in its December 1, 2026 report. You can <a href="#side-by-side">compare the nine cases side by side</a>.
   </p>
 
   <p>
@@ -670,6 +692,39 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
 
   <p>
     In January 2018 the judge ordered a new trial. He found that Olympus had not properly turned over internal emails from 2008. We have not confirmed how that case ended.
+  </p>
+
+  <h2 id="side-by-side">The Federal Cases Side by Side</h2>
+
+  <p>
+    These are the nine federal cases we have found, newest first. Everything in the table is a claim in court papers and has not been proven.
+  </p>
+
+  <p>
+    The letters in a model name tell you the kind of scope. The TJF-Q190V is a duodenoscope, the kind used for ERCP. The CF and PCF models are colonoscopes. The GIF model is used for upper endoscopy. Your procedure record may list the same letters and numbers.
+  </p>
+
+  <div class="table-wrap scope-wrap">
+    <table class="product-table scope-table" aria-label="The nine federal Olympus scope lawsuits side by side">
+      <thead>
+        <tr><th scope="col">Who is suing</th><th scope="col">Federal court</th><th scope="col">Filed</th><th scope="col">Procedure</th><th scope="col">Scope model named</th><th scope="col">Infection claimed</th><th scope="col">Status</th><th scope="col">Court papers</th></tr>
+      </thead>
+      <tbody>
+        <tr id="case-indiana-family"><td>An Indiana man, over his wife&rsquo;s death</td><td data-label="Federal court">Massachusetts</td><td data-label="Filed">December 22, 2026</td><td data-label="Procedure">Colonoscopy, December 2024</td><td data-label="Scope model named">PCF-H180AL, or a similar model</td><td data-label="Infection claimed">Severe sepsis</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="/case-filings/thompson-v-olympus-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF)</a></td></tr>
+        <tr id="case-michigan-woman"><td>A woman from Michigan</td><td data-label="Federal court">Eastern Pennsylvania</td><td data-label="Filed">December 21, 2026</td><td data-label="Procedure">ERCP, June 2026</td><td data-label="Scope model named">TJF-Q190V</td><td data-label="Infection claimed">Blood infection with two kinds of bacteria, and sepsis</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="/case-filings/robinson-v-olympus-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF)</a></td></tr>
+        <tr id="case-florida-man"><td>A man from Florida</td><td data-label="Federal court">Massachusetts</td><td data-label="Filed">December 18, 2026</td><td data-label="Procedure">Colonoscopy and upper endoscopy, February 2026</td><td data-label="Scope model named">CF-HQ190L, or a similar model</td><td data-label="Infection claimed">Infection of the rectum</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="/case-filings/ingram-v-olympus-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF)</a></td></tr>
+        <tr id="case-new-jersey-woman"><td>A woman from New Jersey</td><td data-label="Federal court">Massachusetts</td><td data-label="Filed">December 18, 2026</td><td data-label="Procedure">Colonoscopy and upper endoscopy, December 2025</td><td data-label="Scope model named">PCF-H190DL and GIF-H190</td><td data-label="Infection claimed">E. coli blood infection, severe sepsis and liver abscesses</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="/case-filings/passero-v-olympus-complaint.pdf" target="_blank" rel="noopener">Complaint (PDF)</a></td></tr>
+        <tr id="case-oklahoma-man"><td>A man in Oklahoma</td><td data-label="Federal court">Western Oklahoma</td><td data-label="Filed">December 1, 2026</td><td data-label="Procedure">Procedure with a duodenoscope, January 2025, news reports say</td><td data-label="Scope model named">We have not read the complaint</td><td data-label="Infection claimed">We have not read the complaint</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="https://dockets.justia.com/docket/oklahoma/okwdce/5:2026cv03487/139695" target="_blank" rel="noopener">Court docket</a></td></tr>
+        <tr id="case-ohio-woman"><td>A woman from Ohio</td><td data-label="Federal court">Philadelphia, Pennsylvania</td><td data-label="Filed">November 30, 2026</td><td data-label="Procedure">Colonoscopy and endoscopy, June 2021</td><td data-label="Scope model named">We could not confirm the model</td><td data-label="Infection claimed">Abscesses, and a positive test for MRSA</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers">No copy on this site. Case No. 2:26-cv-09087</td></tr>
+        <tr id="case-miami-family"><td>A Miami family, over a death at 83</td><td data-label="Federal court">Miami, Florida</td><td data-label="Filed">November 21, 2026</td><td data-label="Procedure">ERCP, August 2024</td><td data-label="Scope model named">TJF-Q190V, a news report says</td><td data-label="Infection claimed">Blood infection with several kinds of bacteria</td><td data-label="Status">Early. We have found no ruling.</td><td data-label="Court papers"><a href="https://dockets.justia.com/docket/florida/flsdce/1:2026cv28386/729070" target="_blank" rel="noopener">Court docket</a></td></tr>
+        <tr id="case-chicago-woman"><td>A woman in Chicago</td><td data-label="Federal court">Chicago, Illinois</td><td data-label="Filed">July 9, 2026</td><td data-label="Procedure">Colonoscopy, August 2024</td><td data-label="Scope model named">CF-HQ190L</td><td data-label="Infection claimed">C. diff, a bowel infection that came back</td><td data-label="Status">She filed a new version of her complaint on December 17, 2026.</td><td data-label="Court papers">No copy on this site. Case No. 1:26-cv-08098</td></tr>
+        <tr id="case-seattle-family"><td>A Seattle widow, over her husband&rsquo;s death</td><td data-label="Federal court">Seattle, Washington</td><td data-label="Filed">June 5, 2026</td><td data-label="Procedure">ERCP, June 2023</td><td data-label="Scope model named">TJF-Q190V</td><td data-label="Infection claimed">Blood infection with VRE, a drug-resistant germ</td><td data-label="Status">Olympus asked the judge to dismiss the case. We have found no ruling.</td><td data-label="Court papers">No copy on this site. Case No. 2:26-cv-01977</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    If your record shows one of these models, that alone does not show where an infection came from. It does tell you what to ask the hospital about. See <a href="#which-scope">how to find out which scope was used</a>.
   </p>
 
   <h2 id="settlement">Is There an Olympus Scope Settlement?</h2>
@@ -1063,6 +1118,9 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
     <li>Court record, <em>Pittman v. Olympus America Inc.</em>, No. 2:26-cv-09087 (E.D. Pa.) &mdash; the complaint (Dkt. 1, November 30, 2026).</li>
     <li><a href="https://dockets.justia.com/docket/oklahoma/okwdce/5:2026cv03487/139695" target="_blank" rel="noopener">Docket, <em>Vaughn v. Olympus America Inc.</em>, No. 5:26-cv-03487 (W.D. Okla.)</a> &mdash; the December 1, 2026 filing.</li>
     <li><a href="https://dockets.justia.com/docket/massachusetts/madce/1:2026cv15569/310719" target="_blank" rel="noopener">Docket, <em>Passero v. Olympus America Inc.</em>, No. 1:26-cv-15569 (D. Mass.)</a> and <a href="https://dockets.justia.com/docket/massachusetts/madce/1:2026cv15570/310722" target="_blank" rel="noopener">docket, <em>Ingram v. Olympus America Inc.</em>, No. 1:26-cv-15570 (D. Mass.)</a> &mdash; the December 18, 2026 filings.</li>
+    <li>Court record, <em>Robinson v. Olympus America Inc.</em>, No. 5:26-cv-09617 (E.D. Pa.) &mdash; the <a href="/case-filings/robinson-v-olympus-complaint.pdf" target="_blank" rel="noopener">complaint (PDF)</a> (Dkt. 1, December 21, 2026).</li>
+    <li>Court record, <em>Thompson v. Olympus America Inc.</em>, No. 1:26-cv-15611 (D. Mass.) &mdash; the <a href="/case-filings/thompson-v-olympus-complaint.pdf" target="_blank" rel="noopener">complaint (PDF)</a> (Dkt. 1, December 22, 2026).</li>
+    <li><a href="https://www.lawcommentary.com/articles/olympus-endoscope-infection-wrongful-death-lawsuit" target="_blank" rel="noopener">Law Commentary, on the Miami lawsuit (November 30, 2026)</a> &mdash; the scope model.</li>
     <li>Court record, <em>Nichols v. Olympus America, Inc.</em> (E.D. Pa.) &mdash; the order returning the case to Philadelphia state court (Dkt. 8, September 11, 2026). <a href="https://www.harrismartin.com/publications/4/drugs/articles/101346/lawsuit-says-ky-womans-death-caused-by-contaminated-olympus-endoscope/" target="_blank" rel="noopener">HarrisMartin reported on the case</a> on September 8, 2026.</li>
     <li><a href="https://dockets.justia.com/docket/illinois/ilndce/1:2025cv12049/487416" target="_blank" rel="noopener">Docket of the earlier <em>Bruto da Costa</em> case (N.D. Ill.)</a> &mdash; dropped without prejudice in October 2025.</li>
     <li><a href="https://settlementinsight.com/olympus-scope-lawsuit" target="_blank" rel="noopener">Settlement Insight, Olympus docket list (December 22, 2026)</a> &mdash; the request to dismiss in Seattle and the new complaint in Chicago.</li>
@@ -1146,7 +1204,7 @@ details.page-disclosure .toc-list li:last-child{border-bottom:0}
         </p>
 
         <p>
-          <strong>Last Updated:</strong> <time datetime="2026-12-23">December 23, 2026</time>
+          <strong>Last Updated:</strong> <time datetime="2026-12-26">December 26, 2026</time>
         </p>
 
         <p>
