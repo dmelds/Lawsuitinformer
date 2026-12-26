@@ -105,6 +105,10 @@ CASES = [
     ("baggaley-v-roblox", "embed", "Baggaley v. Roblox Corporation",
      "1:25-cv-17992", "D.N.J., filed Nov. 26, 2025",
      [(PDF, "baggaley-v-roblox-complaint.pdf")]),
+    # The government's child safety suit (added 12/26/26). Number and date as the page header prints them.
+    ("ftc-v-roblox-complaint", "embed", "Federal Trade Commission v. Roblox Corporation",
+     "2:26-cv-01275", "D. Utah, filed Dec. 21, 2026",
+     [("Complaint, redacted (PDF)", "ftc-v-roblox-complaint.pdf")]),
     # The hosted Dunn filing is the amended complaint; the page gives its date, not the first one.
     ("dunn-v-activision-blizzard", "embed", "Dunn v. Activision Blizzard, Inc.",
      "3:23-cv-00224-JM", "E.D. Ark., amended complaint filed Nov. 3, 2023",

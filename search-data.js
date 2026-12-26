@@ -1583,4 +1583,10 @@ window.SEARCH_INDEX = [
     category: "Lawsuit Topic",
     text: "silicosis lawsuit engineered stone silicosis lawsuit quartz countertop lawsuit countertop workers silica dust caesarstone lawsuit caesarstone bankruptcy chapter 11 cambria cosentino compac mosaic walker zanger artificial stone fabricator lung transplant cough short of breath jccp 5378 california ban settlement"
   },
+  {
+    title: "FTC v. Roblox: What the Complaint Says, Page by Page",
+    url: "ftc-v-roblox-complaint",
+    category: "Court Filing",
+    text: "ftc v roblox ftc v.roblox ftc roblox lawsuit ftc sues roblox complaint federal trade commission pennsylvania utah david baszucki coppa parental controls voice chat text chat filters delete account 2:26-cv-01275 restitution penalties child safety"
+  },
 ];

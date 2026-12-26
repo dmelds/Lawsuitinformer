@@ -82,6 +82,7 @@ SUICIDE = "This page describes a death by suicide."
 DEATH = "This page describes a death and talks about suicide and self-harm."
 OVERDOSE = "This page describes a death by accidental overdose."
 SHOOTING = "This page describes a mass shooting and the people killed in it."
+ONLINE = "This page describes a lawsuit about adults who harm children online."
 
 # page slug -> the sentence. Use SUICIDE only where the page's own copy says "died by suicide".
 NOTES = {
@@ -94,6 +95,7 @@ NOTES = {
     "chatgpt-overdose-lawsuit-scott": OVERDOSE,
     "tumbler-ridge-openai-lawsuits": SHOOTING,
     "chatgpt-fsu-shooting-lawsuit": SHOOTING,
+    "ftc-v-roblox-complaint": ONLINE,
 }
 
 # pages whose crisis box moves above the opening paragraph
@@ -112,6 +114,7 @@ REPORT = {
     "snapchat-lawsuit": "li",
     "meta-new-mexico-child-safety-verdict": "li",
     "roblox-lawsuit": "box",
+    "ftc-v-roblox-complaint": "li",
 }
 
 # page slug -> first day (America/Bogota) the page may be written. Delete a line to release it.
