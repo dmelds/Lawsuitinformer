@@ -130,7 +130,7 @@ CLUSTER_RULES = [
     (r"-v-openai|-v-altman|^ai-wrongful-death", "openai"),
     (r"^(social-media|instagram|tiktok|snapchat|facebook|meta-)", "social-media"),
     (r"^(video-game|roblox|fortnite|minecraft|epic-games|angelilli|antonetti|"
-     r"dunn-v-activision|johnson-v-activision|baggaley-v-roblox|is-video-game)", "video-game"),
+     r"dunn-v-activision|johnson-v-activision|baggaley-v-roblox|ftc-v-roblox|is-video-game)", "video-game"),
     (r"^(asbestos|mesothelioma|peritoneal|pleural|lung-cancer-asbestos|"
      r"lung-cancer-from-asbestos)", "asbestos"),
     (r"-asbestos-lawyers$", "asbestos"),

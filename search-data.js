@@ -1577,4 +1577,22 @@ window.SEARCH_INDEX = [
     category: "Legal Guide",
     text: "dupixent lymphoma dupilumab lymphoma dupixent ctcl cutaneous t-cell lymphoma vs eczema ctcl or eczema ctcl rash mycosis fungoides sezary syndrome skin lymphoma atopic dermatitis misdiagnosed eczema skin biopsy punch biopsy repeat biopsy patches plaques itching rash that will not go away dupixent cancer risk"
   },
+  {
+    title: "Silicosis Lawsuit: Countertop Workers and Caesarstone",
+    url: "engineered-stone-silicosis-lawsuit",
+    category: "Lawsuit Topic",
+    text: "silicosis lawsuit engineered stone silicosis lawsuit quartz countertop lawsuit countertop workers silica dust caesarstone lawsuit caesarstone bankruptcy chapter 11 cambria cosentino compac mosaic walker zanger artificial stone fabricator lung transplant cough short of breath jccp 5378 california ban settlement"
+  },
+  {
+    title: "FTC v. Roblox: What the Complaint Says, Page by Page",
+    url: "ftc-v-roblox-complaint",
+    category: "Court Filing",
+    text: "ftc v roblox ftc v.roblox ftc roblox lawsuit ftc sues roblox complaint federal trade commission pennsylvania utah david baszucki coppa parental controls voice chat text chat filters delete account 2:26-cv-01275 restitution penalties child safety"
+  },
+  {
+    title: "Cyclospora Lawsuit: Taco Bell and Taylor Farms Lettuce",
+    url: "cyclosporiasis-lawsuit",
+    category: "Lawsuit Topic",
+    text: "cyclospora lawsuit cyclosporiasis lawsuit taco bell lawsuit taco bell lettuce lawsuit taylor farms lawsuit lettuce recall iceberg lettuce outbreak 2026 parasite food poisoning diarrhea stool test marketside walmart mdl 3203 class action settlement"
+  },
 ];
