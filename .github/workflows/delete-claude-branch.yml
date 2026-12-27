@@ -1,0 +1,53 @@
+name: Delete merged claude branch
+
+# When a pull request from a claude/ branch is merged, delete that branch.
+# Nothing else is ever deleted: staging, main and Dependabot branches do not start
+# with claude/, and a pull request closed without a merge keeps its branch.
+#
+# GitHub's own "Automatically delete head branches" setting stays OFF. It deletes the
+# source branch of every merged pull request, and staging is one of them.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  delete:
+    if: >-
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'claude/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete the branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          MERGED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          case "$BRANCH" in claude/*) ;; *) echo "Not a claude/ branch: $BRANCH"; exit 0 ;; esac
+
+          now=$(git ls-remote "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "refs/heads/${BRANCH}" | cut -f1)
+          if [ -z "$now" ]; then
+            echo "$BRANCH is already gone."
+            exit 0
+          fi
+          if [ "$now" != "$MERGED_SHA" ]; then
+            echo "::warning::$BRANCH has commits that were not in the merged pull request. Kept."
+            exit 0
+          fi
+          open=$(gh api -X GET "repos/${REPO}/pulls" -f state=open -f head="${OWNER}:${BRANCH}" --jq length)
+          if [ "$open" != "0" ]; then
+            echo "$BRANCH is still used by an open pull request. Kept."
+            exit 0
+          fi
+          gh api -X DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
+          echo "Deleted $BRANCH."
