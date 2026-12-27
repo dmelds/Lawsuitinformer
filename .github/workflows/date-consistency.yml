@@ -6,8 +6,9 @@ name: Check Date Consistency
 # ended up a month behind the titles. This gate checks all of them against each
 # other instead, and fails on a page claiming a month it was never edited in.
 #
-# The monthly run is a review reminder, not a gate: it reports and exits 0, so a
-# stale month never pressures a title-only bump. To claim a new month, update
+# A manual run reports and exits 0. The monthly run was cut on 12/27/26:
+# network-ops Page checks runs this checker over every page each night.
+# A stale month there is a reminder, not a gate. To claim a new month, update
 # the page and move dateModified with it.
 #
 # STALE STAMP, added 2026-10-05. On a pull request the checker also diffs each
@@ -22,8 +23,6 @@ on:
   pull_request:
     branches: [main]
     paths: ['**.html']
-  schedule:
-    - cron: '0 9 1 * *'
   workflow_dispatch:
 
 permissions:

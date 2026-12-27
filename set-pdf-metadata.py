@@ -30,6 +30,12 @@ FILINGS = os.path.join(ROOT, "case-filings")
 
 # filename -> /Title. Add a line here whenever a filing is added.
 TITLES = {
+    "afff-mdl-2873-case-management-order-39.pdf":
+        "AFFF MDL 2873 Case Management Order No. 39 (3M Settlement Identification Order)",
+    "afff-mdl-2873-case-management-order-40.pdf":
+        "AFFF MDL 2873 Case Management Order No. 40 (Claims Against 3M)",
+    "bard-hernia-mesh-mdl-2846-case-management-order-55.pdf":
+        "Bard Hernia Mesh MDL 2846 Case Management Order No. 55",
     "angelilli-v-activision-blizzard-complaint.pdf":
         "Angelilli v. Activision Blizzard Complaint",
     "antonetti-v-activision-blizzard-complaint.pdf":
