@@ -420,3 +420,12 @@
 /raine-v-openai-lawsuit.  /raine-v-openai-lawsuit  301
 /house-ncaa-settlement-update.  /house-ncaa-settlement-update  301
 /roundup-lawsuit  /roundup-lawsuit-updates  301
+
+# Cards on six Lawsuit Center pages point at Informer addresses that never existed
+# (found in the internal link review of 12/27/26). Each goes to the closest guide.
+/asbestos-lawsuits  /asbestos-exposure-lawsuits  301
+/cancer-lawsuits  /cancers-linked-to-lawsuits  301
+/drug-injury-lawsuits  /product-liability-lawsuits  301
+/medical-device-lawsuits  /product-liability-lawsuits  301
+/water-contamination-lawsuits  /toxic-water-contamination-lawsuits  301
+/lung-cancer-from-asbestos-exposure  /asbestos-lung-cancer-lawsuit  301
