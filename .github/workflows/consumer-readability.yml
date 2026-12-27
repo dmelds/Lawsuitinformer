@@ -14,14 +14,13 @@ name: Check Consumer Readability
 # description length) print but never fail the run; a CTA backlog of ~190
 # pages is being worked down separately.
 #
-# The monthly and manual runs report and exit 0.
+# A manual run reports and exits 0. The monthly run was cut on 12/27/26:
+# network-ops Page checks runs this checker over every page each night.
 
 on:
   pull_request:
     branches: [main]
     paths: ['**.html', 'check_consumer_readability.py']
-  schedule:
-    - cron: '0 9 1 * *'
   workflow_dispatch:
 
 permissions:

@@ -31,14 +31,16 @@ name: Check Cannibalization
 # cross-site baseline at zero errors on all three pairs, the cross-site steps
 # here are strict too: a pair over the error line on any two sites fails this
 # run. On a pull request that means an Informer PR can fail on a collision
-# another site introduced; the daily run below will have reported that
+# another site introduced; the nightly Page checks run will have reported that
 # collision first, so a red PR here names a problem already on the list.
 #
-# DAILY, 10/6/26. The schedule moved from monthly to daily because this run
-# is the only one that re-compares the three sites after edits land on main
-# without a pull request. A failing run sends the GitHub failure email; a
-# passing run sends nothing. Every step's output is also written to the run
-# summary, so the findings read on the run page without opening the log.
+# NO SCHEDULE since 12/27/26. The daily run here was the only one that
+# re-compared the three sites after edits landed on main without a pull
+# request. network-ops Page checks now repeats that comparison every night,
+# files each finding under its page, and goes red on a pair over the error
+# line, so the failure email still arrives. On Mondays it also runs this
+# script over Center's and Intelligencer's pages alone. Pull requests and
+# manual runs here are unchanged.
 # Steps run with !cancelled() so one failing step does not hide the others.
 # The site profile is detected from each folder's canonical URLs, so --site
 # is only needed if that detection ever fails.
@@ -47,8 +49,6 @@ on:
   pull_request:
     branches: [main]
     paths: ['**.html']
-  schedule:
-    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
