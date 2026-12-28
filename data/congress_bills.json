@@ -23,6 +23,58 @@
    "type": "hr",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/10719"
   },
+  "119-hr11270": {
+   "amended_bill": null,
+   "congress": 119,
+   "id": "119-hr11270",
+   "introduced": "2026-12-09",
+   "label": "Farm, Food, and National Security Act of 2026 (farm bill)",
+   "latest": {
+    "date": "2026-12-23",
+    "text": "Signed by President."
+   },
+   "moves": [
+    {
+     "date": "2026-12-23",
+     "text": "Signed by President."
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to President."
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Passed Senate: Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Motion by Senator Thune to commit to Senate Committee on Agriculture, Nutrition, and Forestry with instructions to report back forthwith with the following amendment (SA 7097) fell when cloture was invoked on the measure in Senate."
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Cloture invoked in Senate by Yea-Nay Vote. 92 - 7. Record Vote Number: 315. (CR S6641)"
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 83 - 6. Record Vote Number: 307. (CR S6490-6491)"
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Passed House: On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)"
+    }
+   ],
+   "number": "11270",
+   "pages": [
+    "https://lawsuitinformer.com/roundup-lawsuit-updates",
+    "https://lawsuitinformer.com/roundup-cancer-lawsuits",
+    "https://lawsuit.center/roundup-lawsuit"
+   ],
+   "stage": "Law",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "topic": "Roundup settlement",
+   "type": "hr",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
   "119-hr1267": {
    "amended_bill": null,
    "congress": 119,
@@ -276,34 +328,6 @@
    "topic": "-",
    "type": "hr",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7015"
-  },
-  "119-hr7567": {
-   "amended_bill": null,
-   "congress": 119,
-   "id": "119-hr7567",
-   "introduced": "2026-02-13",
-   "label": "Farm, Food, and National Security Act of 2026 (farm bill)",
-   "latest": {
-    "date": "2026-05-19",
-    "text": "Received in the Senate."
-   },
-   "moves": [
-    {
-     "date": "2026-04-30",
-     "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 224 - 200 (Roll no. 154)."
-    }
-   ],
-   "number": "7567",
-   "pages": [
-    "https://lawsuitinformer.com/roundup-lawsuit-updates",
-    "https://lawsuitinformer.com/roundup-cancer-lawsuits",
-    "https://lawsuit.center/roundup-lawsuit"
-   ],
-   "stage": "Passed House",
-   "title": "Farm, Food, and National Security Act of 2026",
-   "topic": "Roundup settlement",
-   "type": "hr",
-   "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567"
   },
   "119-hr7601": {
    "amended_bill": null,
@@ -879,6 +903,53 @@
    "topic": "deepfake lawsuit",
    "type": "s",
    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4591"
+  },
+  "119-s4668": {
+   "amended_bill": null,
+   "congress": 119,
+   "id": "119-s4668",
+   "introduced": "2026-06-02",
+   "label": "Protect College Sports Act of 2026",
+   "latest": {
+    "date": "2026-12-21",
+    "text": "Message on Senate action sent to the House."
+   },
+   "moves": [
+    {
+     "date": "2026-12-20",
+     "text": "Resolving differences -- Senate actions: Senate agreed to the House amendments to S. 4668 by Yea-Nay Vote. 71 - 27. Record Vote Number: 333."
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Cloture on the motion to concur in the House amendments to S. 4668 invoked in Senate by Yea-Nay Vote. 71 - 27. Record Vote Number: 332."
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Motion by Senator Thune to concur in the House amendments to S. 4668 with an amendment (SA 7115) withdrawn in Senate by Unanimous Consent."
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Motion by Senator Thune to refer to Senate Committee on Commerce, Science, and Transportation the House message to accompany S. 4668 with instructions to report back forthwith with the following amendment (SA 7117) withdrawn in Senate by Unanimous Consent."
+    },
+    {
+     "date": "2026-12-15",
+     "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 218 - 205 (Roll no. 364). (text: CR H7204-7225)"
+    },
+    {
+     "date": "2026-12-15",
+     "text": "On motion to commit Failed by the Yeas and Nays: 208 - 209 (Roll no. 363)."
+    }
+   ],
+   "number": "4668",
+   "pages": [
+    "https://lawsuitinformer.com/house-ncaa-settlement-update",
+    "https://lawsuitinformer.com/house-ncaa-settlement-explained"
+   ],
+   "stage": "Passed House",
+   "title": "Protect College Sports Act of 2026",
+   "topic": "House v. NCAA settlement",
+   "type": "s",
+   "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668"
   },
   "119-s4784": {
    "amended_bill": null,
