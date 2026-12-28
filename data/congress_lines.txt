@@ -39,6 +39,7 @@ asbestos lawsuit|Mesothelioma and Asbestos
 
 [bills]
 # ---- Roundup ----
+119-hr11270|The Farm Bill|It sets no national rule on pesticide labels, so it leaves Roundup warning claims where the Supreme Court left them. It gives the EPA until 2031 to finish older pesticide reviews.
 119-hr7567|The Farm Bill|An earlier House draft had sections that would have made it harder to sue over Roundup's missing cancer warning. The House voted those sections out before it passed the bill. The Senate could add them back.
 119-hr9528|People Over Poison Act|It would let people sue again over Roundup's missing cancer warning. The Supreme Court closed off those claims in June 2026.
 119-hr7601|No Immunity for Glyphosate Act (House)|It would block federal money for a 2026 executive order on glyphosate, the weed killer in Roundup. Critics say the order could shield Bayer, which owns Roundup, from lawsuits.
@@ -70,6 +71,7 @@ asbestos lawsuit|Mesothelioma and Asbestos
 119-s907|Ensuring Justice for Camp Lejeune Victims Act (Senate)|The Senate version, with the same changes and the same caps on lawyer fees.
 
 # ---- NCAA ----
+119-s4668|Protect College Sports Act|It would write the House settlement's pay system into federal law. It would also protect the NCAA, conferences and schools from antitrust claims over pay, transfer and eligibility rules.
 119-hr4312|SCORE Act|It would protect the NCAA and its conferences from lawsuits over their pay, eligibility and transfer rules. College athletes could not be treated as employees. The House settlement's revenue sharing would become law.
 
 # ---- Deepfakes ----
