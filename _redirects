@@ -87,6 +87,12 @@
 /video-game-addiction-symptoms       /is-video-game-addiction-real   301
 /video-game-addiction-symptoms.html  /is-video-game-addiction-real   301
 
+# PFAS name page folded (December 28, 2026). The per- and poly- difference and the
+# pronunciation moved into the "What Does PFAS Stand For?" section of pfas. The
+# .html file is deleted from the repo, so these fire.
+/what-does-pfas-stand-for       /pfas   301
+/what-does-pfas-stand-for.html  /pfas   301
+
 # OG image swapped png -> jpg (July 2026). Keeps already-scraped
 # social cards resolving. Forced (!) so it fires even if og-default.png
 # is still present in the repo.
@@ -355,7 +361,6 @@
 /video-game-addiction-mdl-3109-order.html  /video-game-addiction-mdl-3109-order  301!
 /warren-pumps-mesothelioma.html  /warren-pumps-mesothelioma  301!
 /water-contamination-illnesses.html  /water-contamination-illnesses  301!
-/what-does-pfas-stand-for.html  /what-does-pfas-stand-for  301!
 /what-evidence-helps-a-lawsuit.html  /what-evidence-helps-a-lawsuit  301!
 /what-happens-after-you-contact-a-lawyer.html  /what-happens-after-you-contact-a-lawyer  301!
 /what-happens-at-trial.html  /what-happens-at-trial  301!
