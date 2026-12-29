@@ -1,8 +1,19 @@
 name: Generate sitemap
 
+# Regenerates sitemap.xml, feed.xml and news-sitemap.xml whenever pages change on main, and
+# lands all three in ONE commit.
+#
+# Why one job: every commit on main that changes a served file is a Netlify production deploy,
+# and each production deploy costs 15 credits. Until 2026-12-29 the feed ran on page pushes in
+# its own workflow (feed.yml), so each page push paid for a sitemap deploy and a feed deploy.
+# feed.yml now keeps only its daily run and its manual run.
+#
+# The commit carries [skip actions], which GitHub honors and Netlify does not. Do not change it
+# to [skip ci] or [skip netlify]: Netlify honors both, and the new files would not go live.
+
 on:
   # Auto: runs when pages change on main. <lastmod> is derived from each file's
-  # last git commit date, so only .html commits can change the output. Matching
+  # last git commit date, so only .html commits can change the sitemap. Matching
   # the other generators on paths: ['**.html'] stops this workflow from being
   # re-triggered by the _redirects and search-data.js commits they push.
   push:
@@ -23,34 +34,66 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
+        id: python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
+      # Each generator runs even when the one before it failed, and the commit step takes only
+      # the files whose generator succeeded. A feed error cannot hold back the sitemap, and the
+      # run still ends red so the error is seen.
       - name: Generate sitemap
+        id: sitemap
         run: python generate-sitemap.py
 
-      - name: Commit sitemap if changed
+      - name: Generate feed
+        id: feed
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        run: python generate_feed.py
+
+      - name: Generate news sitemap
+        id: news
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        run: python generate_news_sitemap.py
+
+      - name: Commit the changed files together
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        env:
+          SITEMAP: ${{ steps.sitemap.outcome }}
+          FEED: ${{ steps.feed.outcome }}
+          NEWS: ${{ steps.news.outcome }}
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet sitemap.xml; then
-            echo "No sitemap changes."
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=()
+          add_if_changed() {
+            if [ "$1" = "success" ] && [ -n "$(git status --porcelain -- "$2")" ]; then
+              git add -- "$2"
+              changed+=("$2")
+            fi
+          }
+          add_if_changed "$SITEMAP" sitemap.xml
+          add_if_changed "$FEED" feed.xml
+          add_if_changed "$NEWS" news-sitemap.xml
+          if [ "${#changed[@]}" -eq 0 ]; then
+            echo "No sitemap or feed changes."
             exit 0
           fi
-          git add sitemap.xml
-          git commit -m "Auto-update sitemap.xml [skip actions]"
+          names="$(printf '%s, ' "${changed[@]}")"
+          git commit -m "Auto-update ${names%, } [skip actions]"
+          # Drops anything a failed generator left behind, so the rebase below starts clean.
+          git checkout -- .
           BRANCH="$(git branch --show-current)"
-          # The three generators can finish within seconds of each other on the
-          # same push. A single rebase-then-push loses whichever lands second,
-          # so retry with backoff instead of failing the run.
+          # The generators can finish within seconds of each other on the same
+          # push. A single rebase-then-push loses whichever lands second, so
+          # retry with backoff instead of failing the run.
           for attempt in 1 2 3 4 5; do
             if git pull --rebase origin "$BRANCH" && git push; then
-              echo "Pushed sitemap.xml on attempt $attempt"
+              echo "Pushed ${names%, } on attempt $attempt"
               exit 0
             fi
             echo "Push attempt $attempt failed; retrying"
             sleep $(( attempt * 3 + RANDOM % 4 ))
           done
-          echo "::error::Could not push sitemap.xml after 5 attempts"
+          echo "::error::Could not push ${names%, } after 5 attempts"
           exit 1

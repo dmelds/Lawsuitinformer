@@ -1,19 +1,18 @@
 name: Generate feed
 
-# Regenerates feed.xml and news-sitemap.xml whenever pages change on main, once a day, and on
-# demand. Both files are written by one job and land in one commit, so a page push produces one
-# extra Netlify deploy rather than two. The commit touches only those two files (not an .html
-# file), so the workflow never re-triggers itself. Item dates come from each page's JSON-LD, so
-# no git history is needed.
+# Regenerates feed.xml and news-sitemap.xml once a day and on demand.
+#
+# Page pushes are handled by sitemap.yml ("Generate sitemap"), which writes sitemap.xml,
+# feed.xml and news-sitemap.xml in one commit. Every commit that changes a served file is a
+# Netlify production deploy at 15 credits, so do not put a push trigger back here: it would add
+# a second deploy to every page push. (Moved 2026-12-29.)
 #
 # The daily run exists for the news sitemap. It lists pages published in the last fourteen days,
 # so a page ages out on the calendar with no page push. The run commits, and Netlify deploys,
-# only on a day the file actually changes: the day a page enters and the day it leaves.
+# only on a day a file actually changes. Item dates come from each page's JSON-LD, so no git
+# history is needed.
 
 on:
-  push:
-    branches: [main]
-    paths: ['**.html']
   schedule:
     - cron: '23 11 * * *'
   workflow_dispatch:
