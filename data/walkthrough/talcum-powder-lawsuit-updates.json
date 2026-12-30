@@ -1,6 +1,6 @@
 {
   "before": "recent-developments",
-  "through": "2026-12-08",
+  "through": "2026-12-29",
   "narrator": {
     "name": "David Meldofsky",
     "role": "editor of Lawsuit Informer",
@@ -38,7 +38,7 @@
         {
           "date": "July 27",
           "title": "A deal was announced",
-          "say": "Five days later, J&J agreed to pay a reported $5.5 billion to settle the ovarian cancer claims. The deal comes with a condition. It only takes effect if enough people agree to join it.",
+          "say": "Five days later, J&J agreed to pay a reported $5.5 billion to settle the ovarian cancer claims. The deal came with a condition. J&J said at least 95 percent of the claims had to join.",
           "entries": [
             "dev-2026-07-27-settlement"
           ],
@@ -67,7 +67,7 @@
         {
           "date": "August 28 to October 20",
           "title": "Counting who joins",
-          "say": "Since then, the main question has been how many people join. The court gets a private update every two weeks. By early October, 313 law firms had signed on for more than 66,500 people. Each person still has to [[opt in]] and turn in a [[release]].",
+          "say": "Since then, the main question has been how many people join. The court gets a private update every two weeks. By early October, 313 law firms had signed on for more than 66,500 people. Each person also has to [[opt in]] and turn in a [[release]].",
           "entries": [
             "dev-2026-08-28-participation-reports",
             "dev-2026-10-20-participation"
@@ -81,7 +81,7 @@
               ],
               [
                 "95%",
-                "Share that has to join for the deal to take effect"
+                "Share J&J said had to join"
               ]
             ],
             "note": "A law firm signing on is the first step. The 95 percent condition counts the people who opt in."
@@ -137,16 +137,37 @@
           }
         },
         {
+          "date": "December 29",
+          "title": "J&J said the deal is going ahead",
+          "say": "On December 29, J&J said it is moving forward with the deal. It plans a first payment of $3 billion in the first quarter of 2027. It expects the total to be about $5.5 billion. It gave no count of who joined.",
+          "entries": [
+            "dev-2026-12-29-moving-forward"
+          ],
+          "visual": {
+            "kind": "tiles",
+            "items": [
+              [
+                "$3 billion",
+                "First payment J&J plans"
+              ],
+              [
+                "Early 2027",
+                "When J&J says it will make that payment"
+              ]
+            ]
+          }
+        },
+        {
           "date": "Today",
           "title": "What nobody knows yet",
           "say": "Four questions are still open. I'll update this page as each answer comes in.",
           "visual": {
             "kind": "list",
             "items": [
-              "How many people opted in. A report on that count was due to the court on December 22, and the count is not public.",
-              "Whether J&J would accept less than 95 percent. The company has not said.",
+              "How many people opted in, and whether that reached 95 percent. J&J has not said.",
+              "When each person will be paid. J&J gave a date only for its own first payment.",
               "How much each person would receive. No per-person amount has been published.",
-              "What happens to the paused proof deadline if too few people join."
+              "What happens to the paused proof deadline for people who did not join."
             ]
           }
         }
@@ -232,7 +253,7 @@
         {
           "date": "Today",
           "title": "Reading a verdict in the list",
-          "say": "Each verdict in the list below is the result of one case. The settlement for the ovarian cancer cases runs separately. It still needs 95 percent of the claims to join."
+          "say": "Each verdict in the list below is the result of one case. The settlement for the ovarian cancer cases runs separately. J&J said on December 29 that it is moving forward."
         }
       ],
       "cta": {

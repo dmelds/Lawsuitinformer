@@ -1,6 +1,6 @@
 {
   "after": "LI-RAIL",
-  "through": "2026-12-20",
+  "through": "2026-12-29",
   "narrator": {
     "name": "David Meldofsky",
     "role": "editor of Lawsuit Informer",
@@ -159,14 +159,15 @@
           ]
         },
         {
-          "date": "September 28 to December 20, 2026",
+          "date": "September 28 to December 29, 2026",
           "title": "Congress passed the rules as a bill",
-          "say": "The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate passed that version early on December 20. The bill now goes to the President, and it becomes law when he signs it.",
+          "say": "The Senate passed the Protect College Sports Act in September. In December the House first voted against taking it up. Five days later it passed a changed version. The Senate passed that version early on December 20. It becomes law when the President signs it. News reports say the signing is set for January 4.",
           "entries": [
             "dev-2026-12-09-college-sports-act",
             "dev-2026-12-10-house-rule-fails",
             "dev-2026-12-15-house-passes",
-            "dev-2026-12-20-senate-passes"
+            "dev-2026-12-20-senate-passes",
+            "dev-2026-12-29-signing-date"
           ],
           "visual": {
             "kind": "tiles",
@@ -198,7 +199,7 @@
           "visual": {
             "kind": "list",
             "items": [
-              "Whether the President signs the Protect College Sports Act.",
+              "Whether the President signs the Protect College Sports Act on January 4, as reported.",
               "Whether the pay-cap lawsuit survives the request to dismiss it.",
               "Whether the court orders the Commission to hand over its documents.",
               "How Judge Wilken rules on the athletes' lawyers' request for about $18.6 million in fees."
