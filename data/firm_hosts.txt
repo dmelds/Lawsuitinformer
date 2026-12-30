@@ -62,3 +62,6 @@ ok myfloridalegal.com   # Florida Attorney General
 
 # ---- Cleared 2026-12-18 ----
 ok jolt.law.harvard.edu  # Harvard Journal of Law & Technology digest (a law school journal)
+
+# ---- Cleared 2026-12-30 ----
+ok oiasbestospersonalinjurytrust.com  # Owens-Illinois Asbestos Personal Injury Trust, the trust's own site
