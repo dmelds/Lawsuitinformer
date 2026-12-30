@@ -80,6 +80,8 @@ TITLES = {
         "Idaho v. TikTok Complaint",
     "joshi-v-openai-complaint.pdf":
         "Joshi v. OpenAI Foundation Complaint",
+    "joshi-v-openai-plaintiffs-joint-response.pdf":
+        "Joshi v. OpenAI Foundation Plaintiffs' Joint Response to Motion to Dismiss (FSU Shooting Cases)",
     "kansas-v-openai-complaint.pdf":
         "Kansas v. OpenAI Petition",
     "lacey-v-openai-complaint.pdf":
