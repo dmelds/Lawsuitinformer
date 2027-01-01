@@ -9,7 +9,7 @@ one plain sentence, at the head of the crisis box that already opens the page, s
 page describes, with the crisis lines right under it. A reader who would rather not read it
 knows before the first paragraph, and nobody has to click through anything.
 
-Five things, each one a config list below:
+Six things, each one a config list below:
 
   NOTES   one sentence as the first line of the page's crisis box (the first
           <div class="info-box crisis-resource-box">). The sentence says what the page
@@ -31,6 +31,11 @@ Five things, each one a config list below:
           opening paragraph and before the case review buttons, the same place as FIRST. This
           is for hubs and overviews. A page that tells one person's story belongs in NOTES
           instead, with its box above the opening.
+
+  SAFE_FIRST  pages with a "Save the chat history first" line above the crisis box. The box
+          moves above that line, and the line becomes "Once everyone is safe, save the chat
+          history." A parent in an emergency calls for help before saving anything (David,
+          Dec 31, 2026). A page already in that order is left alone.
 
   REPORT  where a page covers adults reaching children online, the reporting lines from the
           Grok page (NCMEC CyberTipline, local law enforcement, Take It Down):
@@ -124,6 +129,12 @@ FIRST = {
     "youtube-lawsuit",
 }
 
+# pages whose crisis box moves above the "save the chat history" line, which is reworded
+SAFE_FIRST = {
+    "openai-lawsuits",
+    "jccp-5431-chatgpt-product-liability-cases",
+}
+
 # page slug -> where the standard box goes. "after-opening" is the only place so far.
 BOXES = {
     "ai-lawsuits": "after-opening",
@@ -152,6 +163,8 @@ HOLDS = {
     "garcia-v-character-ai-lawsuit": "2027-01-02",
     "tumbler-ridge-openai-lawsuits": "2027-01-02",
     "meta-lawsuit": "2027-01-02",
+    # strip and copy test in the edit ledger, held through 1/6
+    "jccp-5431-chatgpt-product-liability-cases": "2027-01-07",
     # title and description test in the edit ledger, held through 1/8
     "youtube-lawsuit": "2027-01-09",
 }
@@ -166,6 +179,10 @@ NOTE_BLOCK = re.compile(r"\n[ \t]*" + re.escape(NOTE_BEGIN) + r".*?" + re.escape
 CRISIS_BLOCK = re.compile(r"\n[ \t]*" + re.escape(CRISIS_BEGIN) + r".*?" + re.escape(CRISIS_END), re.S)
 STRIP_OPEN = re.compile(r'<div class="[^"]*\bhero-action-strip\b[^"]*">')
 REP_BLOCK = re.compile(r"\n[ \t]*" + re.escape(REP_BEGIN) + r".*?" + re.escape(REP_END), re.S)
+SAVE_LINE = re.compile(r'^[ \t]*<p class="start-here-inline">\s*<strong>(?:Save the chat history first\.'
+                       r'|Once everyone is safe, save the chat history\.)</strong>', re.M)
+SAVE_OLD = "<strong>Save the chat history first.</strong>"
+SAVE_NEW = "<strong>Once everyone is safe, save the chat history.</strong>"
 INTRO = re.compile(r'^[ \t]*<p class="article-intro"', re.M)
 
 
@@ -312,6 +329,20 @@ def box_first(text: str) -> str:
     return text[:at] + "\n\n" + reindent(box, pad, ipad) + text[at:]
 
 
+def safe_first(text: str) -> str:
+    """Move the first crisis box above the "save the chat history" line and reword that line. No
+    change when the page is already in that order."""
+    line = SAVE_LINE.search(text)
+    if not line:
+        raise Problem('no "save the chat history" line to put the crisis box above')
+    if box_span(text)[0] > line.start():
+        text, box, pad = lift_box(text)
+        line = SAVE_LINE.search(text)
+        ipad = re.match(r"[ \t]*", text[line.start():]).group(0)
+        text = text[:line.start()] + reindent(box, pad, ipad) + "\n\n" + text[line.start():]
+    return text.replace(SAVE_OLD, SAVE_NEW, 1)
+
+
 def set_note(text: str, sentence: str | None) -> str:
     text = NOTE_BLOCK.sub("", text)
     if not sentence:
@@ -348,6 +379,8 @@ def build(slug: str, text: str) -> str:
         text = move_box(text)
     if slug in FIRST:
         text = box_first(text)
+    if slug in SAFE_FIRST:
+        text = safe_first(text)
     text = set_box(text, BOXES.get(slug))
     text = set_report(text, REPORT.get(slug))
     text = set_note(text, NOTES.get(slug))
@@ -359,7 +392,7 @@ def strip_blocks(text: str) -> str:
 
 
 def listed() -> list:
-    return sorted(set(NOTES) | set(MOVES) | set(FIRST) | set(REPORT) | set(BOXES))
+    return sorted(set(NOTES) | set(MOVES) | set(FIRST) | set(SAFE_FIRST) | set(REPORT) | set(BOXES))
 
 
 def main() -> int:
