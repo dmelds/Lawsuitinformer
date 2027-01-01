@@ -83,6 +83,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # The hub keeps its own layout (LAYOUT_EXEMPT in check_date_consistency.py) and carries
 # several strips, so it has no single form for the button.
 SKIP = {"openai-lawsuits"}
+# Olympus (on the board 1/1/27) has no rail yet. The rail adds a case-review button, and David
+# has not seen it on that page. Take the slug out once he says yes.
+SKIP |= {"olympus-scope-infection-lawsuit"}
 
 # slug -> first day the rail may go on. Each page here had a test edit still being read on
 # 12/7/26 (wire.v_edit_scores, hold_until): the rail waits until the day after the read.

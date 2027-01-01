@@ -60,6 +60,10 @@ on a phone) and the block is replaced in place, so the page decides where it goe
 With no markers, the block is inserted after the credibility strip. index.html is written only when the strip
 changed, on the same rule as the board.
 
+The homepage's coverage line ("We cover N lawsuit groups, N federal MDL dockets and N single
+lawsuits") is written by the same run, between <!-- LI-COVERAGE:BEGIN --> and
+<!-- LI-COVERAGE:END -->. coverage() counts all three from the files in the repo.
+
 The homepage's "Find Your Case" list is written by the same run, between
 <!-- LI-CASES:BEGIN --> and <!-- LI-CASES:END -->: one row per page in PAGES,
 A to Z, with the guide link, the row's li:status under the name and the link
@@ -68,8 +72,8 @@ line (the date and what closes) in place of the status. The first run replaces t
 <ul class="hp-cases">; later runs replace the block in place. The guide page
 and the name each row carries are in DIRECTORY.
 
-Each update page in PAGES carries one small link to the board, "One of N cases
-we track", between <!-- LI-BOARD-LINK:BEGIN --> and <!-- LI-BOARD-LINK:END -->.
+Each update page in PAGES carries one small link to the board, "One of N lawsuit
+groups", between <!-- LI-BOARD-LINK:BEGIN --> and <!-- LI-BOARD-LINK:END -->.
 It shares one small line with the Congress and state board links, below the
 page's case-review strip (under the "Last updated" stamp on a page with no
 strip). case_links.py owns that line's shape and place; this script hands it
@@ -175,6 +179,10 @@ PAGES = [
     # Dupixent (added 12/24/26): a case guide page with its own dated list. It is not in ASK until
     # a participating firm is confirmed taking dupixent-case-review leads on the desk.
     ("dupixent-lymphoma-lawsuit", "Dupixent and Lymphoma", "MDL 3180 · D.N.J.", "3180", "dupixent-case-review"),
+    # Olympus scope infections (added 1/1/27 on David's yes): a case guide page with its own dated
+    # list. No MDL, so no pending count. It is not in ASK: the board's buttons stay as they are
+    # while they are being read, through 1/29/27.
+    ("olympus-scope-infection-lawsuit", "Olympus Scope Infections", "Federal and state courts", "", "olympus-scope-case-review"),
 ]
 
 # Rows that carry the plain "Ask about ..." button whenever no reader deadline is open.
@@ -224,6 +232,7 @@ DIRECTORY = {
     "house-ncaa-settlement-update": ("house-ncaa-settlement-explained", "House v. NCAA Settlement", ""),
     "asbestos-lawsuit-updates": ("asbestos-exposure-lawsuits", "Mesothelioma and Asbestos", ""),
     "nec-baby-formula-lawsuit": ("nec-baby-formula-lawsuit", "NEC Baby Formula", "nec-baby-formula-lawsuit#recent-developments"),
+    "olympus-scope-infection-lawsuit": ("olympus-scope-infection-lawsuit", "Olympus Scope Infections", "olympus-scope-infection-lawsuit#recent-developments"),
     "ozempic-lawsuit-updates": ("ozempic-lawsuits", "Ozempic and GLP-1 Drugs", ""),
     "paraquat-lawsuit-updates": ("paraquat-parkinsons-lawsuits", "Paraquat and Parkinson\u2019s", ""),
     "pfas-water-contamination-lawsuit-update": ("pfas-water-contamination-lawsuits", "PFAS Water Contamination", ""),
@@ -619,7 +628,7 @@ def render_main(rows: list, today: _dt.date, stamp: str) -> str:
     nxt = upcoming[0] if upcoming else None
     total = len(rows)
 
-    band_sum = (f"<b>{len(week)}</b> of {total} cases changed in the last {WEEK} days."
+    band_sum = (f"<b>{len(week)}</b> of {total} lawsuit groups changed in the last {WEEK} days."
                 if week else f"No case changed in the last {WEEK} days.")
     if nxt:
         band_sum += f" Next court date: <b>{esc(long_(nxt[0]))}</b>, {esc(nxt[2][:1].lower() + nxt[2][1:])} in the {esc(nxt[1])} cases."
@@ -751,7 +760,7 @@ def render_home(rows: list, today: _dt.date, stamp: str) -> str:
     return (f"{HOME_BEGIN}\n{HOME_CSS}\n"
             '<section class="section hb"><div class="container narrow">'
             f'<div class="hb-head"><h2>Latest in Court</h2>'
-            f'<a class="hb-all" href="current-mass-tort-cases">All {len(rows)} cases &rarr;</a></div>'
+            f'<a class="hb-all" href="current-mass-tort-cases">All {len(rows)} lawsuit groups &rarr;</a></div>'
             "<ul>" + "".join(items) + "</ul></div></section>\n" + HOME_END)
 
 
@@ -806,6 +815,25 @@ def render_cases(rows: list) -> str:
             '<ul class="hp-cases">\n' + "\n".join(it[1] for it in items) + "\n</ul>\n" + CASES_END)
 
 
+COVER_BEGIN = "<!-- LI-COVERAGE:BEGIN -->"
+COVER_END = "<!-- LI-COVERAGE:END -->"
+# Pages about one lawsuit whose file name has no "-v-". A "-v-" page counts by itself.
+SINGLE_SUIT_PAGES = {"chatgpt-overdose-lawsuit-scott", "chatgpt-fsu-shooting-lawsuit",
+                     "hugging-face-hack-openai-liability", "meta-new-mexico-child-safety-verdict"}
+
+
+def coverage(rows: list) -> str:
+    """The homepage line on what the site covers, counted from the files on every run.
+    lawsuit groups: the board's rows. dockets: each MDL in data/mdl_counts.json that a page names.
+    single lawsuits: the -v- pages and SINGLE_SUIT_PAGES."""
+    pages = {f[:-5]: open(f, encoding="utf-8").read() for f in os.listdir(".") if f.endswith(".html")}
+    named = {n for p in pages.values() for n in re.findall(r"\bMDL (?:No\. ?)?(\d{4})\b", p)}
+    dockets = len(named & set(load_counts().get("mdls", {})))
+    suits = sum(1 for slug in pages if "-v-" in slug or slug in SINGLE_SUIT_PAGES)
+    return (f"{COVER_BEGIN}We cover {len(rows)} lawsuit groups, {dockets} federal MDL dockets "
+            f"and {suits} single lawsuits.{COVER_END}")
+
+
 def write_home(rows: list, today: _dt.date, stamp: str, dry_run: bool) -> bool:
     """Put the strip and the case list into index.html. Returns True when the file was written."""
     if not os.path.exists(HOME):
@@ -833,6 +861,9 @@ def write_home(rows: list, today: _dt.date, stamp: str, dry_run: bool) -> bool:
         new = CASES_SEED.sub(lambda _: cases, new, count=1)
     else:
         print(f"::warning::{HOME} has neither the LI-CASES markers nor a <ul class=\"hp-cases\">, case list skipped")
+    if COVER_BEGIN in new and COVER_END in new:
+        start, end = new.index(COVER_BEGIN), new.index(COVER_END) + len(COVER_END)
+        new = new[:start] + coverage(rows) + new[end:]
     cases_changed = new != before
 
     if not strip_changed:
@@ -851,7 +882,7 @@ def write_home(rows: list, today: _dt.date, stamp: str, dry_run: bool) -> bool:
     return True
 
 
-# The board link reads "One of N cases we track"; a page that covers many suits reads "All N".
+# The board link reads "One of N lawsuit groups"; a page that covers many suits reads "All N".
 LINK_HUBS = {"openai-lawsuits"}
 
 
