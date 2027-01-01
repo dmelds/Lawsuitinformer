@@ -114,7 +114,7 @@ CASES = [
      "3:23-cv-00224-JM", "E.D. Ark., amended complaint filed Nov. 3, 2023",
      [(AMENDED, "dunn-v-activision-blizzard-complaint.pdf")]),
     ("johnson-v-activision-blizzard", "embed", "Johnson v. Activision Blizzard, Inc.",
-     "4:23-cv-04107-SOH", "W.D. Ark., filed Nov. 8, 2023",
+     "3:24-cv-00026-JM", "E.D. Ark., filed in W.D. Ark. as No. 4:23-cv-04107-SOH, Nov. 8, 2023",
      [(PDF, "johnson-v-activision-blizzard-complaint.pdf")]),
     # AI cases. Case numbers: complaint stamp, the hub table, or the JCCP 5431 case list.
     # Apple AirTag MDL (added 12/18/26). The citation is the MDL itself; the hosted filing is one
