@@ -54,6 +54,8 @@ SKIP |= {"character-ai-lawsuit", "roblox-lawsuit", "camp-lejeune-water-contamina
          "baby-food-lawsuit-settlement"}
 # The Apple AirTag case guide (added 12/18/26) keeps its boxes open on the same terms.
 SKIP |= {"apple-airtag-lawsuit"}
+# So does the Olympus scope guide (added 1/1/27).
+SKIP |= {"olympus-scope-infection-lawsuit"}
 
 BEGIN, END = "<!-- LI-FOLD:BEGIN -->", "<!-- LI-FOLD:END -->"
 CBEGIN, CEND = "<!-- LI-FOLD-CSS:BEGIN -->", "<!-- LI-FOLD-CSS:END -->"
