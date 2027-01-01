@@ -21,6 +21,9 @@ name: Check Date Consistency
 
 on:
   pull_request:
+    # "edited" (added 1/1/27): the gate reads [skip lastmod] from the title, so a title
+    # corrected after the pull request opened has to run the check again.
+    types: [opened, synchronize, reopened, edited]
     branches: [main]
     paths: ['**.html']
   workflow_dispatch:
