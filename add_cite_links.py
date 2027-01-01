@@ -29,7 +29,7 @@ a line and run to take it off. Each line gives
 
 Every part of a citation comes from the hosted complaint's first page, the page's own case
 details, the OpenAI hub table or the JCCP 5431 case list. Two parts do not: the Garcia case
-number and filing date are from the federal docket (the site hosts no Garcia filing), and
+number and filing date are from the federal docket, and
 Florida v. OpenAI has no case number because the hosted complaint was filed with the number
 blank. Names follow the caption's first party on each side, without "et al." (the Sources
 lists on these pages already cite that way).
@@ -143,7 +143,8 @@ CASES = [
     ("florida-v-openai-lawsuit", "sources", "Florida v. OpenAI Global, LLC",
      "", "Fla. Cir. Ct., 10th Jud. Cir., Highlands Cnty., filed June 1, 2026",
      [(PDF, "florida-ag-v-openai-complaint.pdf")]),
-    # No Garcia filing is hosted here. Number and date are from the M.D. Fla. docket.
+    # The hosted Garcia complaint is a redacted copy, linked in the page's own Sources list with
+    # a privacy note, so the box links none. Number and date are from the M.D. Fla. docket.
     ("garcia-v-character-ai-lawsuit", "sources", "Garcia v. Character Technologies, Inc.",
      "6:24-cv-01903", "M.D. Fla., filed Oct. 22, 2024",
      []),
