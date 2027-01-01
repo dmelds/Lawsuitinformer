@@ -1,8 +1,8 @@
 name: Content notes
 
 # Puts the one-line content note, the crisis box and the child-exploitation reporting lines on
-# the pages listed in add_content_note.py (NOTES, MOVES, BOXES, REPORT), and takes them off any
-# page no longer listed.
+# the pages listed in add_content_note.py (NOTES, MOVES, FIRST, BOXES, REPORT), and takes them
+# off any page no longer listed.
 # It runs when the script or this workflow changes on main, once a day, and on demand.
 #
 # Why once a day: HOLDS in the script keeps a page out until its date, because the page has a
@@ -17,7 +17,7 @@ name: Content notes
 # must NOT carry [skip actions] in its title, or the first run never starts.
 #
 # The script fails the run when a listed page is missing, or has lost the crisis box, opening
-# paragraph, hero action strip or status rail its block goes next to.
+# paragraph or hero action strip its block goes next to.
 
 on:
   push:

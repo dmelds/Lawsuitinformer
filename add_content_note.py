@@ -9,7 +9,7 @@ one plain sentence, at the head of the crisis box that already opens the page, s
 page describes, with the crisis lines right under it. A reader who would rather not read it
 knows before the first paragraph, and nobody has to click through anything.
 
-Four things, each one a config list below:
+Five things, each one a config list below:
 
   NOTES   one sentence as the first line of the page's crisis box (the first
           <div class="info-box crisis-resource-box">). The sentence says what the page
@@ -21,17 +21,22 @@ Four things, each one a config list below:
           paragraph. The box's own wording is not touched. A page whose box already sits above
           the opening is left alone, so the move happens once.
 
-  BOXES   pages with no crisis box at all get the standard 988 box, placed on the line after
-          the hero action strip (the case review buttons). This is for hubs and overviews:
-          the box sits where the platform pages carry theirs, and the words above the buttons
-          do not change. A page that tells one person's story belongs in NOTES instead, with
-          its box above the opening.
+  FIRST   pages whose crisis box comes right after the first opening paragraph, before the
+          case review buttons. On a page about suicide, abuse or violence the help lines come
+          before any button (David, Dec 31, 2026; rules/design-record.md in network-ops). The
+          box's own wording is not touched. A page whose box already sits above the buttons is
+          left alone, so the move happens once.
+
+  BOXES   pages with no crisis box at all get the standard 988 box, right after the first
+          opening paragraph and before the case review buttons, the same place as FIRST. This
+          is for hubs and overviews. A page that tells one person's story belongs in NOTES
+          instead, with its box above the opening.
 
   REPORT  where a page covers adults reaching children online, the reporting lines from the
           Grok page (NCMEC CyberTipline, local law enforcement, Take It Down):
             "li"   one more line in the page's existing crisis box
-            "box"  a box of its own on the line after <!-- LI-RAIL:END -->, for a page with no
-                   crisis box. It sits below the case review buttons, so the buttons stay put.
+            "box"  a box of its own for a page with no crisis box, in the same place as FIRST:
+                   after the first opening paragraph, before the case review buttons.
 
 HOLDS keeps a page out of a run until its date (America/Bogota). A page waits when adding words
 above its case review buttons, or a box beside them, would land inside a test window the edit
@@ -104,12 +109,28 @@ MOVES = {
     "chatgpt-fsu-shooting-lawsuit",
 }
 
-# page slug -> where the standard box goes. "after-strip" is the only place so far.
-BOXES = {
-    "ai-lawsuits": "after-strip",
+# pages whose crisis box moves to right after the first opening paragraph, before the buttons
+FIRST = {
+    "facebook-lawsuit",
+    "grok-lawsuits",
+    "instagram-lawsuit",
+    "meta-lawsuit",
+    "meta-new-mexico-child-safety-verdict",
+    "snapchat-lawsuit",
+    "social-media-addiction-lawsuit",
+    "social-media-addiction-lawsuit-update",
+    "tiktok-lawsuit",
+    "what-to-do-after-ai-chatbot-harm",
+    "youtube-lawsuit",
 }
 
-# page slug -> "li" (a line in the existing crisis box) or "box" (a box after the status rail)
+# page slug -> where the standard box goes. "after-opening" is the only place so far.
+BOXES = {
+    "ai-lawsuits": "after-opening",
+    "character-ai-lawsuit": "after-opening",
+}
+
+# page slug -> "li" (a line in the existing crisis box) or "box" (a box after the opening)
 REPORT = {
     "snapchat-lawsuit": "li",
     "meta-new-mexico-child-safety-verdict": "li",
@@ -130,6 +151,9 @@ HOLDS = {
     # strip edits reached main 12/18; Conversion watch reads them 14 days later
     "garcia-v-character-ai-lawsuit": "2027-01-02",
     "tumbler-ridge-openai-lawsuits": "2027-01-02",
+    "meta-lawsuit": "2027-01-02",
+    # title and description test in the edit ledger, held through 1/8
+    "youtube-lawsuit": "2027-01-09",
 }
 
 CYBERTIP = ('<a href="https://report.cybertip.org/" target="_blank" rel="noopener">'
@@ -141,9 +165,7 @@ BOX_OPEN = re.compile(r'<div class="info-box crisis-resource-box">')
 NOTE_BLOCK = re.compile(r"\n[ \t]*" + re.escape(NOTE_BEGIN) + r".*?" + re.escape(NOTE_END), re.S)
 CRISIS_BLOCK = re.compile(r"\n[ \t]*" + re.escape(CRISIS_BEGIN) + r".*?" + re.escape(CRISIS_END), re.S)
 STRIP_OPEN = re.compile(r'<div class="[^"]*\bhero-action-strip\b[^"]*">')
-DIV_TAG = re.compile(r"<div\b|</div>")
 REP_BLOCK = re.compile(r"\n[ \t]*" + re.escape(REP_BEGIN) + r".*?" + re.escape(REP_END), re.S)
-RAIL_END = "<!-- LI-RAIL:END -->"
 INTRO = re.compile(r'^[ \t]*<p class="article-intro"', re.M)
 
 
@@ -190,27 +212,30 @@ def crisis_box(pad: str) -> str:
             f"{pad}{CRISIS_END}")
 
 
-def strip_end(text: str) -> int:
-    """Index just past the </div> that closes the hero action strip."""
-    m = STRIP_OPEN.search(text)
+def after_opening(text: str) -> tuple:
+    """(index just past the first opening paragraph, its indent). Must sit above the buttons."""
+    m = INTRO.search(text)
     if not m:
-        raise Problem("no hero action strip to put the crisis box after")
-    depth = 0
-    for tag in DIV_TAG.finditer(text, m.start()):
-        depth += 1 if tag.group(0) == "<div" else -1
-        if depth == 0:
-            return tag.end()
-    raise Problem("hero action strip is not closed")
+        raise Problem('no <p class="article-intro"> to put the crisis box after')
+    at = text.find("</p>", m.end())
+    if at < 0:
+        raise Problem("opening paragraph is not closed")
+    at += len("</p>")
+    strip = STRIP_OPEN.search(text)
+    if not strip:
+        raise Problem("no hero action strip to put the crisis box before")
+    if strip.start() < at:
+        raise Problem("the case review buttons sit above the opening paragraph")
+    return at, re.match(r"[ \t]*", text[m.start():]).group(0)
 
 
 def set_box(text: str, where: str | None) -> str:
     text = CRISIS_BLOCK.sub("", text)
     if not where:
         return text
-    if where != "after-strip":
+    if where != "after-opening":
         raise Problem(f"unknown BOXES place {where!r}")
-    at = strip_end(text)
-    pad = indent_of(text, STRIP_OPEN.search(text).start())
+    at, pad = after_opening(text)
     return text[:at] + crisis_box(pad) + text[at:]
 
 
@@ -241,14 +266,9 @@ def report_box(pad: str) -> str:
             f"{pad}{REP_END}")
 
 
-def move_box(text: str) -> str:
-    """Move the first crisis box above the opening paragraph. No change when it is already there."""
-    intro = INTRO.search(text)
-    if not intro:
-        raise Problem('no <p class="article-intro"> to put the crisis box above')
+def lift_box(text: str) -> tuple:
+    """(text without its first crisis box, the box, the box's indent)."""
     start, end = box_span(text)
-    if start < intro.start():
-        return text
     line_start = text.rfind("\n", 0, start) + 1
     pad = text[line_start:start]
     if pad.strip():
@@ -259,14 +279,37 @@ def move_box(text: str) -> str:
         tail += 1
     if text[tail:tail + 1] == "\n":      # the blank line that followed the box goes with it
         tail += 1
-    text = text[:line_start] + text[tail:]
+    return text[:line_start] + text[tail:], box, pad
+
+
+def reindent(box: str, pad: str, ipad: str) -> str:
+    """The box at the opening paragraph's depth, keeping its inner steps."""
+    return "\n".join((ipad + ln[len(pad):] if ln.startswith(pad) else ipad + ln.lstrip())
+                     if i else ipad + ln for i, ln in enumerate(box.split("\n")))
+
+
+def move_box(text: str) -> str:
+    """Move the first crisis box above the opening paragraph. No change when it is already there."""
+    intro = INTRO.search(text)
+    if not intro:
+        raise Problem('no <p class="article-intro"> to put the crisis box above')
+    if box_span(text)[0] < intro.start():
+        return text
+    text, box, pad = lift_box(text)
     intro = INTRO.search(text)
     ipad = re.match(r"[ \t]*", text[intro.start():]).group(0)
-    lines = box.split("\n")
-    # re-indent to the opening paragraph's depth, keeping the box's inner steps
-    box = "\n".join((ipad + ln[len(pad):] if ln.startswith(pad) else ipad + ln.lstrip())
-                    if i else ipad + ln for i, ln in enumerate(lines))
-    return text[:intro.start()] + box + "\n\n" + text[intro.start():]
+    return text[:intro.start()] + reindent(box, pad, ipad) + "\n\n" + text[intro.start():]
+
+
+def box_first(text: str) -> str:
+    """Move the first crisis box to right after the opening paragraph, before the buttons. No
+    change when it already sits above them."""
+    after_opening(text)
+    if box_span(text)[0] < STRIP_OPEN.search(text).start():
+        return text
+    text, box, pad = lift_box(text)
+    at, ipad = after_opening(text)
+    return text[:at] + "\n\n" + reindent(box, pad, ipad) + text[at:]
 
 
 def set_note(text: str, sentence: str | None) -> str:
@@ -295,11 +338,7 @@ def set_report(text: str, kind: str | None) -> str:
             raise Problem("</ul> in the crisis box is not on its own line")
         return text[:line_start] + report_li(pad + "  ") + text[line_start:]
     if kind == "box":
-        if text.count(RAIL_END) != 1:
-            raise Problem(f"expected one {RAIL_END}, found {text.count(RAIL_END)}")
-        at = text.find(RAIL_END)
-        pad = indent_of(text, at)
-        at += len(RAIL_END)
+        at, pad = after_opening(text)
         return text[:at] + report_box(pad) + text[at:]
     raise Problem(f"unknown REPORT kind {kind!r}")
 
@@ -307,6 +346,8 @@ def set_report(text: str, kind: str | None) -> str:
 def build(slug: str, text: str) -> str:
     if slug in MOVES:
         text = move_box(text)
+    if slug in FIRST:
+        text = box_first(text)
     text = set_box(text, BOXES.get(slug))
     text = set_report(text, REPORT.get(slug))
     text = set_note(text, NOTES.get(slug))
@@ -318,7 +359,7 @@ def strip_blocks(text: str) -> str:
 
 
 def listed() -> list:
-    return sorted(set(NOTES) | set(MOVES) | set(REPORT) | set(BOXES))
+    return sorted(set(NOTES) | set(MOVES) | set(FIRST) | set(REPORT) | set(BOXES))
 
 
 def main() -> int:

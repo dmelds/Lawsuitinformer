@@ -85,6 +85,7 @@ BASE = {
     "*, *::before, *::after", "*", "html, body", "html", "body", "img",
     "a", "a:hover", "ul, ol", "button, input, textarea, select",
     "::selection", ":focus-visible", ".content-page",
+    ".info-box", ".info-box strong", ".info-box p:last-child",
 }
 
 # Substring tokens: a rule is critical if its selector contains any of these.
@@ -104,6 +105,8 @@ TOKENS = [
     ".content-page >",
     ".breadcrumb", ".article-reviewer", ".article-date", ".article-intro",
     ".article-disclaimer", ".on-this-page", ".toc-list", ".author-hero",
+    # the crisis box opens the page on the cases about suicide, abuse and violence
+    ".info-box.crisis-resource-box", ".content-page .info-box",
 ]
 
 
