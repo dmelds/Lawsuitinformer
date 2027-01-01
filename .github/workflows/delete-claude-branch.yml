@@ -1,8 +1,14 @@
 name: Delete merged claude branch
 
-# When a pull request from a claude/ branch is merged, delete that branch.
-# Nothing else is ever deleted: staging, main and Dependabot branches do not start
-# with claude/, and a pull request closed without a merge keeps its branch.
+# Two jobs, and both delete claude/ branches only:
+#   delete  When a pull request from a claude/ branch is merged, delete that branch.
+#   sweep   When staging is merged into main, delete each claude/ branch whose every
+#           change is now on main. Work copied from a branch to staging goes live through
+#           staging's pull request, so the first job never sees that branch.
+# The sweep keeps a branch with an open pull request, with any commit that is not on
+# main, or with a merge commit of its own, because it cannot check what a merge changed.
+# staging, main and Dependabot branches do not start with claude/, so neither job can
+# touch them.
 #
 # GitHub's own "Automatically delete head branches" setting stays OFF. It deletes the
 # source branch of every merged pull request, and staging is one of them.
@@ -51,3 +57,57 @@ jobs:
           fi
           gh api -X DELETE "repos/${REPO}/git/refs/heads/${BRANCH}"
           echo "Deleted $BRANCH."
+
+  sweep:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.ref == 'staging' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Delete claude branches that are fully live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch -q --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          if [ "$(git rev-parse --is-shallow-repository)" != "false" ]; then
+            echo "::warning::The history is incomplete, so nothing was deleted."
+            exit 0
+          fi
+
+          # Branches that an open pull request still uses. If this cannot be read, the
+          # job stops here and deletes nothing.
+          open=$(gh api --paginate "repos/${REPO}/pulls?state=open&per_page=100" --jq '.[].head.ref')
+
+          git for-each-ref --format='%(objectname) %(refname:lstrip=3)' refs/remotes/origin/claude/ > /tmp/branches
+          while read -r sha branch; do
+            case "$branch" in claude/*) ;; *) continue ;; esac
+            if grep -Fxq -- "$branch" <<< "$open"; then
+              echo "Kept $branch: it has an open pull request."
+              continue
+            fi
+            if [ "$(git rev-list --count --merges "origin/main..$sha")" != "0" ]; then
+              echo "Kept $branch: it has a merge commit that is not on main."
+              continue
+            fi
+            # git cherry marks a commit + when main has no commit with the same change.
+            missing=$(git cherry origin/main "$sha")
+            if grep -q '^+' <<< "$missing"; then
+              echo "Kept $branch: it has work that is not on main."
+              continue
+            fi
+            # The lease makes the delete fail if someone pushed to the branch meanwhile.
+            if git push -q --force-with-lease="refs/heads/${branch}:${sha}" origin ":refs/heads/${branch}"; then
+              echo "Deleted $branch."
+            else
+              echo "::warning::Could not delete $branch. Kept."
+            fi
+          done < /tmp/branches
