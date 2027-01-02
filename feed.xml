@@ -5,8 +5,16 @@
   <link>https://lawsuitinformer.com/</link>
   <description>Plain-language updates on mass tort and product liability lawsuits.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://lawsuitinformer.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Garcia v. Character AI: Ruling, Settlement, and Legacy</title>
+    <link>https://lawsuitinformer.com/garcia-v-character-ai-lawsuit</link>
+    <guid isPermaLink="false">https://lawsuitinformer.com/garcia-v-character-ai-lawsuit#2027-01-02</guid>
+    <pubDate>Sat, 02 Jan 2027 12:00:00 +0000</pubDate>
+    <atom:published>2026-06-12T12:00:00Z</atom:published>
+    <description>Garcia v. Character Technologies explained: the May 2025 ruling that let product liability claims proceed, the January 2026 settlement, and its legacy.</description>
+  </item>
   <item>
     <title>Angelilli v. Activision Blizzard Complaint (MDL 3109)</title>
     <link>https://lawsuitinformer.com/angelilli-v-activision-blizzard</link>
@@ -238,14 +246,6 @@
     <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
     <atom:published>2026-05-12T12:00:00Z</atom:published>
     <description>The Chabba family's federal lawsuit against OpenAI over the 2025 FSU mass shooting pleads eight counts, including a novel negligent entrustment theory.</description>
-  </item>
-  <item>
-    <title>Garcia v. Character AI: Ruling, Settlement, and Legacy</title>
-    <link>https://lawsuitinformer.com/garcia-v-character-ai-lawsuit</link>
-    <guid isPermaLink="false">https://lawsuitinformer.com/garcia-v-character-ai-lawsuit#2026-12-31</guid>
-    <pubDate>Thu, 31 Dec 2026 12:00:00 +0000</pubDate>
-    <atom:published>2026-06-12T12:00:00Z</atom:published>
-    <description>Garcia v. Character Technologies explained: the May 2025 ruling that let product liability claims proceed, the January 2026 settlement, and its legacy.</description>
   </item>
   <item>
     <title>Goulds Pumps Mesothelioma and Asbestos Exposure Claims</title>
