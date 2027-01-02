@@ -4,7 +4,7 @@ case_links.py — the one small line of board links on a case page.
 
 Three generators each own one link on a case page:
 
-  generate_status_board.py     "One of 21 cases we track"   -> current-mass-tort-cases
+  generate_status_board.py     "One of 26 lawsuit groups"   -> current-mass-tort-cases
   generate_congress_board.py   "2 bills in Congress"        -> mass-tort-bills-in-congress#<case>
   generate_state_board.py      "3 state laws"               -> state-laws-on-mass-tort-cases#<case>
 
@@ -21,7 +21,7 @@ markers, and calls set_link() here to put it in place:
   <!-- LI-CASE-LINKS:BEGIN -->
   <p class="case-also" style="...">
     <!-- LI-BOARD-LINK:BEGIN -->
-    <a href="current-mass-tort-cases" ...>One of 21 cases we track</a>
+    <a href="current-mass-tort-cases" ...>One of 26 lawsuit groups</a>
     <!-- LI-BOARD-LINK:END -->
     <!-- LI-CONGRESS-LINK:BEGIN -->
     <a href="mass-tort-bills-in-congress#talcum-powder" ...>2 bills in Congress</a>
@@ -88,8 +88,9 @@ def _a(href: str, label: str) -> str:
 
 
 def board_link(count: int, hub: bool = False) -> str:
-    """hub: a page that covers many suits (the OpenAI hub) is not "one of" the cases."""
-    label = f"All {count} cases we track" if hub else f"One of {count} cases we track"
+    """hub: a page that covers many suits (the OpenAI hub) is not "one of" the groups."""
+    label = (f"All {count} lawsuit groups we follow" if hub
+             else f"One of {count} lawsuit groups")
     return _a(BOARD_SLUG, label)
 
 
